@@ -45,7 +45,6 @@
     </table></div>
     <p class="small muted">Enter each payment on the date you made it (the postmark date if you mailed it). Include last year's refund if you applied it to this year, dated April 15. Leave out tax withheld from paychecks; it goes in the field above.</p>
     <div class="fields">
-      <div id="lastRateBox"><label for="lastRate">Rate for Jan 1 – Apr 15, 2027 (%)</label><input id="lastRate" type="number" min="0" max="20" step="1" value="7" inputmode="decimal"></div>
       <div><label for="asOf">What if I catch up on this date?</label><input id="asOf" type="date"></div>
     </div>
     <p><label><input id="jan31" type="checkbox"> I'll file my return and pay all the tax I owe by <span id="jan31Date">February 1, 2027</span></label></p>
@@ -94,17 +93,17 @@
         <tr><td>April 16 – June 30, 2026</td><td class="num">6%</td><td>Rev. Rul. 2026-5</td></tr>
         <tr><td>July 1 – September 30, 2026</td><td class="num">7%</td><td>Rev. Rul. 2026-10</td></tr>
         <tr><td>October 1 – December 31, 2026</td><td class="num">7%</td><td>Rev. Rul. 2026-15</td></tr>
-        <tr><td>January 1 – April 15, 2027</td><td class="num">not announced yet</td><td>The IRS usually announces it in late November. The calculator assumes 7%; change it above.</td></tr>
+        <tr><td>January 1 – April 15, 2027</td><td class="num">8%</td><td>Rev. Rul. 2026-25 (IR-2026-144)</td></tr>
       </tbody>
     </table></div>
-    <p>Each piece is figured as <strong>amount unpaid × days unpaid ÷ 365 × rate</strong>, split across the rate periods. At 7%, every $1,000 that stays unpaid costs about 19 cents a day, or $70 a year.</p>
+    <p>Each piece is figured as <strong>amount unpaid × days unpaid ÷ 365 × rate</strong>, split across the rate periods. At 7%, every $1,000 that stays unpaid costs about 19 cents a day, or $70 a year. From January 1, 2027 the rate rises to 8%: about 22 cents a day, or $80 a year.</p>
 
     <h2>Example: a missed September payment</h2>
     <p>Say your 2026 tax will be $20,000 and your 2025 tax was $16,000. The required annual payment is the smaller of $18,000 (90% of $20,000) and $16,000 (100% of $16,000), so $16,000, or <strong>$4,000 per due date</strong>. You paid $4,000 in April and June, then nothing.</p>
     <ul>
-      <li>September's $4,000 runs from September 15, 2026 to April 15, 2027: 212 days. 4,000 × 212 ÷ 365 × 7% = <strong>$162.63</strong>.</li>
-      <li>January's $4,000 runs 90 days: 4,000 × 90 ÷ 365 × 7% = <strong>$69.04</strong>.</li>
-      <li>Total penalty: <strong>$231.67</strong> if you wait until you file.</li>
+      <li>September's $4,000 runs from September 15, 2026 to April 15, 2027: 212 days: 107 days at 7% through December 31, then 105 days at 8%. 4,000 × (107 × 7% + 105 × 8%) ÷ 365 = <strong>$174.14</strong>.</li>
+      <li>January's $4,000 runs 90 days: 4,000 × 90 ÷ 365 × 8% = <strong>$78.90</strong>.</li>
+      <li>Total penalty: <strong>$253.04</strong> if you wait until you file.</li>
     </ul>
     <p>Pay the missed $4,000 on November 15, 2026 and make the January payment on time, and the penalty drops to <strong>$46.79</strong> (61 days on September's payment). Catching up early is the cheapest fix.</p>
 
@@ -112,13 +111,13 @@
     <div class="table-scroll"><table id="per1000">
       <thead><tr><th>Missed due date</th><th class="num">Days unpaid</th><th class="num">Penalty per $1,000</th></tr></thead>
       <tbody>
-        <tr><td>April 15, 2026</td><td class="num">365</td><td class="num">$67.92</td></tr>
-        <tr><td>June 15, 2026</td><td class="num">304</td><td class="num">$57.89</td></tr>
-        <tr><td>September 15, 2026</td><td class="num">212</td><td class="num">$40.66</td></tr>
-        <tr><td>January 15, 2027</td><td class="num">90</td><td class="num">$17.26</td></tr>
+        <tr><td>April 15, 2026</td><td class="num">365</td><td class="num">$70.80</td></tr>
+        <tr><td>June 15, 2026</td><td class="num">304</td><td class="num">$60.77</td></tr>
+        <tr><td>September 15, 2026</td><td class="num">212</td><td class="num">$43.54</td></tr>
+        <tr><td>January 15, 2027</td><td class="num">90</td><td class="num">$19.73</td></tr>
       </tbody>
     </table></div>
-    <p class="small muted">Using the rates above, with 7% assumed for January 1 – April 15, 2027.</p>
+    <p class="small muted">Using the rates above, including 8% for January 1 – April 15, 2027.</p>
 
     <h2>Ways to lower or avoid the penalty</h2>
     <ul>
@@ -153,11 +152,11 @@
     <h2>Sources</h2>
     <ul class="small">
       <li>Required annual payment, exceptions, payments applied to the oldest underpayment first, withholding treated as paid one-fourth on each due date, the penalty worksheet ("× number of days ÷ 365 × rate"), the January 31 rule, and waivers: <a href="https://www.irs.gov/instructions/i2210">Instructions for Form 2210 (2025)</a> and <a href="https://www.irs.gov/pub/irs-pdf/f2210.pdf">Form 2210</a>.</li>
-      <li>Quarterly underpayment rates: <a href="https://www.irs.gov/payments/quarterly-interest-rates">IRS quarterly interest rates</a>; Rev. Rul. 2026-5 (<a href="https://www.irs.gov/irb/2026-08_IRB">IRB 2026-8</a>, 6% from April 1, 2026), Rev. Rul. 2026-10 (<a href="https://www.irs.gov/irb/2026-22_IRB">IRB 2026-22</a>, 7% from July 1, 2026), and Rev. Rul. 2026-15 (<a href="https://www.irs.gov/irb/2026-36_irb">IRB 2026-36</a>, 7% from October 1, 2026).</li>
+      <li>Quarterly underpayment rates: <a href="https://www.irs.gov/payments/quarterly-interest-rates">IRS quarterly interest rates</a>; Rev. Rul. 2026-5 (<a href="https://www.irs.gov/irb/2026-08_IRB">IRB 2026-8</a>, 6% from April 1, 2026), Rev. Rul. 2026-10 (<a href="https://www.irs.gov/irb/2026-22_IRB">IRB 2026-22</a>, 7% from July 1, 2026), Rev. Rul. 2026-15 (<a href="https://www.irs.gov/irb/2026-36_irb">IRB 2026-36</a>, 7% from October 1, 2026), and Rev. Rul. 2026-25 (<a href="https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027">IR-2026-144</a>, 8% from January 1, 2027).</li>
       <li>2026 due dates and the February 1, 2027 filing date for skipping the January payment: <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf">IRS Form 1040-ES (2026)</a>.</li>
       <li><a href="https://www.irs.gov/taxtopics/tc306">IRS Topic No. 306, Penalty for underpayment of estimated tax</a>.</li>
     </ul>
-    <p class="small muted">Last checked November 9, 2026. For education and planning only, not tax advice.</p>
+    <p class="small muted">Last checked December 1, 2026. For education and planning only, not tax advice.</p>
 
     <h2>Related calculators</h2>
     <p>Work out what to pay for the rest of the year with the <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, see the self-employment part on its own with the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, or keep a paper record of your payments and deductions with the <a href="../printable-tax-logs/">free printable tax logs</a>.</p>
@@ -191,14 +190,13 @@
       P.YEARS[shownYear].due.forEach((d, i) => { if ($('d' + i).value === d) $('d' + i).value = Y.due[i]; });
       shownYear = year;
     }
-    $('lastRateBox').classList.toggle('hidden', year !== 2026);
     $('jan31Date').textContent = long(Y.jan31);
     const priorTax = num('priorTax');
     const inp = {
       year, currentTax: pos('currentTax'), withholding: pos('withholding'),
       priorTax: priorTax === null ? null : Math.max(0, priorTax), priorAgiHigh: $('priorAgiHigh').checked,
       payments: [0, 1, 2, 3, 4, 5].map(i => ({ date: $('d' + i).value, amount: pos('a' + i) })),
-      lastRate: (num('lastRate') ?? 7) / 100, jan31: $('jan31').checked,
+      jan31: $('jan31').checked,
     };
     const r = P.compute(inp);
 
@@ -236,7 +234,7 @@
 
     const pct = v => Math.round(v * 1000) / 10 + '%';
     $('rateNote').textContent = year === 2026
-      ? `Rates used: ${pct(r.rates[0])} (Apr 16 – Jun 30, 2026), ${pct(r.rates[1])} (Jul – Sep), ${pct(r.rates[2])} (Oct – Dec), and ${pct(r.rates[3])} for Jan 1 – Apr 15, 2027, which the IRS hasn't announced yet.`
+      ? `Rates used: ${pct(r.rates[0])} (Apr 16 – Jun 30, 2026), ${pct(r.rates[1])} (Jul – Sep), ${pct(r.rates[2])} (Oct – Dec), and ${pct(r.rates[3])} for Jan 1 – Apr 15, 2027.`
       : 'Rates used: 7% in every period, as printed on the 2025 Form 2210 penalty worksheet.';
   }
   document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', render));

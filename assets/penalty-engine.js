@@ -7,7 +7,7 @@
 //   IRC 6654(g): withholding is treated as paid in equal parts on each due date (unless the taxpayer elects actual dates).
 //   Underpayment rates (IRC 6621, per quarter): 2025 all quarters 7% (2025 Form 2210 worksheet uses 0.07 in every period).
 //     2026: Q1 7% (IRB 2025-48), Q2 6% (Rev. Rul. 2026-5, IRB 2026-8), Q3 7% (Rev. Rul. 2026-10, IRB 2026-22),
-//     Q4 7% (Rev. Rul. 2026-15, IRB 2026-36). Q1 2027 not announced yet (IRS usually announces it in late November).
+//     Q4 7% (Rev. Rul. 2026-15, IRB 2026-36). Q1 2027 8% (IR-2026-144, Nov. 24, 2026; Rev. Rul. 2026-25, IRB 2026-51).
 (function (root) {
   const DAY = 86400000;
   const dn = s => { const [y, m, d] = String(s).split('-').map(Number); return Date.UTC(y, m - 1, d) / DAY; };
@@ -30,11 +30,10 @@
       due: ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'],
       onTime: ['2026-04-15', '2026-06-15', '2026-09-15', '2027-01-15'],
       ends: ['2026-06-30', '2026-09-30', '2026-12-31', '2027-04-15'],
-      rates: [0.06, 0.07, 0.07, null], // null: Q1 2027 rate not announced yet; pass lastRate (default 7%)
+      rates: [0.06, 0.07, 0.07, 0.08], // Jan 1 - Apr 15, 2027 uses the Q1 2027 rate (8%, IR-2026-144)
       jan31: '2027-02-01', // Form 1040-ES (2026): file by February 1, 2027 (January 31 is a Sunday)
     },
   };
-  const DEFAULT_LAST_RATE = 0.07;
 
   // Penalty on `amount` that was due on `start` and paid on `paid` (day numbers), split across the rate periods.
   function chunkPenalty(Y, rates, amount, start, paid) {
@@ -48,12 +47,12 @@
   }
 
   // inp: { year, currentTax, withholding, priorTax (null = unknown / no 12-month return), priorAgiHigh,
-  //        payments: [{ date: 'yyyy-mm-dd', amount }], lastRate, jan31 (file and pay in full by January 31) }
+  //        payments: [{ date: 'yyyy-mm-dd', amount }], lastRate (optional), jan31 (file and pay in full by January 31) }
   function compute(inp) {
     const year = Number(inp.year) in YEARS ? Number(inp.year) : 2026;
     const Y = YEARS[year];
-    const lastRate = isFinite(inp.lastRate) && inp.lastRate >= 0 ? Number(inp.lastRate) : DEFAULT_LAST_RATE;
-    const rates = Y.rates.map(r => (r === null ? lastRate : r));
+    const rates = Y.rates.slice(); // lastRate (optional): what-if rate for the last period
+    if (typeof inp.lastRate === 'number' && isFinite(inp.lastRate) && inp.lastRate >= 0) rates[3] = inp.lastRate;
     const currentTax = pos(inp.currentTax), withholding = pos(inp.withholding);
     const priorTax = inp.priorTax === null || inp.priorTax === undefined || inp.priorTax === '' || !isFinite(inp.priorTax)
       ? null : Math.max(0, Number(inp.priorTax));
@@ -138,7 +137,7 @@
     return { behind, perDay: cents(behind * past.rates[k] / 365), penalty: r.penalty };
   }
 
-  const api = { YEARS, DEFAULT_LAST_RATE, compute, payNow, chunkPenalty, dn, ds };
+  const api = { YEARS, compute, payNow, chunkPenalty, dn, ds };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PenaltyEngine = api;
 })(typeof window !== 'undefined' ? window : this);
