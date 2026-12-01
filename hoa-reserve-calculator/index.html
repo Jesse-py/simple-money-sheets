@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOA Reserve Calculator: Percent Funded and Monthly Contribution</title>
+<meta name="description" content="Free HOA reserve calculator for self-managed associations. List your components with cost, useful life and years left to see your percent funded and the yearly and per-home monthly contribution. Runs in your browser; no sign-up.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/hoa-reserve-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"HOA Reserve Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .tbl th { text-align: left; font-weight: 600; font-size: .8rem; color: var(--muted); padding: 4px 4px 6px; }
+  .tbl td { padding: 3px 4px; vertical-align: middle; }
+  .tbl input { width: 100%; min-width: 0; }
+  .tbl td.out { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl tr.warn input { border-color: #b42318; }
+  .rm { background: none; border: 0; font-size: 1.2rem; cursor: pointer; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  .scroll .tbl { min-width: 640px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>HOA reserve calculator</h1>
+  <p class="lede">A self-managed homeowners association often has a reserve account and no clear answer to "is it enough?" List the big things you will have to replace (roof, paving, paint, pool equipment), what each costs today, how long it lasts, and how many years it has left. This shows your percent funded and a yearly and per-home monthly amount to set aside. It is an estimate for a board's planning, not a professional reserve study. It runs in your browser; nothing is sent anywhere.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="balance">Current reserve balance ($)</label><input id="balance" type="number" min="0" step="any" value="56000" inputmode="decimal"></div>
+      <div><label for="inflation">Yearly cost inflation (%)</label><input id="inflation" type="number" min="0" step="any" value="3" inputmode="decimal"></div>
+      <div><label for="units">Number of homes</label><input id="units" type="number" min="0" step="1" value="40" inputmode="numeric"></div>
+    </div>
+    <div class="scroll" style="margin-top:14px">
+      <table class="tbl">
+        <thead><tr><th>Component</th><th>Cost to replace today ($)</th><th>Useful life (yrs)</th><th>Years left</th><th style="text-align:right">Fully funded</th><th style="text-align:right">Yearly</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p><button type="button" id="add" class="btn">Add a component</button></p>
+    <p class="small muted">The three rows are made-up examples; replace them with yours. "Years left" is how long until the replacement is due, from 0 (due now) up to the useful life. Nothing is saved.</p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Where you stand: <span id="pct">n/a</span> funded</h2>
+    <div class="stats" id="stats"></div>
+    <p id="note" class="small"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Keep your component list in Excel</h3>
+    <p>The <strong>HOA Reserve Planner</strong> for Excel does this math for up to 60 components, flags rows with a missing cost or life, and adds a 30-year table of which years the big bills come due, so a board can see a bumpy year coming. It has a filled-in sample and a plain-words guide to every formula.</p>
+    <p><a class="btn" data-product="hoaReserve">Get the planner (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+    <p class="small muted">Checked against an independent model and hand-computed values; not yet tested in Excel itself, Google Sheets, or LibreOffice.</p>
+  </aside>
+
+  <section class="card">
+    <h2 style="margin-top:0">How the numbers work</h2>
+    <ul>
+      <li><strong>Fully funded balance</strong> of a component is its replacement cost times the share of its life already used: cost &times; (life &minus; years left) &divide; life. A $120,000 roof with a 20-year life and 12 years left has used 8 of 20 years, so $48,000 should be in the account for it. The total across components is the fully funded balance.</li>
+      <li><strong>Percent funded</strong> is your reserve balance divided by the fully funded balance. The sample numbers above give $56,000 &divide; $112,000 = 50%.</li>
+      <li><strong>Yearly contribution</strong> first spreads your current balance across the components in proportion to their fully funded balances. Then, for each component, it takes the future cost (today's cost grown by the inflation rate for the years left) minus its share of the balance, and divides by the years left (at least 1). A component already funded for its future cost adds nothing.</li>
+      <li><strong>Per home per month</strong> is the yearly total &divide; 12 &divide; the number of homes.</li>
+    </ul>
+    <p>On the sample, the yearly total is $32,082, which is $2,674 a month, or $66.84 per home per month for 40 homes.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">What it leaves out</h2>
+    <ul>
+      <li>It assumes no interest earned on the reserve account and spreads each component evenly, so it does not time big one-off projects or smooth a bumpy year. A professional reserve study does both.</li>
+      <li>It trusts your costs and useful lives. Get bids or an engineer's opinion for the big items; the roof number moves the answer the most.</li>
+      <li>Some states and lenders require a professional reserve study, or set reserve rules for associations. Check your state's law and your governing documents. A board with a large or aging community should hire a reserve specialist.</li>
+    </ul>
+    <p>On what percent funded means for risk, Association Reserves (a reserve study firm) writes that, based on national statistics, associations close to $0 in reserves (0% funded) are at a higher risk of a special assessment, and those above 70% funded are relatively safe from reserve cash flow problems (<a href="https://www.reservestudy.com/wp-content/uploads/2023/10/2023-10-HOA-Reserve-Funds-How-To-Properly-Fund-Reserves-Updated-May-2026.pdf" rel="noopener">HOA Reserve Funds: How to Properly Fund Reserves</a>). This page claims no other cut-offs.</p>
+    <p class="small muted">Plain-language planning aid, not accounting, legal, or engineering advice.</p>
+  </section>
+
+  <h2>FAQ</h2>
+  <details><summary>What is a reserve fund for?</summary><p>It is money an association sets aside for big repairs and replacements that come every several years, such as roofs, paving, and painting, so the cost is spread over the owners instead of arriving as a special assessment.</p></details>
+  <details><summary>What counts as a component?</summary><p>A shared item the association must maintain, with a cost large enough to matter and a life of more than a year or so. Ordinary yearly upkeep belongs in the operating budget, not the reserve plan.</p></details>
+  <details><summary>My percent funded is low. What now?</summary><p>Raise the yearly contribution toward the figure shown, stretch it over more years if the next big item is far off, or plan a one-time assessment. A board usually does this with a reserve specialist and the owners' vote, as the governing documents require.</p></details>
+  <details><summary>What if it doesn't work for me?</summary><p>Contact us through the purchase receipt and we'll help, or refund you.</p></details>
+  <details><summary>Does it work for a condo?</summary><p>The math is the same for any shared components. Condo rules differ by state, so check yours.</p></details>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../sinking-funds-tracker/">Sinking funds</a><a href="../budget-calculator/">50/30/20 budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/hoa-reserve-engine.js"></script>
+<script src="../assets/hoa-reserve-page.js"></script>
+</body>
+</html>
