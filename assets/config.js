@@ -7,6 +7,7 @@ window.SITE_PRODUCTS = {
   bundle: { url: 'https://jamccormick.gumroad.com/l/money-sheets-bundle', price: '$15' },
   moHomeschool: { url: 'https://jamccormick.gumroad.com/l/mo-homeschool-hours-log', price: '$7' },
   txProtest: { url: 'https://jamccormick.gumroad.com/l/texas-property-tax-protest-worksheet', price: '$12' },
+  estateLedger: { url: 'https://jamccormick.gumroad.com/l/executor-estate-ledger', price: '$24' },
   taxTracker: { url: 'https://jamccormick.gumroad.com/l/freelancer-tax-tracker', price: '$12' },
 };
 
