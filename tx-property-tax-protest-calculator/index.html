@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Property Tax Protest Calculator: Comps, Gap and Deadline</title>
+<meta name="description" content="Free Texas property tax protest calculator. Enter your notice value and up to 6 comparable sales to see an indicated value, the gap, your estimated yearly tax savings, and your protest deadline (Tax Code 41.44). Excel worksheet too.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/tx-property-tax-protest-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Texas Property Tax Protest Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Texas property tax protest calculator</h1>
+  <p class="lede">If your Texas appraisal notice looks too high, you can protest it to your county's appraisal review board. The usual evidence is comparable sales. Enter your notice value and a few comparable sales and this shows what the sales say your home is worth, how big the gap is, roughly what a lower value would save you each year, and your protest deadline. It runs in your browser; nothing is sent anywhere. It's an estimate, not an appraisal or legal or tax advice.</p>
+
+  <section class="card">
+    <h2 style="margin-top:0">Your notice</h2>
+    <div class="fields">
+      <div><label for="market">Market value on your notice ($)</label><input id="market" type="number" min="0" step="1000" value="415000" inputmode="numeric"></div>
+      <div><label for="cap">Capped value, if any ($)</label><input id="cap" type="number" min="0" step="1000" value="398000" inputmode="numeric"></div>
+      <div><label for="exempt">Exemptions total ($)</label><input id="exempt" type="number" min="0" step="1000" value="100000" inputmode="numeric"></div>
+      <div><label for="rate">Tax rate per $100 of value</label><input id="rate" type="number" min="0" step="0.0001" value="2.15" inputmode="decimal"></div>
+      <div><label for="sqft">Your living area (sq ft)</label><input id="sqft" type="number" min="0" step="10" value="1800" inputmode="numeric"></div>
+      <div><label for="year">Tax year</label><input id="year" type="number" min="2000" step="1" inputmode="numeric"></div>
+      <div><label for="notice">Notice delivered on (optional)</label><input id="notice" type="date"></div>
+      <div><label for="on">Today's date</label><input id="on" type="date"></div>
+    </div>
+    <p class="small muted">The capped value is the lower number a homestead is taxed on after the 10 percent limit; leave it at 0 if you have no cap. Find the rate on your tax bill or your appraisal district's website. The example numbers are made up; replace them with yours.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Comparable sales</h2>
+    <p class="small muted">Similar homes near yours that sold close to January 1 of the tax year. Use at least 3. This quick version doesn't adjust for beds, baths, lot or condition; the Excel worksheet below does.</p>
+    <div class="fields">
+      <div><label for="p1">Sale 1: price ($)</label><input id="p1" type="number" min="0" value="372000"></div>
+      <div><label for="s1">Sale 1: sq ft</label><input id="s1" type="number" min="0" value="1850"></div>
+      <div><label for="p2">Sale 2: price ($)</label><input id="p2" type="number" min="0" value="389000"></div>
+      <div><label for="s2">Sale 2: sq ft</label><input id="s2" type="number" min="0" value="1950"></div>
+      <div><label for="p3">Sale 3: price ($)</label><input id="p3" type="number" min="0" value="351000"></div>
+      <div><label for="s3">Sale 3: sq ft</label><input id="s3" type="number" min="0" value="1700"></div>
+      <div><label for="p4">Sale 4: price ($)</label><input id="p4" type="number" min="0" value="364000"></div>
+      <div><label for="s4">Sale 4: sq ft</label><input id="s4" type="number" min="0" value="1780"></div>
+      <div><label for="p5">Sale 5: price ($)</label><input id="p5" type="number" min="0"></div>
+      <div><label for="s5">Sale 5: sq ft</label><input id="s5" type="number" min="0"></div>
+      <div><label for="p6">Sale 6: price ($)</label><input id="p6" type="number" min="0"></div>
+      <div><label for="s6">Sale 6: sq ft</label><input id="s6" type="number" min="0"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">What the comps say</h2>
+    <div class="stats" id="stats"></div>
+    <p id="verdict" style="font-weight:700;margin-bottom:6px"></p>
+    <p id="deadline" class="small"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Adjust each comp and print a hearing summary</h3>
+    <p>This page uses raw price per square foot. The <strong>Texas Property Tax Protest Worksheet</strong> for Excel adjusts each of up to 8 sales for bedrooms, bathrooms, lot size, condition and sale date (you set what each difference is worth), takes the median, gives an indicated value and range, estimates yearly savings with your homestead cap and exemptions, shows your deadline, and prints a one-page summary to bring to the hearing.</p>
+    <p><a class="btn" data-product="txProtest">Get the worksheet (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; tested in Excel &middot; no macros</span></p>
+  </aside>
+
+  <section class="card">
+    <h2 style="margin-top:0">How a Texas protest works</h2>
+    <ul>
+      <li><strong>Your right to protest.</strong> <a href="https://statutes.capitol.texas.gov/Docs/TX/htm/TX.41.htm" rel="noopener">Texas Tax Code 41.41</a> lets a property owner protest to the appraisal review board (ARB), for example because the appraised value is too high or the property was appraised unequally.</li>
+      <li><strong>The deadline.</strong> Under <a href="https://statutes.capitol.texas.gov/Docs/TX/htm/TX.41.htm" rel="noopener">Tax Code 41.44(a)(1)</a>, file no later than May 15 or the 30th day after the notice was delivered to you, whichever is later. A late protest is allowed only if you file before the ARB approves the appraisal records and show good cause (41.44(b)). Your notice prints the deadline: use it if it differs from this page.</li>
+      <li><strong>The form.</strong> The Texas Comptroller's <a href="https://comptroller.texas.gov/taxes/property-tax/protests/" rel="noopener">Appraisal Protests and Appeals</a> page names Form 50-132, Property Owner's Notice of Protest, and says you aren't required to use it: a written notice that identifies the property and the owner and says you disagree can be enough. Form 50-162 appoints someone to represent you.</li>
+      <li><strong>Informal conference, then hearing.</strong> You can ask the appraisal district for an informal conference first. If that doesn't settle it, the ARB hearing follows; the ARB must notify you at least 15 days ahead, and you can attend in person, by phone or video, or by affidavit.</li>
+      <li><strong>Bring evidence.</strong> The Comptroller says saying the district is wrong isn't enough. Examples it lists: photos of your property and the comparables, repair receipts or estimates, sales price documentation, affidavits, and deed records.</li>
+      <li><strong>After the ARB.</strong> You can appeal an ARB order to state district court within 60 days of receiving the written order. The ARB's decision applies only to that tax year.</li>
+    </ul>
+    <p class="small muted">A plain-language summary, not legal advice. Laws and forms change; check statutes.capitol.texas.gov and comptroller.texas.gov.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">How the numbers work</h2>
+    <ul>
+      <li><strong>Indicated value</strong> is the median of your comps' sale price per square foot times your living area. The median keeps one odd sale from swinging the answer. Texas appraises property at its market value as of January 1 (<a href="https://statutes.capitol.texas.gov/Docs/TX/htm/TX.23.htm" rel="noopener">Tax Code 23.01(a)</a>), so sales close to that date are the best evidence.</li>
+      <li><strong>Gap</strong> is your notice value minus the indicated value. This page says "worth a closer look" when the gap is at least 5% and the yearly savings are at least $100; the worksheet lets you change both.</li>
+      <li><strong>Homestead cap.</strong> <a href="https://statutes.capitol.texas.gov/Docs/TX/htm/TX.23.htm" rel="noopener">Tax Code 23.23</a> limits how fast a residence homestead's appraised value can rise (10 percent of the prior year's appraised value plus new improvements, unless market value is lower). Your notice shows both the market value and the lower capped value. If you have a cap, a lower market value only saves tax once it falls below the capped value, which is why the savings estimate can be much smaller than the gap.</li>
+      <li><strong>Savings</strong> = (taxed value now minus taxed value at the indicated value, each less your exemptions) times your rate per $100, divided by 100. It's a rough estimate: rates and exemptions vary by taxing unit and can change.</li>
+    </ul>
+  </section>
+
+  <h2>FAQ</h2>
+  <details><summary>Where do I find comparable sales?</summary><p>Look for similar homes (size, age, style, neighborhood) that sold near January 1 of the tax year. Your county appraisal district's website and public sale records are common starting points, and a local real estate agent can pull a list. Use sales, not listing prices.</p></details>
+  <details><summary>What if my notice value is below the comps?</summary><p>Then a protest on value is unlikely to help. The calculator says so. Protests are decided on evidence, and this tool can't tell you what a board will decide.</p></details>
+  <details><summary>Is this an appraisal?</summary><p>No. It's a quick estimate from numbers you enter. It is not an appraisal and not legal or tax advice.</p></details>
+  <details><summary>Does it work for other states?</summary><p>No, this page and the worksheet are built around Texas rules only. Other states have different deadlines, forms and boards.</p></details>
+  <details><summary>Does the Excel worksheet work in Google Sheets?</summary><p>It's made for Microsoft Excel and tested there. It uses standard functions that Google Sheets also has, but we haven't tested Sheets.</p></details>
+  <details><summary>What if the worksheet doesn't work for me?</summary><p>Contact us through the purchase receipt and we'll help, or refund you.</p></details>
+
+  <p><a class="btn" data-product="txProtest">Get the worksheet (<span data-price>$12</span>)</a></p>
+
+  <aside class="cta">
+    <h3>Lowering the bill is half of it</h3>
+    <p>Property tax is a big annual bill. The free <a href="../sinking-funds-tracker/">sinking funds calculator</a> shows how much to set aside each month for it, and the <a href="../budget-calculator/">50/30/20 budget calculator</a> shows where the rest of your pay goes.</p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../sinking-funds-tracker/">Sinking funds</a><a href="../budget-calculator/">50/30/20 budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/tx-protest-engine.js"></script>
+<script src="../assets/tx-protest-page.js"></script>
+</body>
+</html>
