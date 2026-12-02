@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will I Get a 1099-K? Threshold Checker by State</title>
+<meta name="description" content="Free 1099-K checker for Etsy, eBay, PayPal and Venmo sellers. Enter your yearly payments, transaction count and state to see whether the federal $20,000 and 200 rule or a lower state rule means you should get a form. Sources cited; unsettled states flagged.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/form-1099-k-threshold-by-state/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"1099-K Threshold Checker by State","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Will I get a 1099-K? Checker by state</h1>
+  <p class="lede">If you sell on Etsy, eBay, or a similar marketplace, or get paid through PayPal or Venmo for goods and services, the platform may send you a Form 1099-K in January. The federal rule is back to <strong>over $20,000 and over 200 transactions</strong>, but a few states use a lower number. Enter your payments for the calendar year, how many there were, and your state. It runs in your browser; nothing is sent anywhere.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="gross">Gross payments in the year ($)</label><input id="gross" type="number" min="0" step="any" value="3200" inputmode="decimal"></div>
+      <div><label for="count">Number of transactions</label><input id="count" type="number" min="0" step="1" value="45" inputmode="numeric"></div>
+      <div><label for="state">Your state (the address the platform has)</label><select id="state"><option value="">Choose a state</option></select></div>
+    </div>
+    <p class="small muted">The example numbers are made up. "Gross" is the full amount buyers paid you through the platform, before fees, refunds, and your costs.</p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Result</h2>
+    <div class="stat" style="margin-bottom:12px"><div class="v" id="verdict"></div></div>
+    <p id="fed"></p>
+    <p id="st"></p>
+    <p class="small muted">A form is about reporting. Whether the money is taxable income is a separate question, and it is the same whether or not a form arrives.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">What this does and does not tell you</h2>
+    <ul>
+      <li><strong>Federal rule.</strong> The IRS says that, after the 2025 tax law, a third party settlement organization (the platform) does not have to file a 1099-K unless the gross payments to you exceed $20,000 and the transactions exceed 200 (<a href="https://irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000" rel="noopener">IRS news release IR-2025-107, Oct. 23, 2025</a>). The IRS marks that page as archived; check current IRS guidance if it matters.</li>
+      <li><strong>A platform may send a form anyway.</strong> It can choose to send one below the limit, and a lower state limit can apply. If you get a form you did not expect, that is why.</li>
+      <li><strong>No form does not mean no tax.</strong> Payments for things you sold at a profit or services you did are income whether or not a form arrives. Selling your own used things for less than you paid generally is not income, and money friends pay you back for a shared bill is not income either. Massachusetts says the form shows the full payments you received, not your profit, so use your own records to subtract business costs.</li>
+      <li><strong>States.</strong> We read the state pages for the states industry sources list as different. Only two are fully settled below. For the rest, we show exactly what the state's own page or statute says and where it falls short. We did not check every state, so "no lower threshold found" is not a promise.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">State rules we read</h2>
+    <ul>
+      <li><strong>Massachusetts:</strong> $600 or more in gross payments, regardless of the number of transactions (<a href="https://www.mass.gov/info-details/form-1099-filing-requirements" rel="noopener">Mass. DOR, updated Dec. 1, 2026</a>).</li>
+      <li><strong>Vermont:</strong> $2,000 or more (<a href="https://tax.vermont.gov/business-and-corp/withholding-tax/1099-k" rel="noopener">Vermont Department of Taxes</a>).</li>
+      <li><strong>Illinois:</strong> platforms must e-file a 1099-K with the state if the IRS requires it or the payee has four or more transactions totaling over $1,000; the page does not say whether you get a copy (<a href="https://tax.illinois.gov/research/publications/pubs/filing-and-storage-requirements-for-employers-and-payers.html" rel="noopener">Illinois Pub. 110</a>).</li>
+      <li><strong>Virginia and Maryland:</strong> both laws use the federal section 6041(a) limit instead of the 1099-K limit. That limit was $600 for years and changed for 2026 payments, so confirm today's figure with the state before relying on $600 (<a href="https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-356/" rel="noopener">Va. Code 58.1-356</a>, <a href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&amp;section=10-825&amp;enactments=false" rel="noopener">Md. Tax-General 10-825</a>).</li>
+      <li><strong>DC, New Jersey, Arkansas, Montana:</strong> industry sources list lower numbers, but the state pages we read give only a general 1099 rule or nothing on 1099-K. Ask the state.</li>
+    </ul>
+    <p class="small muted">Plain-language information, not tax advice. Rules change; check the sources linked above and your state tax agency.</p>
+  </section>
+
+  <aside class="cta">
+    <h3>Keep your marketplace income and costs in one place</h3>
+    <p>A 1099-K shows gross sales, not profit. The <strong>Freelancer Tax Tracker</strong> for Excel keeps income, expenses and mileage by quarter, so you can report your real profit and see what to set aside. The free <a href="../side-hustle-tax-calculator/">side hustle tax calculator</a> shows roughly how much of side income to set aside.</p>
+    <p><a class="btn" data-product="taxTracker">Get the tracker (<span data-price>$12</span>)</a></p>
+  </aside>
+
+  <h2>FAQ</h2>
+  <details><summary>I got a 1099-K for far less than $20,000. Is it a mistake?</summary><p>Not necessarily. Platforms may send a form below the federal limit, and a few states set a lower one. Report your income correctly either way, using your own records.</p></details>
+  <details><summary>What if the 1099-K amount is higher than what I earned?</summary><p>The form shows gross payments, including personal sales at a loss and reimbursements. Keep records showing what each payment was and report only what is taxable income, as Massachusetts and Vermont both explain.</p></details>
+  <details><summary>Does this cover 1099-NEC or 1099-MISC?</summary><p>No. Those are different forms with different rules. This page is only about Form 1099-K from payment apps and marketplaces.</p></details>
+  <details><summary>Does anything here get sent or stored?</summary><p>No. The check runs in your browser and nothing is saved.</p></details>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../side-hustle-tax-calculator/">Side hustle tax</a><a href="../freelancer-tax-tracker/">Freelancer tax tracker</a><a href="../self-employment-tax-calculator/">Self-employment tax</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/k1099-engine.js"></script>
+<script src="../assets/k1099-page.js"></script>
+</body>
+</html>
