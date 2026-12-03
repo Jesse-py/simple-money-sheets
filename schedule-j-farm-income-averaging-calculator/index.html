@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule J Calculator: Farm Income Averaging (2025 and 2026)</title>
+<meta name="description" content="Free Schedule J calculator for farmers and commercial fishermen. Enter this year's taxable income and your last 3 years; it fills in Schedule J line by line and finds how much farm income to average for the lowest tax.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/schedule-j-farm-income-averaging-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Schedule J Farm Income Averaging Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Schedule J Farm Income Averaging Calculator</h1>
+  <p class="lede">Had a big year farming or fishing? Schedule J lets you tax part of it at the rates of your last 3 years. Enter this year's numbers and your 3 prior returns. The calculator fills in Schedule J line by line, compares it with your regular tax, and finds the amount to average that gives the lowest tax. It runs entirely in your browser.</p>
+
+  <section class="card">
+    <h2 style="margin-top:0">This year</h2>
+    <div class="fields">
+      <div><label for="year">Tax year you're filing</label><select id="year"><option value="2026">2026 (filed in 2027)</option><option value="2025">2025 (filed in 2026)</option></select></div>
+      <div><label for="status">Filing status this year</label><select id="status"></select></div>
+      <div><label for="ti">Taxable income (Form 1040 line 15) ($)</label><input id="ti" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="pref">Qualified dividends + net capital gain, all sources ($)</label><input id="pref" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <p class="small muted">The second box is line 4 of the Qualified Dividends and Capital Gain Tax Worksheet (qualified dividends plus the smaller of Schedule D line 15 or 16). Leave it blank if you have none.</p>
+
+    <h2>Your farming or fishing income</h2>
+    <div class="fields">
+      <div><label for="farmOrd">Farm or fishing income, ordinary part ($)</label><input id="farmOrd" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="farmCg">Farm or fishing net capital gain ($)</label><input id="farmCg" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+    </div>
+    <p class="small muted">Your taxable income from farming or fishing: Schedule F or C profit, farm gains on Form 4797, share-based crew pay, minus the farm share of the self-employment tax deduction and other farm deductions. The capital gain part is net long-term gain from farm property, such as raised breeding or dairy livestock held long enough. Land sales don't count. <a href="#what-counts">What counts</a>.</p>
+    <div class="fields">
+      <div><label for="efiIn">Elect this amount (blank = find the best) ($)</label><input id="efiIn" type="number" min="0" step="1" inputmode="decimal" placeholder="best amount"></div>
+      <div><label for="efiCgIn">&hellip;of which capital gain (line 2b) ($)</label><input id="efiCgIn" type="number" min="0" step="1" inputmode="decimal" placeholder="0"></div>
+    </div>
+
+    <h2>Your 3 base years</h2>
+    <p class="small muted">From each year's Form 1040: taxable income (line 15) and tax (line 16). If that year's taxable income was zero or less, enter the negative amount from the Schedule J Taxable Income Worksheet. If you used Schedule J in any of these years, use the amounts the Schedule J line 5, 9, 13 and 19-21 instructions point to instead. Leave a tax blank and we'll estimate it from the taxable income.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Year</th><th>Filing status</th><th>Taxable income ($)</th><th>Tax, line 16 ($)</th><th>Qualified dividends + net capital gain ($)</th></tr></thead>
+      <tbody id="baseRows"></tbody>
+    </table></div>
+    <p><button type="button" class="btn" id="example">Load the worked example</button></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Your Schedule J result</h2>
+    <div class="stats" id="stats"></div>
+    <p id="summary"></p>
+    <div id="compare"></div>
+    <h3>Schedule J, line by line</h3>
+    <div class="table-scroll"><table id="lines"></table></div>
+    <p class="small muted" id="note"></p>
+  </section>
+
+  <article>
+    <h2>How farm income averaging works</h2>
+    <p>Farm and fishing income swings a lot from year to year. Schedule J evens out the tax: you pick an amount of this year's farm income (your "elected farm income") and, instead of taxing it at this year's top rate, add one third of it to each of the 3 prior years and pay the extra tax those years would have owed. Your tax for the year is:</p>
+    <ul>
+      <li>the tax on this year's taxable income minus the elected amount, at this year's rates, plus</li>
+      <li>for each of the 3 base years, the tax on that year's taxable income plus one third of the elected amount at that year's rates, minus the tax you actually paid that year.</li>
+    </ul>
+    <p>It saves money when this year's income is high and at least one base year had room in a lower bracket. For a 2026 return the base years are 2023, 2024 and 2025; for a 2025 return, 2022 to 2024. You don't amend the old returns, and you don't have to have farmed in the base years. Your filing status can be different in each year.</p>
+
+    <h2>Why averaging everything is often wrong</h2>
+    <p>Each extra dollar you elect comes out of this year's top bracket and goes, a third each, into the base years' brackets. Once those base years fill up to the same rate you're paying now, electing more saves nothing, and it uses up room you may want for averaging in the next 3 years (a future Schedule J uses this year's Schedule J amounts as its base). The calculator tries every bracket edge and keeps the smallest amount that reaches the lowest tax. Set "Elect this amount" to see any other amount.</p>
+
+    <h2 id="what-counts">What counts as farm or fishing income</h2>
+    <ul>
+      <li><strong>Farming:</strong> growing crops, fruit, nuts, nursery stock or sod; raising, feeding and caring for animals; and share-rent from a written lease signed before the tenant starts work. Not contract harvesting, and not buying and reselling animals or plants someone else raised.</li>
+      <li><strong>Fishing:</strong> commercial fishing whose catch is meant for sale, including crew pay based on a share of the catch. Not scientific research.</li>
+      <li><strong>Included:</strong> gain or loss on property used in the business for a substantial time (machinery, breeding livestock), even if sold within about a year after you stop farming. Wages from your own farming S corporation count.</li>
+      <li><strong>Not included:</strong> gain on land, or on development, grazing and similar rights. Losses from other businesses still lower the most you can elect, because it can't be more than your taxable income.</li>
+    </ul>
+
+    <h2>Example: a strong cattle year</h2>
+    <p>A single rancher's 2025 taxable income is $150,000, all from farming. Taxable income was $20,000 in each of 2022, 2023 and 2024. Without Schedule J the 2025 tax is $28,847. Electing $90,000 moves $30,000 into each base year at 12% to 22% instead of 24% this year: the 2025 Schedule J tax is $20,546, about $8,300 less. The <strong>Load the worked example</strong> button fills this in and finds a slightly better amount.</p>
+
+    <h2>Things to know before you file</h2>
+    <ul>
+      <li><strong>Self-employment tax doesn't change.</strong> Schedule J only changes income tax. SE tax is still figured on this year's full farm profit.</li>
+      <li><strong>It can't create AMT.</strong> For the alternative minimum tax, the regular tax is figured as if you hadn't averaged (IRC 55(c)(2)), so averaging can't push you into AMT. If you owe AMT anyway, see Form 6251.</li>
+      <li><strong>State tax:</strong> most states don't follow Schedule J. Your state tax is figured on your income as usual.</li>
+      <li><strong>Base years with low or negative income:</strong> a base year below zero absorbs the elected income before any tax is due, which is where averaging saves most. You need the Taxable Income Worksheet in the Schedule J instructions (NOLs and capital loss carryovers change the number).</li>
+      <li><strong>You can change your mind:</strong> you can make the election on a late or amended return, or change the amount or drop it, as long as the time to claim a refund for that year is still open (Reg. 1.1301-1(c)).</li>
+      <li><strong>A printing error in the IRS instructions:</strong> the 2023 rate schedule for married filing jointly in the 2025 Schedule J instructions shows $32,528 for the 24% bracket. Rev. Proc. 2022-38 (and the next row of the same table) give $32,580, which this calculator uses. Using the printed figure would understate 2023 tax by $52.</li>
+    </ul>
+
+    <h2>What this calculator doesn't cover</h2>
+    <ul>
+      <li>Unrecaptured section 1250 gain (Schedule J line 2c), 28% rate gain, and the Schedule D Tax Worksheet cases that need them. With gains like these, use the worksheet itself.</li>
+      <li>Foreign earned income (Form 2555), investment interest elections (Form 4952), and Form 8615 or 8814 amounts.</li>
+      <li>Figuring your farm income or a negative base year for you: it takes the amounts you enter.</li>
+      <li>The 2026 Schedule J itself, which the IRS hasn't released yet. The 2026 results use the 2026 rates from Rev. Proc. 2025-32 and the 2025 form's lines, which have stayed the same for years. Check the 2026 form when it's out.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <details><summary>Do I have to have farmed in the base years?</summary><p>No. The IRS instructions say you don't need to have been farming or fishing in the base years. Only this year's income has to be from a farming or fishing business.</p></details>
+    <details><summary>Why is my estimated base-year tax a few dollars off my return?</summary><p>Returns under $100,000 use the Tax Table, which taxes the middle of a $50 row. We estimate blank base-year taxes the same way, but other taxes on line 16 (Form 8814, 4972) or a different worksheet change it. Enter the tax from your return for an exact Schedule J.</p></details>
+    <details><summary>Does this calculator store my data?</summary><p>No. Everything is calculated in your browser, and nothing you type is sent anywhere.</p></details>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>The method, who qualifies, and what counts as elected farm income: <a href="https://www.law.cornell.edu/uscode/text/26/1301">IRC section 1301</a>; <a href="https://www.law.cornell.edu/cfr/text/26/1.1301-1">Treas. Reg. 1.1301-1</a> (sections (a)(2) and (e), including the limit to taxable income and to total net capital gain).</li>
+      <li>Schedule J lines 1-23, the 2022-2024 Tax Rate Schedules and capital gain worksheets, the Taxable Income Worksheets, and the 1/3 allocation of line 2b: <a href="https://www.irs.gov/forms-pubs/about-schedule-j-form-1040">2025 Schedule J</a> and <a href="https://www.irs.gov/instructions/i1040sj">its instructions</a>.</li>
+      <li>2025 rates, the Tax Table and the 2025 Qualified Dividends and Capital Gain Tax Worksheet: <a href="https://www.irs.gov/instructions/i1040gi">2025 Instructions for Form 1040</a>. 2026 rates and the 0% and 15% capital gain breakpoints: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32</a>, sections 4.01 and 4.03. 2023 rates: <a href="https://www.irs.gov/pub/irs-drop/rp-22-38.pdf">Rev. Proc. 2022-38</a>.</li>
+      <li>Averaging and the alternative minimum tax: <a href="https://www.law.cornell.edu/uscode/text/26/55">IRC section 55(c)(2)</a>.</li>
+    </ul>
+    <p class="small muted">Last checked December 3, 2026. For education and planning only, not tax advice.</p>
+    <h2>Related calculators</h2>
+    <p>Paying estimated tax on farm income? Farmers who get two thirds of their gross income from farming have their own rules; see the <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> and the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>. Filed or paid late? Try the <a href="../irs-penalty-and-interest-calculator/">IRS penalty and interest calculator</a>.</p>
+  </article>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a><a href="../irs-penalty-and-interest-calculator/">IRS penalty and interest calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/farm-avg-engine.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const E = window.FarmAvgEngine;
+  const money = (n, d = 0) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d });
+  const whole = n => Math.round(n).toLocaleString('en-US');
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const STATUSES = [['single', 'Single'], ['mfj', 'Married filing jointly'], ['mfs', 'Married filing separately'], ['hoh', 'Head of household'], ['qss', 'Qualifying surviving spouse']];
+  const opts = STATUSES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  $('status').innerHTML = opts;
+  $('baseRows').innerHTML = [0, 1, 2].map(i => `<tr><td id="b${i}y"></td>` +
+    `<td><select id="b${i}st" aria-label="Filing status, base year ${i + 1}">${opts}</select></td>` +
+    `<td><input id="b${i}ti" type="number" step="1" inputmode="decimal" aria-label="Taxable income, base year ${i + 1}"></td>` +
+    `<td><input id="b${i}tax" type="number" min="0" step="1" inputmode="decimal" placeholder="estimate" aria-label="Tax, base year ${i + 1}"></td>` +
+    `<td><input id="b${i}pref" type="number" min="0" step="1" inputmode="decimal" placeholder="0" aria-label="Qualified dividends and net capital gain, base year ${i + 1}"></td></tr>`).join('');
+  let lastStatus = 'single';
+  const num = id => { const v = $(id).value.trim(); return v === '' ? null : Number(v); };
+
+  function render() {
+    const year = Number($('year').value);
+    [0, 1, 2].forEach(i => { $('b' + i + 'y').textContent = String(year - 3 + i); });
+    const notes = [];
+    const ti = num('ti'), farmOrd = num('farmOrd') || 0, farmCg = num('farmCg') || 0;
+    const baseTi = [0, 1, 2].map(i => num('b' + i + 'ti'));
+    if (ti === null || ti <= 0 || (farmOrd <= 0 && farmCg <= 0) || baseTi.some(v => v === null)) {
+      $('stats').innerHTML = ''; $('compare').innerHTML = ''; $('lines').innerHTML = ''; $('note').textContent = '';
+      $('summary').textContent = 'Enter this year\'s taxable income, your farm or fishing income, and the taxable income for each of the 3 base years.';
+      return;
+    }
+    const pref = Math.max(num('pref') || 0, farmCg);
+    if (farmCg > (num('pref') || 0)) notes.push('Your farm capital gain is more than the qualified dividends and capital gain you entered, so we used the farm gain as that total.');
+    const inp = {
+      year, status: $('status').value, ti, pref,
+      base: [0, 1, 2].map(i => ({ status: $('b' + i + 'st').value, ti: baseTi[i], tax: num('b' + i + 'tax'), pref: num('b' + i + 'pref') || 0 })),
+    };
+    const maxOrd = Math.min(farmOrd, ti), maxCg = Math.min(farmCg, pref, ti);
+    if (farmOrd + farmCg > ti) notes.push(`Elected farm income can't exceed your taxable income (${money(ti)}), so the most you can elect is ${money(ti)}.`);
+    const bst = E.best(inp, maxOrd, maxCg);
+    const efiIn = num('efiIn');
+    let r, chosen;
+    if (efiIn !== null) {
+      let efi = Math.max(0, Math.min(efiIn, maxOrd + maxCg, ti));
+      let efiCg = Math.max(0, Math.min(num('efiCgIn') || 0, efi, maxCg));
+      if (efi - efiCg > maxOrd) efi = maxOrd + efiCg;
+      if (efi !== efiIn) notes.push(`We capped the amount you entered at ${money(efi)}, the most your farm income and taxable income allow.`);
+      r = E.compute(Object.assign({}, inp, { efi, efiCg }));
+      chosen = { efi, efiCg };
+    } else {
+      r = bst.result; chosen = { efi: bst.efi, efiCg: bst.efiCg };
+    }
+    const L = r.lines;
+    const saving = r.saving;
+    $('stats').innerHTML = stat('Tax with Schedule J', money(L[23])) + stat('Regular tax', money(r.regular)) +
+      stat(saving > 0 ? 'Schedule J saves' : 'Schedule J costs more by', money(Math.abs(saving)), saving > 0) + stat('Amount averaged', money(chosen.efi));
+    let summary;
+    if (efiIn === null) {
+      if (bst.efi === 0 || bst.result.saving <= 0) summary = `Averaging doesn't lower your ${year} tax: your base years have no room in a lower bracket than this year's. Don't file Schedule J.`;
+      else summary = `Elect ${money(bst.efi)} on Schedule J line 2a${bst.efiCg > 0 ? ` (${money(bst.efiCg)} of it capital gain, line 2b)` : ''}. That saves ${money(bst.result.saving)} compared with your regular tax. Electing more than that saves nothing extra and uses up base-year room you may want for averaging in the next 3 years.`;
+    } else {
+      summary = saving > 0 ? `Electing ${money(chosen.efi)} saves ${money(saving)}.` : `Electing ${money(chosen.efi)} doesn't save anything; don't attach Schedule J.`;
+      if (bst.result.scheduleJ < r.scheduleJ - 0.5) summary += ` The best amount is ${money(bst.efi)}${bst.efiCg > 0 ? ` (${money(bst.efiCg)} capital gain)` : ''}, which saves ${money(bst.result.saving)}.`;
+      else if (saving > 0) summary += ' No other amount saves more.';
+    }
+    $('summary').textContent = summary;
+
+    // How the tax changes with the amount averaged (ordinary income first, the chosen capital gain share kept).
+    const cap = maxOrd + maxCg;
+    const shares = [...new Set([0.25, 0.5, 0.75, 1].map(f => Math.round(cap * f)).concat([Math.round(chosen.efi)]))].sort((a, b) => a - b);
+    $('compare').innerHTML = '<h3>Tax at other amounts</h3><div class="table-scroll"><table><thead><tr><th class="num">Amount averaged</th><th class="num">Tax with Schedule J</th><th class="num">Saving</th></tr></thead><tbody>' +
+      shares.map(e => {
+        const c = Math.min(maxCg, chosen.efi > 0 ? Math.round(e * chosen.efiCg / chosen.efi) : 0);
+        const x = E.compute(Object.assign({}, inp, { efi: Math.min(e, c + maxOrd), efiCg: c }));
+        const mark = e === Math.round(chosen.efi) ? ' <strong>(this result)</strong>' : '';
+        return `<tr><td class="num">${money(x.lines['2a'])}${mark}</td><td class="num">${money(x.lines[23])}</td><td class="num">${money(x.saving)}</td></tr>`;
+      }).join('') + '</tbody></table></div>';
+
+    const y = r.years;
+    const rows = [
+      ['1', 'Taxable income', L[1]], ['2a', 'Elected farm income', L['2a']], ['2b', '&hellip;of which net capital gain', L['2b']],
+      ['3', 'Line 1 minus line 2a', L[3]], ['4', `Tax on line 3 at ${year} rates`, L[4]],
+      ['5', `${y[0]} taxable income`, L[5]], ['6', 'One third of line 2a', L[6]], ['7', 'Lines 5 + 6 (not below 0)', L[7]], ['8', `Tax on line 7 at ${y[0]} rates`, L[8]],
+      ['9', `${y[1]} taxable income`, L[9]], ['10', 'One third of line 2a', L[10]], ['11', 'Lines 9 + 10', L[11]], ['12', `Tax on line 11 at ${y[1]} rates`, L[12]],
+      ['13', `${y[2]} taxable income`, L[13]], ['14', 'One third of line 2a', L[14]], ['15', 'Lines 13 + 14', L[15]], ['16', `Tax on line 15 at ${y[2]} rates`, L[16]],
+      ['17', 'Lines 4 + 8 + 12 + 16', L[17]], ['18', 'Line 17', L[18]],
+      ['19', `${y[0]} tax${r.base[0].estimated ? ' (estimated)' : ''}`, L[19]], ['20', `${y[1]} tax${r.base[1].estimated ? ' (estimated)' : ''}`, L[20]], ['21', `${y[2]} tax${r.base[2].estimated ? ' (estimated)' : ''}`, L[21]],
+      ['22', 'Lines 19 + 20 + 21', L[22]], ['23', '<strong>Tax: line 18 minus line 22</strong>', L[23]],
+    ];
+    $('lines').innerHTML = '<thead><tr><th>Line</th><th>What it is</th><th class="num">Amount</th></tr></thead><tbody>' +
+      rows.map(([k, t, v]) => `<tr><td>${k}</td><td>${t}</td><td class="num">${v < 0 ? '&minus;' : ''}$${whole(Math.abs(v))}</td></tr>`).join('') + '</tbody>';
+
+    if (r.base.some(b => b.estimated)) notes.push('Base-year taxes left blank are estimated from the taxable income with that year\'s Tax Table; enter the tax from each return for an exact result.');
+    notes.push('Amounts are rounded to whole dollars here; Schedule J lets you round the same way. Self-employment tax and state tax are not affected.');
+    $('note').textContent = notes.join(' ');
+  }
+
+  $('status').addEventListener('change', () => {
+    [0, 1, 2].forEach(i => { if ($('b' + i + 'st').value === lastStatus) $('b' + i + 'st').value = $('status').value; });
+    lastStatus = $('status').value; render();
+  });
+  $('example').addEventListener('click', () => {
+    document.querySelectorAll('section.card input').forEach(i => { i.value = ''; });
+    $('year').value = '2025'; $('status').value = 'single'; lastStatus = 'single';
+    $('ti').value = 150000; $('farmOrd').value = 150000;
+    [0, 1, 2].forEach(i => { $('b' + i + 'st').value = 'single'; $('b' + i + 'ti').value = 20000; });
+    render();
+  });
+  document.querySelectorAll('section.card input').forEach(el => el.addEventListener('input', render));
+  document.querySelectorAll('section.card select').forEach(el => el.addEventListener('change', render));
+  $('year').addEventListener('change', render);
+  window.FarmAvgPage = { render };
+  render();
+})();
+</script>
+</body>
+</html>
