@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 941 Late Deposit Penalty Calculator (2%, 5%, 10%, 15%)</title>
+<meta name="description" content="Made a payroll tax deposit late? Figure the IRS failure-to-deposit penalty for a Form 941 quarter: deposit due dates, the 2/5/10/15% tiers, how the IRS applies your deposits, and the designation that lowers the penalty.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/form-941-late-deposit-penalty-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Form 941 Late Deposit Penalty Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Form 941 Late Deposit Penalty Calculator</h1>
+  <p class="lede">Missed or late on a payroll tax deposit? Enter your paydays and your deposits for one quarter. The calculator works out each deposit's due date, the IRS failure-to-deposit penalty (2%, 5%, 10% or 15%), and how much lower it can be if you tell the IRS which deposit goes with which payday. It runs entirely in your browser.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="quarter">Form 941 quarter</label><select id="quarter"></select></div>
+      <div><label for="schedule">Your deposit schedule</label>
+        <select id="schedule"><option value="monthly">Monthly</option><option value="semiweekly">Semiweekly</option></select></div>
+      <div><label for="asOf">Figure the penalty as of</label><input id="asOf" type="date"></div>
+    </div>
+    <p class="small muted">Monthly if the taxes on your Forms 941 for the 4 quarters from July 1 two years ago to June 30 last year were $50,000 or less (and for your first year in business); semiweekly if more. It doesn't depend on how often you pay people. <a href="#schedules">How to tell</a>.</p>
+
+    <div id="rows">
+      <h2>Paydays and the tax on each</h2>
+      <p class="small muted">The federal income tax withheld plus both halves of Social Security and Medicare for each payday: the amounts on Form 941 line 16 or Schedule B. Use the date wages were paid, not the pay period.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Payday</th><th>Tax for that payday ($)</th></tr></thead>
+        <tbody id="paydays"></tbody>
+      </table></div>
+      <p><button type="button" class="btn ghost" id="addPay">Add a payday</button></p>
+
+      <h2>Deposits and payments you made</h2>
+      <p class="small muted">Every deposit for this quarter's taxes, including any made late or after an IRS notice. Tick the box if it was paid by check, with the return, or any way other than an electronic deposit (EFTPS, IRS Direct Pay, your business tax account, or a payroll provider's EFT).</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Date</th><th>Amount ($)</th><th>Not an EFT deposit</th></tr></thead>
+        <tbody id="deposits"></tbody>
+      </table></div>
+      <p><button type="button" class="btn ghost" id="addDep">Add a deposit</button></p>
+    </div>
+
+    <div class="fields">
+      <div><label for="notice">Date of the first IRS notice asking for the tax (if any)</label><input id="notice" type="date"></div>
+      <div><label for="demand">Date of a notice demanding immediate payment (if any)</label><input id="demand" type="date"></div>
+    </div>
+    <p><label><input id="priorSmall" type="checkbox"> My Form 941 total tax (line 12) for the previous quarter was under $2,500</label></p>
+    <p><button type="button" class="btn" id="example">Load the worked example</button></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Your deposit penalty</h2>
+    <div class="stats" id="stats"></div>
+    <p id="summary"></p>
+    <div id="designation"></div>
+    <h3>Deposit by deposit</h3>
+    <div class="table-scroll"><table id="periods"></table></div>
+    <p class="small muted" id="note"></p>
+  </section>
+
+  <article>
+    <h2>How the failure-to-deposit penalty works</h2>
+    <p>Employers have to deposit withheld income tax and Social Security and Medicare taxes electronically by set due dates. A deposit that's late, short, or made the wrong way gets a penalty on the amount not deposited properly. The rate depends on how many calendar days late it is, counted from the due date:</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Deposit made</th><th class="num">Penalty</th></tr></thead>
+      <tbody>
+        <tr><td>1 to 5 days late</td><td class="num">2%</td></tr>
+        <tr><td>6 to 15 days late</td><td class="num">5%</td></tr>
+        <tr><td>16 or more days late</td><td class="num">10%</td></tr>
+        <tr><td>Paid directly to the IRS (check, with the return) instead of deposited electronically</td><td class="num">10%</td></tr>
+        <tr><td>Still unpaid more than 10 days after the first IRS notice, or on the day you get a demand for immediate payment</td><td class="num">15%</td></tr>
+      </tbody>
+    </table></div>
+    <p>The rates don't stack: a deposit 20 days late costs 10%, not 2% + 5% + 10%. If a due date falls on a weekend or a Washington, DC legal holiday, a deposit on the next business day is on time, and days late count from that day.</p>
+
+    <h2 id="schedules">When deposits are due</h2>
+    <ul>
+      <li><strong>Monthly schedule:</strong> taxes for paydays in a month are due by the 15th of the next month.</li>
+      <li><strong>Semiweekly schedule:</strong> taxes for Wednesday, Thursday or Friday paydays are due the next Wednesday; for Saturday to Tuesday paydays, the next Friday. You always get at least 3 business days, so a holiday pushes the date back a day.</li>
+      <li><strong>$100,000 next-day rule:</strong> once you pile up $100,000 or more of tax in one deposit period, it's due the next business day. A monthly depositor who hits this becomes a semiweekly depositor from the next day for the rest of the year and the next year.</li>
+      <li><strong>Under $2,500 a quarter:</strong> if your total tax for this quarter or the previous one is under $2,500 (and you never hit $100,000 in a day), you can pay with a timely filed Form 941 and owe no deposit penalty.</li>
+      <li><strong>Small shortfalls:</strong> a deposit short by no more than the greater of $100 or 2% isn't penalized if you make up the difference by the makeup date (for monthly depositors, the Form 941 due date; for semiweekly depositors, the first Wednesday or Friday on or after the 15th of the next month, or the 941 due date if earlier).</li>
+    </ul>
+    <p>Form 941 itself is due the last day of the month after the quarter: April 30, July 31, October 31 and January 31 (the next business day if that's a weekend or holiday).</p>
+
+    <h2>Why the IRS order of deposits matters</h2>
+    <p>By law, the IRS applies each deposit to the <strong>most recently ended</strong> deposit period in the quarter that isn't paid yet, then works backward, and puts anything extra toward later periods. So if you miss one deposit and then keep depositing on time, each later deposit can be counted against the period you missed instead of the one you meant to pay. One missed deposit can turn into a late penalty on every deposit after it.</p>
+    <p>You can fix that. Within <strong>90 days of the date on the penalty notice</strong>, you can tell the IRS which period each deposit is for (designate the deposits) by calling the number on the notice or writing to the address on it with a corrected deposit schedule. The IRS then refigures the penalty. The calculator shows both numbers and the designation that gives the lower one.</p>
+
+    <h2>Example: one missed deposit, then on time</h2>
+    <p>A monthly depositor owes $10,000 of payroll tax for each of April, May and June 2026, due May 15, June 15 and July 15. The April deposit is forgotten. The owner deposits $10,000 on May 26, June 25 and July 27, thinking each one covers the month before.</p>
+    <ul>
+      <li><strong>IRS order:</strong> each deposit goes to the most recently ended month that's unpaid. May 26 pays April (11 days late, 5%), June 25 pays May (10 days late, 5%), July 27 pays June (12 days late, 5%): <strong>$1,500</strong>.</li>
+      <li><strong>Designated:</strong> May 26 pays May and June 25 pays June, both before they were due, and July 27 pays April, 73 days late at 10%: <strong>$1,000</strong>. Telling the IRS saves $500.</li>
+    </ul>
+
+    <h2>Ways to remove the penalty</h2>
+    <ul>
+      <li><strong>Automatic Exemption from Penalty (2026 quarters and later):</strong> the IRS says that from 2026 quarterly returns, if you filed and paid on time for the 12 quarters before, it won't assess the deposit penalty at all and will send a letter saying so.</li>
+      <li><strong>First Time Abate:</strong> for earlier quarters, with the same clean record, call the number on your notice or send Form 843 to ask for removal. It isn't available if the IRS waived the deposit penalty 4 or more times in the prior 3 years, or if the penalty was for not using EFTPS.</li>
+      <li><strong>First quarter or first change:</strong> the IRS may waive the penalty for an inadvertent failure in the first quarter you had to deposit, or the first deposit after your schedule changed, if you filed the return on time (and your business is under the size limits: net worth $7 million or less and no more than 500 employees). It may also waive it the first time you sent a deposit to the IRS instead of depositing it.</li>
+      <li><strong>Reasonable cause:</strong> a serious illness, a disaster, or a bank error you couldn't control can qualify. Explain it in writing or by phone after you get the notice.</li>
+      <li><strong>No bank account:</strong> if a bank turned you down, the IRS has a separate request process for the EFT part of the penalty.</li>
+    </ul>
+
+    <h2>What this calculator doesn't cover</h2>
+    <ul>
+      <li>The separate penalties for filing Form 941 late (5% a month of the unpaid tax, up to 25%) or paying the balance late, and interest. The <a href="../irs-penalty-and-interest-calculator/">IRS penalty and interest calculator</a> explains those rules for income tax returns.</li>
+      <li>The "averaged" penalty the IRS can charge when the monthly lines on Form 941 or Schedule B are left blank or don't add up: then it spreads your tax evenly over the quarter instead of using your real paydays.</li>
+      <li>Whether a small shortfall was made up in time (it flags shortfalls small enough to qualify), the special January rule for former Form 944 filers, and Forms 943, 944 and 945.</li>
+      <li>Credits that reduce your deposits (such as the research payroll tax credit) and adjustments from a Form 941-X. IRS notices can differ by a few dollars.</li>
+      <li>The trust fund recovery penalty, which can make owners and other responsible people personally liable for withheld taxes that weren't paid over.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <details><summary>I deposited the full amount, just a few days late. What do I owe?</summary><p>2% of the deposit if it was 1 to 5 days late, 5% if 6 to 15 days. There's no extra charge for a deposit that was on time just because an earlier one was late, unless the IRS applies it to the earlier period; that's what designation fixes.</p></details>
+    <details><summary>Do I owe interest on the penalty?</summary><p>The IRS charges interest on penalties; when it starts depends on the penalty. Pay the notice by its due date to keep it small. If the penalty is removed, the interest on it comes off too.</p></details>
+    <details><summary>Does this calculator store my data?</summary><p>No. Everything is calculated in your browser, and nothing you type is sent anywhere.</p></details>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>Penalty rates, the 15% notice rule, the first-quarter waiver, and designation within 90 days: <a href="https://www.law.cornell.edu/uscode/text/26/6656">IRC section 6656</a>; <a href="https://www.irs.gov/payments/failure-to-deposit-penalty">IRS: Failure to deposit penalty</a>.</li>
+      <li>Deposit schedules, due dates, the 2026 legal holidays, the $100,000 rule, payment with the return, the accuracy-of-deposits rule, the 10% rate for amounts paid directly to the IRS, the order deposits are applied, and the averaged penalty: <a href="https://www.irs.gov/publications/p15">IRS Publication 15 (2026), section 11</a>.</li>
+      <li>How the IRS applies deposits (most recently ended period first) and its worked examples, used as tests here: <a href="https://www.irs.gov/pub/irs-irbs/irb01-50.pdf">Rev. Proc. 2001-58</a>, Internal Revenue Bulletin 2001-50, page 579.</li>
+      <li>Days late from the due date, business days and DC legal holidays: <a href="https://www.irs.gov/irm/part20/irm_20-001-004r">IRM 20.1.4, Failure to Deposit Penalty</a>.</li>
+      <li>Automatic Exemption from Penalty and First Time Abate: <a href="https://www.irs.gov/payments/administrative-penalty-relief">IRS: Administrative penalty relief</a>.</li>
+    </ul>
+    <p class="small muted">Last checked December 3, 2026. For education and planning only, not tax advice.</p>
+    <h2>Related calculators</h2>
+    <p>Late on your own return too? See the <a href="../irs-penalty-and-interest-calculator/">IRS penalty and interest calculator</a> and the <a href="../estimated-tax-penalty-calculator/">estimated tax penalty calculator</a>. Weighing a hire? The <a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a> compares the cost of a contractor and an employee.</p>
+  </article>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../irs-penalty-and-interest-calculator/">IRS penalty and interest calculator</a><a href="../estimated-tax-penalty-calculator/">Estimated tax penalty calculator</a><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/ftd-penalty-engine.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const E = window.FtdEngine;
+  const money = (n, d = 2) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const long = s => { const [y, m, d] = s.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+  const short = s => { const [, m, d] = s.split('-').map(Number); return `${MONTHS[m - 1].slice(0, 3)} ${d}`; };
+  const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
+  $('asOf').value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+  // Quarters from Q1 2024 to the current quarter; default to the last full quarter.
+  const curQ = Math.floor(now.getMonth() / 3) + 1;
+  const opts = [];
+  for (let y = now.getFullYear(); y >= 2024; y--) for (let q = 4; q >= 1; q--) if (y < now.getFullYear() || q <= curQ) opts.push([y, q]);
+  const RANGE = ['January to March', 'April to June', 'July to September', 'October to December'];
+  $('quarter').innerHTML = opts.map(([y, q]) => `<option value="${y}-${q}">Q${q} ${y} (${RANGE[q - 1]})</option>`).join('');
+  if (opts.length > 1) $('quarter').value = opts[1].join('-');
+
+  let nPay = 0, nDep = 0;
+  function addPay() {
+    const i = nPay++;
+    $('paydays').insertAdjacentHTML('beforeend', `<tr><td><input id="p${i}" type="date" aria-label="Payday ${i + 1}"></td><td><input id="l${i}" type="number" min="0" step="100" inputmode="decimal" aria-label="Tax for payday ${i + 1}"></td></tr>`);
+    $('p' + i).addEventListener('input', render); $('l' + i).addEventListener('input', render);
+  }
+  function addDep() {
+    const i = nDep++;
+    $('deposits').insertAdjacentHTML('beforeend', `<tr><td><input id="dd${i}" type="date" aria-label="Deposit ${i + 1} date"></td><td><input id="da${i}" type="number" min="0" step="100" inputmode="decimal" aria-label="Deposit ${i + 1} amount"></td><td><input id="dc${i}" type="checkbox" aria-label="Deposit ${i + 1} was not an EFT deposit"></td></tr>`);
+    $('dd' + i).addEventListener('input', render); $('da' + i).addEventListener('input', render); $('dc' + i).addEventListener('change', render);
+  }
+  for (let i = 0; i < 4; i++) { addPay(); addDep(); }
+  $('addPay').addEventListener('click', () => { addPay(); $('p' + (nPay - 1)).focus(); });
+  $('addDep').addEventListener('click', () => { addDep(); $('dd' + (nDep - 1)).focus(); });
+
+  function render() {
+    const [year, quarter] = $('quarter').value.split('-').map(Number);
+    const inp = {
+      schedule: $('schedule').value, year, quarter, asOf: $('asOf').value, noticeDate: $('notice').value, demandDate: $('demand').value,
+      priorSmall: $('priorSmall').checked,
+      liabilities: Array.from({ length: nPay }, (_, i) => ({ date: $('p' + i).value, amount: parseFloat($('l' + i).value) })),
+      deposits: Array.from({ length: nDep }, (_, i) => ({ date: $('dd' + i).value, amount: parseFloat($('da' + i).value), eft: !$('dc' + i).checked })),
+    };
+    const clear = msg => { $('stats').innerHTML = ''; $('summary').textContent = msg; $('designation').innerHTML = ''; $('periods').innerHTML = ''; $('note').textContent = ''; };
+    if (!E.valid(inp.asOf)) return clear('Pick the date to figure the penalty as of.');
+    const r = E.compute(inp);
+    if (!r.ok) return clear('Check the notice dates you entered.');
+    if (r.total === 0) return clear(`Enter at least one payday in ${$('quarter').selectedOptions[0].textContent} and the tax for it.`);
+
+    const notes = [];
+    if (r.outside) notes.push(`${r.outside} payday${r.outside === 1 ? ' is' : 's are'} outside this quarter and left out.`);
+    if (r.ignored) notes.push(`${r.ignored} deposit${r.ignored === 1 ? ' is' : 's are'} dated after ${long(inp.asOf)} and left out.`);
+
+    if (r.deMinimis) {
+      $('stats').innerHTML = stat('Deposit penalty', money(0), true) + stat('Tax for the quarter', money(r.total));
+      $('summary').textContent = (r.total < 2500 ? `Your tax for the quarter is ${money(r.total)}, under $2,500,` : 'Your tax for the previous quarter was under $2,500,') +
+        ` so you didn't have to make deposits: you can pay with Form 941 by ${long(r.returnDue)} with no deposit penalty, as long as you file on time and pay the balance with the return.`;
+      $('designation').innerHTML = ''; $('periods').innerHTML = ''; $('note').textContent = notes.join(' ');
+      return;
+    }
+
+    const irs = r.irs, best = r.best;
+    $('stats').innerHTML = stat('Penalty, IRS order', money(irs.penalty)) + stat('Penalty if you designate', money(best.penalty), true) +
+      stat('Tax for the quarter', money(r.total)) + stat('Not yet deposited', money(irs.unpaid));
+
+    let summary;
+    if (irs.penalty === 0) summary = `No deposit penalty: every deposit was made on time${irs.unpaid > 0 ? ' so far' : ''}.`;
+    else {
+      const late = irs.obligations.filter(o => o.penalty > 0).length;
+      summary = `As of ${long(inp.asOf)}, ${late} of the quarter's ${irs.obligations.length} deposit${irs.obligations.length === 1 ? '' : 's'} ${late === 1 ? 'was' : 'were'} late or short, for a penalty of ${money(irs.penalty)} the way the IRS applies deposits.`;
+      if (r.saving > 0) summary += ` If you designate which period each deposit is for, it drops to ${money(best.penalty)}, saving ${money(r.saving)}. Do it within 90 days of the date on the IRS penalty notice by calling the number on the notice or writing to the address on it.`;
+      else summary += ' Designating deposits wouldn\'t lower it: the IRS order already gives the smallest penalty.';
+      if (irs.unpaid > 0) summary += ` ${money(irs.unpaid)} hasn't been deposited yet. Its penalty above assumes you deposit it on ${long(inp.asOf)}; ${r.cutoff ? `anything deposited after ${long(r.cutoff)} is charged 15%` : 'it goes to 15% if still unpaid more than 10 days after an IRS notice'}.`;
+    }
+    $('summary').textContent = summary;
+
+    if (r.saving > 0) {
+      const lines = [];
+      best.obligations.forEach(o => o.parts.forEach(p => lines.push({ date: p.date, amount: p.amount, period: o })));
+      lines.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.period.end - b.period.end));
+      $('designation').innerHTML = '<h3>Designation that gives the lower penalty</h3><div class="table-scroll"><table><thead><tr><th>Deposit</th><th class="num">Amount</th><th>Apply to taxes for</th></tr></thead><tbody>' +
+        lines.map(l => `<tr><td>${long(l.date)}</td><td class="num">${money(l.amount)}</td><td>${label(l.period)}</td></tr>`).join('') + '</tbody></table></div>';
+    } else $('designation').innerHTML = '';
+
+    const partTxt = o => [
+      ...o.parts.map(p => `${short(p.date)}: ${money(p.amount, 0)}${p.rate ? ` (${p.eft ? p.daysLate + ' days late' : 'not EFT'}, ${p.rate}%)` : ''}`),
+      ...(o.unpaid > 0 ? [`not deposited: ${money(o.unpaid, 0)}${o.unpaidRate ? ` (${o.unpaidDaysLate} days, ${o.unpaidRate}%)` : ''}`] : []),
+    ].join('<br>');
+    $('periods').innerHTML = '<thead><tr><th>Paydays</th><th>Due</th><th class="num">Tax</th><th>Paid by (IRS order)</th><th class="num">Penalty, IRS order</th><th class="num">Designated</th></tr></thead><tbody>' +
+      irs.obligations.map((o, j) => `<tr><td>${label(o)}</td><td>${short(o.dueDate)}</td><td class="num">${money(o.amount, 0)}</td><td>${partTxt(o) || '&ndash;'}</td><td class="num">${money(o.penalty)}</td><td class="num">${money(best.obligations[j].penalty)}</td></tr>`).join('') +
+      `</tbody><tfoot><tr><td><strong>Total</strong></td><td></td><td class="num"><strong>${money(r.total, 0)}</strong></td><td></td><td class="num"><strong>${money(irs.penalty)}</strong></td><td class="num"><strong>${money(best.penalty)}</strong></td></tr></tfoot>`;
+
+    if (r.becameSemiweekly) notes.push(`You reached $100,000 in one deposit period, so you became a semiweekly depositor on ${long(r.becameSemiweekly)} for the rest of ${r.year} and all of ${r.year + 1}.`);
+    if (r.nextDay) notes.push('Rows marked "next day" are $100,000 deposits due the next business day.');
+    if (r.anyCheck) notes.push('Amounts paid by check or with the return instead of an EFT deposit get at least 10%. The IRS may waive this the first time it happens.');
+    if (irs.obligations.some(o => o.shortfallNote)) notes.push('A shortfall of no more than $100 or 2% of a deposit isn\'t penalized if you made it up by the makeup date; check the rows with small amounts.');
+    if (r.cutoff) notes.push(`Anything deposited after ${long(r.cutoff)} is charged 15%.`);
+    if (best.excess > 0.005) notes.push(`Your deposits are ${money(best.excess)} more than the tax you entered; the extra is left as a credit.`);
+    notes.push(`Form 941 for this quarter is due ${long(r.returnDue)}.`);
+    $('note').textContent = notes.join(' ');
+  }
+  function label(o) {
+    const what = o.kind === 'monthly' ? `${MONTHS[Number(o.startDate.slice(5, 7)) - 1]} paydays` : o.startDate === o.endDate ? `${short(o.startDate)} payday` : `${short(o.startDate)} to ${short(o.endDate)} paydays`;
+    return o.kind === 'next-day' ? `${what} (next day)` : what;
+  }
+
+  $('example').addEventListener('click', () => {
+    document.querySelectorAll('#rows input').forEach(i => { if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
+    $('quarter').value = '2026-2'; $('schedule').value = 'monthly'; $('notice').value = ''; $('demand').value = ''; $('priorSmall').checked = false;
+    [['2026-04-01', 10000], ['2026-05-01', 10000], ['2026-06-01', 10000]].forEach(([d, a], i) => { $('p' + i).value = d; $('l' + i).value = a; });
+    [['2026-05-26', 10000], ['2026-06-25', 10000], ['2026-07-27', 10000]].forEach(([d, a], i) => { $('dd' + i).value = d; $('da' + i).value = a; });
+    if ($('asOf').value < '2026-07-27') $('asOf').value = '2026-12-01';
+    render();
+  });
+  ['quarter', 'schedule', 'asOf', 'notice', 'demand'].forEach(id => $(id).addEventListener('input', render));
+  ['quarter', 'schedule', 'priorSmall'].forEach(id => $(id).addEventListener('change', render));
+  window.FtdPage = { render };
+  render();
+})();
+</script>
+</body>
+</html>
