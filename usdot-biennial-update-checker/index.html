@@ -136,6 +136,11 @@
     return `USDOT ${dot}: due by the last day of ${MONTHS[s.month - 1]} in every ${s.parity ? 'odd' : 'even'}-numbered year.`;
   }
 
+  // A filing after the due date satisfies it late; say so instead of calling it on time.
+  const prevText = s => s.last > s.prev
+    ? `The last update on file, ${long(s.last)}, came after your ${long(s.prev)} due date: late, but it's on file.`
+    : `The last update on file, ${long(s.last)}, covered your ${long(s.prev)} due date.`;
+
   function calLink(dot, name, due) {
     const href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(E.ics(dot, name, due));
     $('cal').innerHTML = `<a class="btn" id="ics" href="${href}" download="usdot-${dot}-biennial-update.ics">Add ${long(due)} to my calendar</a> <span class="small muted">(.ics file with a reminder 30 days before)</span>`;
@@ -165,10 +170,10 @@
       text = `The file shows an update on ${long(s.last)}, inside the 12 months before your ${long(s.next)} due date, so that one is covered. The next one is due by ${long(s.after)}, and an update filed on or after ${long(s.afterOpens)} counts for it.`;
       cells.push(stat('Status', 'Filed for this cycle', true), stat('Last update on file', long(s.last)), stat('Next due', long(s.after)));
     } else if (s.code === 'current') {
-      text = `The last update on file, ${long(s.last)}, covered your ${long(s.prev)} due date. The next one is due by ${long(s.next)}. An update filed on or after ${long(s.opens)} counts for it, and it's free in ${MOTUS}.`;
+      text = `${prevText(s)} The next one is due by ${long(s.next)}. An update filed on or after ${long(s.opens)} counts for it, and it's free in ${MOTUS}.`;
       cells.push(stat('Status', 'Up to date', true), stat('Last update on file', long(s.last)), stat('Next due', long(s.next)));
     } else if (s.code === 'open') {
-      text = `The last update on file, ${long(s.last)}, covered your ${long(s.prev)} due date. Your next one is due by ${long(s.next)}, and the window is open: anything filed since ${long(s.opens)} counts. Filing is free in ${MOTUS}.`;
+      text = `${prevText(s)} Your next one is due by ${long(s.next)}, and the window is open: anything filed since ${long(s.opens)} counts. Filing is free in ${MOTUS}.`;
       cells.push(stat('Status', 'Window open'), stat('Last update on file', long(s.last)), stat('Due by', long(s.next)));
     } else if (s.code === 'overdue') {
       text = `FMCSA's public file shows the last update on ${long(s.last)}, which is before the 12-month window (${long(s.prevOpens)} to ${long(s.prev)}) for your ${long(s.prev)} due date, and nothing since. If you've filed recently, it may just not show here yet: check your record in ${MOTUS}. If not, file it now; it's free.`;
