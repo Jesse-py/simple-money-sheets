@@ -73,13 +73,13 @@
     <p>If your COD has been expired for 31 days or more, the NVDC's instructions point you to the eStorefront option "I need a Certificate of Documentation OR I need to make changes to a COD" to return the vessel to active status. eStorefront shows the fee before you pay. NVDC's general line is 1-800-799-8362.</p>
 
     <h2>Is that renewal letter from the Coast Guard?</h2>
-    <p>Many owners get renewal notices from private companies that file the renewal for you, for a fee. That's legal, but the Coast Guard says it doesn't endorse these companies, they don't act for the Coast Guard, and their fees have nothing to do with the NVDC's. They also can't issue documentation, travel letters or permits. BoatUS has reported these services often charge about three times the NVDC fee. Before you pay a letter or a website, check:</p>
+    <p>Many owners get renewal notices from private companies that file the renewal for you, for a fee. That's legal, but the Coast Guard says it doesn't endorse these companies, they don't act for the Coast Guard, and their fees have nothing to do with the NVDC's. They also can't issue documentation, travel letters or permits. The Coast Guard does mail its own renewal notices, so a letter alone doesn't tell you who sent it. BoatUS says members have been sent look-alike notices pointing to websites that can be mistaken for the NVDC, and that the NVDC's $26 is often much lower than these services charge. Before you pay a letter or a website, check:</p>
     <ul>
       <li>Does it send you to eStorefront, reached from uscg.mil/nvdc? Anything else is a private company.</li>
       <li>Is the price $26 a year (plus $5 if late)? Use the box above to see how much extra you'd pay.</li>
       <li>The NVDC's address is 792 T.J. Jackson Drive, Falling Waters, WV 25419. A different return address means a different sender.</li>
     </ul>
-    <p>If you think a company misled you, the Coast Guard suggests a complaint to the <a href="https://reportfraud.ftc.gov/" rel="noopener">Federal Trade Commission</a>.</p>
+    <p>If you think a company misled you, the Coast Guard points to the <a href="https://reportfraud.ftc.gov/" rel="noopener">Federal Trade Commission</a>, and BoatUS suggests the U.S. Postal Inspection Service (877-876-2455) for misleading mail.</p>
 
     <h2>Questions</h2>
     <p><strong>Where do I find my expiration date?</strong> It's printed on your Certificate of Documentation. If you've lost the COD, the NVDC fee table lists a replacement at $50.</p>
@@ -92,7 +92,7 @@
       <li>NVDC, <a href="https://www.dco.uscg.mil/Portals/9/DCO%20Documents/NVDC/Instructions/FEE%20SCHEDULE%2009-2025.pdf" rel="noopener">Table of Fees</a> (revised 09/2025): recreational renewal $26 to $130 for 1 to 5 years, replacement COD $50.</li>
       <li>NVDC, <a href="https://www.dco.uscg.mil/Portals/9/DCO%20Documents/NVDC/Instructions/EXCHANGE_REINSTATEMENT_RETURN%20TO%20DOCUMENTATION%2006-2026.pdf" rel="noopener">Exchange, Reinstatement, or Return to Documentation</a> (revised 06/2026): expired CODs.</li>
       <li>NVDC, <a href="https://www.dco.uscg.mil/Our-Organization/Deputy-for-Operations-Policy-and-Capabilities-DCO-D/National-Vessel-Documentation-Center/National-Vessel-Documentation-Center-FAQ/" rel="noopener">National Vessel Documentation Center page</a>: eStorefront services and the third-party awareness notice.</li>
-      <li>BoatUS, <a href="https://boatus.geico.com/News-Room/release/boatus-be-vigilant-when-renewing-your-boats-u" rel="noopener">Be vigilant when renewing your boat's U.S. Coast Guard documentation</a>: third-party fees.</li>
+      <li>BoatUS, <a href="https://boatus.geico.com/News-Room/release/boatus-be-vigilant-when-renewing-your-boats-u" rel="noopener">Be vigilant when renewing your boat's U.S. Coast Guard vessel documentation</a> (January 18, 2024): look-alike renewal notices and third-party fees.</li>
     </ul>
     <p class="small muted">Checked against the NVDC's instructions on December 2, 2026. This page isn't affiliated with the Coast Guard and isn't legal advice; the NVDC's own records and rules decide your status.</p>
   </article>
@@ -140,14 +140,15 @@
     if (!E.valid(expires)) { $('msg').textContent = 'Enter the expiration date printed on your COD.'; return; }
     const s = E.status({ expires, today: today(), kind: $('kind').value, years: $('years').value, quote: $('quote').value });
     const term = s.cost ? `${s.cost.years} year${s.cost.years === 1 ? '' : 's'}` : '';
+    const termAdj = s.cost ? `${s.cost.years}-year` : '';
     const cells = [];
     let text;
     $('msg').textContent = `Your COD expires ${long(expires)}.`;
     if (s.phase === 'early') {
-      text = `You have ${days(s.daysLeft)} left. Renewals the NVDC gets more than 60 days early come with a new expiration date, so renewing today would give up about ${days(s.daysLeft)} of your current certificate. Wait until ${long(s.windowOpens)}: from then through ${long(expires)}, a renewal keeps your expiration month, and a ${term} renewal runs to ${s.newMonth.label}. Directly through ${NVDC} that costs ${money(s.cost.total)}.`;
+      text = `You have ${days(s.daysLeft)} left. Renewals the NVDC gets more than 60 days early come with a new expiration date, so renewing today would give up about ${days(s.daysLeft)} of your current certificate. Wait until ${long(s.windowOpens)}: from then through ${long(expires)}, a renewal keeps your expiration month, and a ${termAdj} renewal runs to ${s.newMonth.label}. Directly through ${NVDC} that costs ${money(s.cost.total)}.`;
       cells.push(stat('Status', 'Too early'), stat('Best time to renew', `${long(s.windowOpens)} to ${long(expires)}`, true), stat(`NVDC cost (${term})`, money(s.cost.total)));
     } else if (s.phase === 'window') {
-      text = `${s.daysLeft === 0 ? 'It expires today.' : `${days(s.daysLeft)} left.`} You're in the renewal window: renew now through ${long(expires)} and the COD keeps its expiration month, running to ${s.newMonth.label} on a ${term} renewal. Directly through ${NVDC} that costs ${money(s.cost.total)}.`;
+      text = `${s.daysLeft === 0 ? 'It expires today.' : `${days(s.daysLeft)} left.`} You're in the renewal window: renew now through ${long(expires)} and the COD keeps its expiration month, running to ${s.newMonth.label} on a ${termAdj} renewal. Directly through ${NVDC} that costs ${money(s.cost.total)}.`;
       cells.push(stat('Status', 'Renew now', true), stat('Renew by', long(expires)), stat(`NVDC cost (${term})`, money(s.cost.total)));
     } else if (s.phase === 'late') {
       text = `It expired ${days(-s.daysLeft)} ago. A renewal the NVDC gets by ${long(s.lateEnds)} is late but still a renewal: ${money(s.cost.renewal)} for ${term} plus the $5 late fee, ${money(s.cost.total)} in all, through ${NVDC}. After that date the COD counts as expired and needs reinstatement.`;
