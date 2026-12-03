@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Florida Milestone Inspection and SIRS Deadline Calculator (Condo and Co-op)</title>
+<meta name="description" content="Free calculator for Florida condo and co-op boards and buyers. Enter the certificate of occupancy date to see when the milestone inspection is due, the phase one and phase two clocks, and the December 31, 2026 SIRS limit, from Florida Statutes 553.899 and 718.112.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/florida-milestone-inspection-deadline/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Florida Milestone Inspection and SIRS Deadline Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Florida Milestone Inspection and SIRS Deadline Calculator</h1>
+  <p class="lede">Since the Surfside collapse, Florida requires every condo and co-op building of three or more habitable stories to have a structural "milestone inspection" by an engineer or architect when it reaches 30 years old (25 where the local building department requires it), then every 10 years. Condo and co-op associations also need a structural integrity reserve study (SIRS). Enter the building's certificate of occupancy date to see its deadlines. Board members, managers, owners and buyers can all use it.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="form">Ownership</label><select id="form">
+        <option value="condo">Condominium (chapter 718)</option>
+        <option value="coop">Cooperative (chapter 719)</option>
+      </select></div>
+      <div><label for="stories">Habitable stories</label><input id="stories" inputmode="numeric" autocomplete="off" value="3"></div>
+      <div><label for="co">Certificate of occupancy date</label><input id="co" type="date"></div>
+      <div><label for="local25">Does your city or county require it at 25 years?</label><select id="local25">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+        <option value="unsure">Not sure</option>
+      </select></div>
+      <div><label for="last">Last milestone inspection, or earlier report the building department accepted (optional)</label><input id="last" type="date"></div>
+    </div>
+    <details>
+      <summary>Already got the building department's notice? (optional)</summary>
+      <div class="fields">
+        <div><label for="notice">Date the certified-mail notice arrived</label><input id="notice" type="date"></div>
+        <div><label for="p1">Phase one report submitted</label><input id="p1" type="date"></div>
+        <div><label for="need2"><input id="need2" type="checkbox"> Phase one found substantial structural deterioration (phase two needed)</label></div>
+        <div><label for="p2">Phase two report received</label><input id="p2" type="date"></div>
+      </div>
+    </details>
+    <details>
+      <summary>Reserve study (SIRS) details (optional)</summary>
+      <div class="fields">
+        <div><label for="existed">Did the association exist on or before July 1, 2022?</label><select id="existed">
+          <option value="yes">Yes</option>
+          <option value="no">No, created later</option>
+        </select></div>
+        <div><label for="owners">Who controls the board?</label><select id="owners">
+          <option value="yes">Unit owners</option>
+          <option value="no">The developer still does</option>
+        </select></div>
+        <div><label for="sirs">Last SIRS completed</label><input id="sirs" type="date"></div>
+      </div>
+    </details>
+    <p><button class="btn" id="go" type="button">Check</button></p>
+    <p class="small muted">The certificate of occupancy date is in your building department's records (if there isn't one, the law uses the occupancy date in the building official's records). Everything is worked out in your browser; this page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter the certificate of occupancy date, then press Check.</p>
+    <div class="stats" id="stats"></div>
+    <p id="summary"></p>
+    <div id="steps"></div>
+    <p id="sirsText"></p>
+    <p id="cal"></p>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>When the milestone inspection is due</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Building</th><th>First milestone inspection due</th></tr></thead>
+      <tbody>
+        <tr><td>Turned 30 before July 1, 2022 (certificate of occupancy before July 1, 1992)</td><td>Before December 31, 2024</td></tr>
+        <tr><td>Turned 30 from July 1, 2022 up to December 31, 2024</td><td>Before December 31, 2025</td></tr>
+        <tr><td>Turns 30 in 2025 or later</td><td>By December 31 of the year it turns 30</td></tr>
+        <tr><td>Where the local building department requires 25 years (for example, near salt water)</td><td>By December 31 of the year it turns 25</td></tr>
+      </tbody>
+    </table></div>
+    <p>After the first one, the law says "every 10 years thereafter." If the building department accepted an engineer's or architect's report from before July 1, 2022 in place of the first milestone inspection, the next one is counted from that report's date. The building department can extend the first deadline for good cause, for example when the association has signed a contract with an engineer who can't finish in time.</p>
+    <p>Example: a coastal condo whose certificate of occupancy was issued in March 2000 turns 30 in March 2030, so its first milestone inspection is due by December 31, 2030. If its city has adopted the 25-year rule, it was due by December 31, 2025.</p>
+
+    <h2>Who it covers</h2>
+    <p>Buildings of three or more habitable stories that are, in whole or in part, a residential condominium or residential cooperative. It doesn't cover one- to four-family dwellings with three or fewer habitable stories above ground. The association arranges and pays for the inspection of the parts it maintains; anyone who owns a part of the building outside the condo or co-op is responsible too.</p>
+
+    <h2>The clock after the notice</h2>
+    <ol>
+      <li>The local building department sends the association a written notice by certified mail.</li>
+      <li>Within 14 days of getting it, the association has to tell unit owners about the inspection and its deadline.</li>
+      <li>Phase one (a visual examination) has to be done within 180 days of the notice: the engineer or architect submits the report to the building department.</li>
+      <li>If phase one finds substantial structural deterioration, phase two follows (it can include testing). Within 180 days of the phase one report, the inspector submits a phase two progress report with a timeline.</li>
+      <li>Within 45 days of receiving an inspection report, the association sends each owner the inspector's summary, posts it on the property, and puts the full report on its website if it must have one.</li>
+      <li>Repairs for substantial structural deterioration found in phase two must be commenced within 365 days of the report (local ordinances can require sooner).</li>
+    </ol>
+
+    <h2>The structural integrity reserve study (SIRS)</h2>
+    <p>A SIRS is a visual inspection plus a reserve funding plan for the roof, structure, fireproofing and fire protection, plumbing, electrical, waterproofing and exterior painting, windows and exterior doors, and any other item over $25,000 (or the state's inflation-adjusted amount) whose failure would harm those. It's required at least every 10 years for each building of three or more habitable stories.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Association</th><th>First SIRS deadline in the statute</th><th>Outer limit</th></tr></thead>
+      <tbody>
+        <tr><td>Condo, existed on or before July 1, 2022, owner-controlled</td><td>December 31, 2025</td><td>December 31, 2026</td></tr>
+        <tr><td>Co-op, existed on or before July 1, 2022, owner-controlled</td><td>December 31, 2024</td><td>December 31, 2026</td></tr>
+      </tbody>
+    </table></div>
+    <p>An association whose milestone inspection is due on or before December 31, 2026 may do the SIRS at the same time, but in no event may the study be completed after December 31, 2026. A milestone inspection done within the past 5 years can stand in for the study's visual inspection. The law also lets an association that has completed a milestone inspection delay a required SIRS for up to 2 budget years to pay for repairs; ask the association's attorney how that fits with the December 31, 2026 limit for your building. Associations created later need a study at least every 10 years (condos: counted from the condominium's creation), and a developer has to provide a turnover inspection report before handing control to the owners.</p>
+    <p>Within 45 days of receiving a SIRS, the association has to give each owner a copy (or notice that it's available) and file a statement with the state's condominium division (for condos). Directors who willfully and knowingly fail to get one breach their fiduciary duty to the owners.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Our city has its own recertification program. Which deadline wins?</strong> Florida's law sets a statewide minimum, and local governments can prescribe their own timelines and penalties for it. Use whichever date your building department gives you; this page shows the state schedule.</p>
+    <p><strong>We never got a notice. Are we off the hook?</strong> No. The deadline comes from the building's age. The notice starts the 180-day phase one clock, so call the building department if your building is close to its date.</p>
+    <p><strong>I'm buying a unit. What should I ask for?</strong> Ask for the milestone inspection report and summary, the SIRS, and the board's plan for any repairs either one recommends. Both affect the budget and the chance of special assessments.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/553.899" rel="noopener">s. 553.899</a>, Mandatory structural inspections for condominium and cooperative buildings: 30 and 25 years, the 2024 and 2025 transition dates, extensions, accepted earlier reports, the notice, 14, 180, 45 and 365 days, and local timelines and penalties (last amended by ch. 2025-175).</li>
+      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.112" rel="noopener">s. 718.112(2)(g)</a>: condo SIRS items, every 10 years, December 31, 2025, the December 31, 2026 limit, the 5-year and 2-budget-year rules, and the 45-day distribution.</li>
+      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/719.106" rel="noopener">s. 719.106(1)(k)</a>: co-op SIRS, December 31, 2024 and the December 31, 2026 limit.</li>
+    </ul>
+    <p class="small muted">Checked against the statutes on December 2, 2026. This page isn't affiliated with the State of Florida or any building department and isn't legal or engineering advice; your building department's notice sets your building's dates.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../hoa-reserve-calculator/">HOA reserve calculator</a>, <a href="../california-statement-of-information-due-date/">California Statement of Information calculator</a>, <a href="../coast-guard-documentation-renewal/">Coast Guard documentation renewal calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/fl-milestone-engine.js"></script>
+<script>
+(function () {
+  const E = window.FlMilestoneEngine;
+  const $ = id => document.getElementById(id);
+  const today = () => {
+    if (window.FLM_TODAY) return window.FLM_TODAY;
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const long = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); };
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const days = n => `${n} day${n === 1 ? '' : 's'}`;
+  const when = n => (n >= 0 ? `${days(n)} from today` : `${days(-n)} ago`);
+  const DATES = ['co', 'last', 'notice', 'p1', 'p2', 'sirs'];
+
+  function clear() { ['stats', 'steps', 'cal'].forEach(id => { $(id).innerHTML = ''; }); ['summary', 'sirsText', 'note'].forEach(id => { $(id).textContent = ''; }); }
+
+  function go() {
+    clear();
+    const now = today(), v = {};
+    DATES.forEach(id => { v[id] = $(id).value; });
+    const stories = Number($('stories').value);
+    if (!E.valid(v.co)) { $('msg').textContent = 'Enter the certificate of occupancy date.'; return; }
+    if (v.co > now) { $('msg').textContent = 'The certificate of occupancy date can\'t be in the future.'; return; }
+    if (!(stories >= 1 && stories < 200)) { $('msg').textContent = 'Enter the number of habitable stories.'; return; }
+    for (const id of DATES.slice(1)) {
+      if (v[id] && (!E.valid(v[id]) || v[id] > now || v[id] < v.co)) { $('msg').textContent = 'Optional dates have to fall between the certificate of occupancy date and today. Leave a box blank if you\'re not sure.'; return; }
+    }
+    const s = E.status({
+      co: v.co, today: now, form: $('form').value, stories, local25: $('local25').value,
+      lastInspection: v.last, notice: v.notice, phaseOne: v.p1, needPhaseTwo: $('need2').checked, phaseTwo: v.p2,
+      existed2022: $('existed').value === 'yes', ownerControlled: $('owners').value === 'yes', lastSirs: v.sirs,
+    });
+    const kind = s.form === 'coop' ? 'co-op' : 'condo';
+    if (!s.applies) {
+      $('msg').textContent = `A ${kind} building with fewer than three habitable stories isn't covered by the milestone inspection or SIRS law.`;
+      $('summary').textContent = 'Your association may still have other inspection or reserve rules; check its governing documents and your local building department.';
+      return;
+    }
+    const m = s.milestone, events = [];
+    const age = Number(now.slice(0, 4)) - Number(v.co.slice(0, 4));
+    $('msg').textContent = `A ${stories}-story ${kind} building with a certificate of occupancy dated ${long(v.co)} (about ${age} years old).`;
+    const cells = [];
+    let text;
+    if (m.phase === 'done') {
+      text = `You entered a milestone inspection on ${long(v.last)}. The law says "every 10 years thereafter," so plan the next one by ${long(m.next)} (${when(m.daysLeft)}); your building department's notice sets the exact date.`;
+      cells.push(stat('Milestone inspection', 'Done', true), stat('Next one around', long(m.next)));
+      events.push({ date: m.next, summary: 'Florida milestone inspection: next one due (about 10 years after the last)', desc: 'Confirm the exact date with the local building department (Fla. Stat. 553.899).' });
+    } else {
+      const t = m.target;
+      if (m.phase === 'past') {
+        text = `The first milestone inspection was due ${t.rule.startsWith('reached') ? 'before' : 'by'} ${long(t.due)} (${t.rule}), ${days(-m.daysLeft)} ago. If it hasn't been done, call your building department now: it can extend the deadline for good cause, such as a signed contract with an engineer or architect, and it sets the penalties. If it was done, enter its date above.`;
+        cells.push(stat('Milestone inspection', 'Past due?'), stat('Was due', long(t.due)));
+      } else {
+        text = `The first milestone inspection is due ${t.rule.startsWith('reached') ? 'before' : 'by'} ${long(t.due)} (${t.rule}): ${when(m.daysLeft)}. ${m.phase === 'soon' ? 'That\'s close: phase one alone must be done within 180 days of the building department\'s notice, and engineers book up, so start getting proposals now.' : 'Start budgeting for it now; phase one must be done within 180 days of the building department\'s notice.'}`;
+        cells.push(stat('Milestone inspection due', long(t.due), true), stat('Time left', days(m.daysLeft)));
+        events.push({ date: t.due, summary: 'Florida milestone inspection due', desc: `First milestone inspection due (${t.rule}), Fla. Stat. 553.899(3). Phase one must be done within 180 days of the building department's notice.` });
+      }
+      if (m.at25 && $('local25').value === 'unsure') {
+        text += ` If your city or county uses the 25-year rule, the date is ${m.at25.due < now ? 'already past: it was ' : ''}${long(m.at25.due)} instead. Ask the building department which applies.`;
+      }
+    }
+    $('stats').innerHTML = cells.join('');
+    $('summary').textContent = text;
+
+    if (s.steps) {
+      const rows = s.steps.map(st => {
+        const state = st.done ? `done ${long(st.done)}${st.done > st.due ? ' (late)' : ''}` : (st.daysLeft >= 0 ? days(st.daysLeft) + ' left' : `${days(-st.daysLeft)} past`);
+        if (!st.done && st.daysLeft >= 0) events.push({ date: st.due, summary: `Milestone inspection: ${st.label.replace(/ \(.*\)$/, '')}`, desc: 'Deadline from Fla. Stat. 553.899, counted from the date you entered.' });
+        return `<tr><td>${st.label}</td><td>${long(st.due)}</td><td>${state}</td></tr>`;
+      });
+      $('steps').innerHTML = `<div class="table-scroll"><table><thead><tr><th>Step</th><th>Deadline</th><th>Status</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    }
+
+    const r = s.sirs;
+    let st;
+    if (r.phase === 'done') st = `SIRS: you entered one completed ${long(v.sirs)}. The next is due at least 10 years later, by ${long(r.next)}.`;
+    else if (r.phase === 'new') st = `SIRS: an association created after July 1, 2022 needs a study at least every 10 years${s.form === 'condo' ? ', counted from the condominium\'s creation' : ''}, and the developer has to provide a turnover inspection report before owners take control.`;
+    else if (r.phase === 'developer') st = 'SIRS: while the developer controls the board, the developer must have a turnover inspection report for each building of three or more stories before handing control to the owners. The owner-controlled association\'s 10-year SIRS cycle applies after that.';
+    else if (r.phase === 'late') st = `SIRS: the statute's outer limit for the first study was December 31, 2026, ${days(-r.daysLeft)} ago. If yours isn't done, the board should get one now and talk to the association's attorney.`;
+    else {
+      st = `SIRS: the statute's first deadline for a ${kind} association like yours was ${long(r.first)}. ${r.withMilestone ? 'Because your milestone inspection is due on or before December 31, 2026, the study may be done at the same time, but' : 'In any case,'} the law says it can't be completed after December 31, 2026: ${days(r.daysLeft)} from today. If yours isn't done, enter the date it was, or start now.`;
+      cells.push(stat('SIRS outer limit', long(r.cap)), stat('Days left', days(r.daysLeft)));
+      $('stats').innerHTML = cells.join('');
+      events.push({ date: r.cap, summary: 'Florida SIRS: last day to complete', desc: 'Fla. Stat. 718.112(2)(g)7 / 719.106(1)(k)7: the structural integrity reserve study may not be completed after December 31, 2026.' });
+    }
+    $('sirsText').textContent = st;
+    if (r.phase === 'done') events.push({ date: r.next, summary: 'Florida SIRS due (10 years after the last)', desc: 'Structural integrity reserve study at least every 10 years (Fla. Stat. 718.112(2)(g) / 719.106(1)(k)).' });
+
+    if (events.length) {
+      const href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(E.ics(events));
+      $('cal').innerHTML = `<a class="btn" id="ics" href="${href}" download="florida-milestone-deadlines.ics">Add ${events.length === 1 ? 'this deadline' : `these ${events.length} deadlines`} to my calendar</a> <span class="small muted">(.ics, reminder 90 days before each)</span>`;
+    }
+    $('note').textContent = `Worked out on ${long(now)} from Florida Statutes 553.899, 718.112 and 719.106. Not legal or engineering advice; your building department's notice sets your building's dates.`;
+  }
+  $('go').addEventListener('click', go);
+  ['co', 'stories', 'last'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  window.FlMilestonePage = { go };
+})();
+</script>
+</body>
+</html>
