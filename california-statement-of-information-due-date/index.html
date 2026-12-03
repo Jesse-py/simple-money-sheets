@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California Statement of Information Due Date Calculator (LLC and Corporation)</title>
+<meta name="description" content="Free calculator for California's Statement of Information. Enter your entity type and the Date Filed to see your 6-month filing window, the due date, the $20 or $25 state fee, and the $250 late penalty.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/california-statement-of-information-due-date/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"California Statement of Information Due Date Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>California Statement of Information Due Date Calculator</h1>
+  <p class="lede">Every California LLC and corporation, and every out-of-state one registered in California, has to file a Statement of Information with the Secretary of State: the first one within 90 days of registering, then every year or every two years inside a 6-month window. Miss it and the Franchise Tax Board can charge a $250 penalty ($50 for nonprofits), and the state can suspend the business. Enter your entity type and the date it was registered to see your window.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="type">Entity type</label><select id="type">
+        <option value="llc">California LLC</option>
+        <option value="foreign-llc">Out-of-state LLC registered in California</option>
+        <option value="stock">California stock corporation</option>
+        <option value="foreign-corp">Out-of-state corporation qualified in California</option>
+        <option value="nonprofit">California nonprofit corporation</option>
+      </select></div>
+      <div><label for="reg">Date Filed (registration date)</label><input id="reg" type="date"></div>
+      <div><label for="last">Last Statement of Information filed (optional)</label><input id="last" type="date"></div>
+      <div><label for="quote">A letter asked me to pay ($, optional)</label><input id="quote" inputmode="decimal" autocomplete="off" placeholder="e.g. 250"></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Check</button></p>
+    <p class="small muted">The Date Filed is on your entity's record in the Secretary of State's Business Search at bizfileOnline.sos.ca.gov (for a converted entity, it's the conversion date). Everything is worked out in your browser; this page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Pick the entity type and enter the Date Filed, then press Check.</p>
+    <div class="stats" id="stats"></div>
+    <p id="summary"></p>
+    <p id="cal"></p>
+    <p id="sched" class="small"></p>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>How often, and what it costs</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Entity</th><th>After the first statement</th><th>State fee</th><th>Late penalty</th></tr></thead>
+      <tbody>
+        <tr><td>California LLC, or out-of-state LLC registered here (form LLC-12)</td><td>Every 2 years</td><td>$20</td><td>$250</td></tr>
+        <tr><td>California stock corporation, or out-of-state corporation qualified here (form SI-550)</td><td>Every year</td><td>$25</td><td>$250</td></tr>
+        <tr><td>California nonprofit corporation (form SI-100)</td><td>Every 2 years</td><td>$20</td><td>$50</td></tr>
+      </tbody>
+    </table></div>
+    <p>The first statement is due within 90 days of registering. Credit unions and consumer cooperatives file every year, not every two; this calculator doesn't cover them. A statement is required on schedule even if nothing has changed, and you should file an extra one whenever your address, agent, officers or managers change.</p>
+
+    <h2>The 6-month filing window</h2>
+    <p>After the first statement, each one is due in a window that runs from the first day of the month five months before your registration month through the last day of your registration month. LLCs and nonprofits file only in odd years or only in even years, matching the year they registered. The Secretary of State's table:</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Registered in</th><th>Window opens</th><th>Due by the end of</th></tr></thead>
+      <tbody>
+        <tr><td>January</td><td>August 1 (year before)</td><td>January</td></tr>
+        <tr><td>February</td><td>September 1 (year before)</td><td>February</td></tr>
+        <tr><td>March</td><td>October 1 (year before)</td><td>March</td></tr>
+        <tr><td>April</td><td>November 1 (year before)</td><td>April</td></tr>
+        <tr><td>May</td><td>December 1 (year before)</td><td>May</td></tr>
+        <tr><td>June</td><td>January 1</td><td>June</td></tr>
+        <tr><td>July</td><td>February 1</td><td>July</td></tr>
+        <tr><td>August</td><td>March 1</td><td>August</td></tr>
+        <tr><td>September</td><td>April 1</td><td>September</td></tr>
+        <tr><td>October</td><td>May 1</td><td>October</td></tr>
+        <tr><td>November</td><td>June 1</td><td>November</td></tr>
+        <tr><td>December</td><td>July 1</td><td>December</td></tr>
+      </tbody>
+    </table></div>
+    <p>Example: an LLC registered on August 14, 2025 owes its first statement by November 12, 2025 (90 days), then files between March 1 and August 31 of 2027, 2029, 2031 and so on.</p>
+
+    <h2>What happens if you miss it</h2>
+    <ol>
+      <li>About three months before a statement is due, the Secretary of State mails a reminder. Not getting it doesn't excuse a late filing.</li>
+      <li>If the window closes without a filing, the Secretary of State sends a notice of delinquency, and you have 60 more days to file.</li>
+      <li>After those 60 days, the Secretary of State tells the Franchise Tax Board, which assesses the penalty: $250, or $50 for a domestic nonprofit.</li>
+      <li>The business can also be suspended or forfeited, which takes away its powers, rights and privileges in California, including the right to use its name. A notice of pending suspension gives 60 days from its notice date to file.</li>
+    </ol>
+    <p>Only the Secretary of State can waive the penalty. You file the missing statement first, then send a waiver request explaining the reasonable cause, online (the Secretary of State's "Email Penalty Waiver Request" page) or by mail to its Statement of Information Unit.</p>
+
+    <h2>Filing it yourself</h2>
+    <p>File at <a href="https://bizfileonline.sos.ca.gov/" rel="noopener">bizfileOnline.sos.ca.gov</a>. Online filings take 5 days or less, paper forms 10 or more. Since August 1, 2026 the online Statement of Information option shows up only for users with <strong>User Access</strong> set up for that entity, so if you've never filed online, request access before your window closes. The state fee is $20 for LLCs and nonprofits and $25 for stock and out-of-state corporations.</p>
+
+    <h2>Is that letter from the state?</h2>
+    <p>The Secretary of State warns that private companies mail notices made to look like its Statement of Information form, asking more than the state fee to file for you. They aren't connected to any government agency, and no business has to go through another company to file. If a letter quotes a price, put it in the box above to see how much of it is the company's fee. The Secretary of State asks businesses that get a misleading letter to send a complaint, with the whole mailing, to the California Attorney General's Public Inquiry Unit (complaint form at <a href="https://oag.ca.gov/consumers" rel="noopener">oag.ca.gov/consumers</a>).</p>
+
+    <h2>Questions</h2>
+    <p><strong>Does a statement I filed to change my address count?</strong> One filed inside your window counts for that period. If you filed one outside it, check your record on bizfile Online before assuming the periodic one is done.</p>
+    <p><strong>Is this the same as the $800 franchise tax?</strong> No. The annual $800 minimum franchise tax is paid to the Franchise Tax Board. The Statement of Information is a separate filing with the Secretary of State.</p>
+    <p><strong>Our first statement was late. Does that change the schedule?</strong> No. The windows always follow the registration month and year, not the date you last filed.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>California Secretary of State, <a href="https://www.sos.ca.gov/business-programs/business-entities/statements" rel="noopener">Statements of Information Filing Tips</a>: the 6-month filing window table, "Date Filed", and the User Access requirement from August 1, 2026.</li>
+      <li>California Secretary of State, <a href="https://www.sos.ca.gov/business-programs/business-entities/faqs" rel="noopener">Business Entities FAQs</a>: who files every year or every two years, reminders, the delinquency notice and 60 days, suspension, waivers and misleading solicitations.</li>
+      <li>California Secretary of State, forms pages for <a href="https://www.sos.ca.gov/business-programs/business-entities/forms/corporations-statement-information" rel="noopener">corporations</a> and <a href="https://www.sos.ca.gov/business-programs/business-entities/forms/limited-liability-companies-statement-information" rel="noopener">LLCs</a>: due within 90 days, fees $25 (SI-550), $20 (SI-100), $20 (LLC-12).</li>
+      <li>California Secretary of State, <a href="https://www.sos.ca.gov/business-programs/bizfile/misleading-solicitations-and-fraudulent-filings" rel="noopener">Misleading Solicitations and Fraudulent Filings</a>.</li>
+      <li>Franchise Tax Board, <a href="https://www.ftb.ca.gov/forms/misc/1138.pdf" rel="noopener">FTB 1138</a> (revised 07-2026): $250 penalty, $50 for domestic nonprofits (R&amp;TC 19141; Corporations Code 2204, 6810, 17713.09), and the credit union and consumer cooperative exception; FTB <a href="https://www.ftb.ca.gov/pay/penalties-and-interest/index.html" rel="noopener">Common penalties and fees</a>: only the Secretary of State can waive it.</li>
+    </ul>
+    <p class="small muted">Checked against the Secretary of State's and Franchise Tax Board's pages on December 2, 2026. This page isn't affiliated with the State of California and isn't legal advice; the Secretary of State's records decide your status.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../nonprofit-990n-checker/">990-N e-Postcard checker</a>, <a href="../usdot-biennial-update-checker/">USDOT biennial update checker</a>, <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/ca-soi-engine.js"></script>
+<script>
+(function () {
+  const E = window.CaSoiEngine;
+  const $ = id => document.getElementById(id);
+  const today = () => {
+    if (window.SOI_TODAY) return window.SOI_TODAY;
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const long = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); };
+  const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const days = n => `${n} day${n === 1 ? '' : 's'}`;
+  const BIZ = '<a href="https://bizfileonline.sos.ca.gov/" rel="noopener">bizfile Online</a>';
+  const span = p => `${long(p.opens)} to ${long(p.due)}`;
+
+  function clear() { ['stats', 'cal', 'sched'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+
+  function go() {
+    clear();
+    const reg = $('reg').value, last = $('last').value, now = today();
+    if (!E.valid(reg)) { $('msg').textContent = 'Enter the Date Filed from your Business Search record.'; return; }
+    if (reg > now) { $('msg').textContent = 'The Date Filed can\'t be in the future.'; return; }
+    if (last && (!E.valid(last) || last > now || last < reg)) { $('msg').textContent = 'The last filing date has to fall between the Date Filed and today. Leave it blank if you\'re not sure.'; return; }
+    const s = E.status({ type: $('type').value, registered: reg, today: now, lastFiled: last, quote: $('quote').value });
+    const fee = money(s.fee), pen = money(s.penalty);
+    const often = s.every === 1 ? 'every year' : 'every two years';
+    const cells = [];
+    let text;
+    $('msg').textContent = `${s.info.label}, registered ${long(reg)}: files ${often} after the first statement.`;
+    if (s.phase === 'initial') {
+      text = `Your first Statement of Information is due within 90 days of registering: by ${long(s.initialDue)} (${days(s.daysLeft)} from today). File it on ${BIZ} for ${fee}. After that, your first regular window is ${span(s.next)}.`;
+      cells.push(stat('Status', 'First statement due', true), stat('Due by', long(s.initialDue)), stat('State fee', fee));
+    } else if (s.phase === 'initial-late') {
+      text = `The first statement was due by ${long(s.initialDue)}, ${days(s.daysLate)} ago. If you haven't filed it, do it now on ${BIZ} (${fee}): once the Secretary of State's delinquency notice goes out you have 60 days before the ${pen} penalty and possible suspension. If you did file it, enter that date above. Your first regular window is ${span(s.next)}.`;
+      cells.push(stat('Status', 'First statement overdue?'), stat('Was due', long(s.initialDue)), stat('Penalty if not filed', pen));
+    } else if (s.phase === 'open') {
+      text = `Your filing window is open now: ${span(s.current)}. File by ${long(s.current.due)} (${days(s.daysLeft)} left) on ${BIZ} for ${fee}. After this one, the next window is ${span(s.after)}.`;
+      cells.push(stat('Status', 'File now', true), stat('Due by', long(s.current.due)), stat('State fee', fee));
+    } else if (s.phase === 'covered') {
+      text = `The statement you filed on ${long(last)} falls inside the current window (${span(s.current)}), so this period is done. Your next window is ${span(s.after)}.`;
+      cells.push(stat('Status', 'Filed for this period', true), stat('Next window opens', long(s.after.opens)), stat('Next due by', long(s.after.due)));
+    } else if (s.phase === 'missed') {
+      text = `Your last window was ${span(s.prev)}, and the last filing you entered (${long(last)}) is before it, so that statement looks overdue by ${days(s.daysLate)}. File now on ${BIZ} (${fee}). If the Secretary of State has sent a delinquency notice, you have 60 days from it before the ${pen} penalty; a notice of pending suspension also gives 60 days from its notice date.`;
+      cells.push(stat('Status', 'Looks overdue'), stat('Window closed', long(s.prev.due)), stat('Penalty if not filed', pen));
+    } else {
+      const prevNote = s.prev && !last ? ` Your last window was ${span(s.prev)}; if you didn't file then, file now, because that statement is late.` : '';
+      text = `No window is open today. Your next one is ${span(s.next)}: file any day in it on ${BIZ} for ${fee}.${prevNote}`;
+      cells.push(stat('Status', 'Nothing due today', true), stat('Next window opens', long(s.next.opens)), stat('Next due by', long(s.next.due)));
+    }
+    if (s.extra !== undefined) {
+      cells.push(stat('Above the state fee', s.extra > 0 ? money(s.extra) : '$0'));
+      text += s.extra > 0 ? ` The letter's price is ${money(s.extra)} more than the ${fee} state fee; that part goes to the company, not the state.` : ' The price you entered is no more than the state fee.';
+    }
+    $('stats').innerHTML = cells.join('');
+    $('summary').innerHTML = text;
+    const calP = s.phase === 'open' ? s.current : s.phase === 'covered' ? s.after : s.next;
+    if (calP && s.phase !== 'missed') {
+      const href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(E.ics('', calP, s.fee));
+      $('cal').innerHTML = `<a class="btn" id="ics" href="${href}" download="ca-statement-of-information-${calP.due}.ics">Add the ${calP.year} window to my calendar</a> <span class="small muted">(.ics: the day it opens and the due date)</span>`;
+    }
+    const list = E.upcoming(s.type, reg, now, 3);
+    $('sched').innerHTML = '<strong>Upcoming windows:</strong> ' + list.map(span).join('; ') + '.';
+    $('note').textContent = `Worked out on ${long(now)} from the Secretary of State's filing-period table. Not legal advice; your record on bizfile Online is what counts.`;
+  }
+  $('go').addEventListener('click', go);
+  ['reg', 'last', 'quote'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  window.CaSoiPage = { go };
+})();
+</script>
+</body>
+</html>
