@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTB Excise Tax Calculator: Wine, Beer and Spirits at CBMA Rates</title>
+<meta name="description" content="Free federal excise tax calculator for small wineries, breweries, cideries and distilleries. Applies the CBMA reduced rates and wine credits, splits removals that cross a tier, and shows your TTB return period and due dates.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/ttb-excise-tax-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TTB Excise Tax Calculator (CBMA rates)","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .rows .row{display:grid;grid-template-columns:2fr 1fr;gap:.6rem;margin-bottom:.5rem}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>TTB Excise Tax Calculator: Wine, Beer and Spirits at CBMA Rates</h1>
+  <p class="lede">Small producers pay much less federal excise tax on their first barrels, gallons or proof gallons of the year, thanks to the reduced rates and credits of the Craft Beverage Modernization Act (CBMA). The catch is the tiers: they count from January 1, so the rate changes partway through the year, sometimes in the middle of a return period. Enter what you've already removed this year and what you removed this period, and the calculator splits it across the tiers and gives you the tax for your Excise Tax Return (TTB F 5000.24).</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="kind">What did you remove?</label><select id="kind"><option value="wine">Wine, mead or hard cider</option><option value="beer">Beer</option><option value="spirits">Distilled spirits</option></select></div>
+    </div>
+
+    <div id="wine-box">
+      <div class="fields">
+        <div><label for="w-elig">Do you take the CBMA wine credit?</label><select id="w-elig"><option value="yes">Yes: we produced this wine (or were assigned or transferred the credit)</option><option value="no">No: full rate</option></select></div>
+        <div><label for="w-unit">Units</label><select id="w-unit"><option value="gal">Wine gallons</option><option value="l">Liters</option><option value="case">9-liter cases</option></select></div>
+        <div><label for="w-prior">Already removed this calendar year, all wine (before this period)</label><input id="w-prior" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <p class="small muted">Removed this period, by tax class, in the order removed:</p>
+      <div class="rows" id="w-rows"></div>
+    </div>
+
+    <div id="beer-box" class="hide">
+      <div class="fields">
+        <div><label for="b-status">Your brewery</label><select id="b-status"><option value="small">Domestic brewer, 2,000,000 barrels a year or less</option><option value="large">Domestic brewer over 2,000,000 barrels (or importer with an assigned rate)</option><option value="none">No reduced rate (didn't brew it, or used it up)</option></select></div>
+        <div><label for="b-unit">Units</label><select id="b-unit"><option value="bbl">Barrels (31 gallons)</option><option value="gal">Gallons</option><option value="half">1/2-barrel kegs</option><option value="sixth">1/6-barrel kegs</option><option value="case">Cases of 24 x 12 oz</option></select></div>
+        <div><label for="b-prior">Already removed this calendar year (before this period)</label><input id="b-prior" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="b-qty">Removed this period</label><input id="b-qty" inputmode="decimal" autocomplete="off" placeholder="e.g. 120"></div>
+      </div>
+    </div>
+
+    <div id="spirits-box" class="hide">
+      <div class="fields">
+        <div><label for="s-status">Your distilled spirits plant</label><select id="s-status"><option value="reduced">Distilled or processed it (more than bottling)</option><option value="none">No reduced rate (bottling only, or used it up)</option></select></div>
+        <div><label for="s-unit">Units</label><select id="s-unit"><option value="pg">Proof gallons</option><option value="wg">Wine gallons at an ABV</option><option value="l">Liters at an ABV</option></select></div>
+        <div id="s-abv-wrap" class="hide"><label for="s-abv">Alcohol by volume (%)</label><input id="s-abv" inputmode="decimal" autocomplete="off" placeholder="e.g. 40"></div>
+        <div><label for="s-prior">Already removed this calendar year, proof gallons (before this period)</label><input id="s-prior" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="s-qty">Removed this period</label><input id="s-qty" inputmode="decimal" autocomplete="off" placeholder="e.g. 400"></div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.05rem">Return period (optional)</h2>
+    <div class="fields">
+      <div><label for="last">Your tax on this product last calendar year ($, blank if new)</label><input id="last" inputmode="decimal" autocomplete="off" placeholder="e.g. 3200"></div>
+      <div><label for="expect">Tax you expect this calendar year ($)</label><input id="expect" inputmode="decimal" autocomplete="off" placeholder="e.g. 4000"></div>
+      <div><label for="year">Year</label><select id="year"><option>2026</option><option selected>2027</option><option>2028</option></select></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Calculate</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter this period's removals, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="period"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>The CBMA rates, as TTB publishes them</h2>
+    <p>These rates have applied since January 1, 2018 and were made permanent at the end of 2020. Every tier counts removals from January 1 of each calendar year.</p>
+    <h3>Beer (per 31-gallon barrel)</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Who removes it</th><th>Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Domestic brewer producing 2,000,000 barrels a year or less: first 60,000 barrels</td><td>$3.50</td></tr>
+        <tr><td>Same brewer: over 60,000 up to 2,000,000 barrels</td><td>$16.00</td></tr>
+        <tr><td>Larger domestic brewer, or importer with a reduced rate assigned by a foreign brewer: first 6,000,000 barrels</td><td>$16.00</td></tr>
+        <tr><td>Everyone else, and anything past the reduced tiers</td><td>$18.00</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Wine (per wine gallon, before and after the credit)</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Tax class</th><th>Rate</th><th>First 30,000 gal</th><th>30,000 to 130,000</th><th>130,000 to 750,000</th></tr></thead>
+      <tbody>
+        <tr><td>Still wine, 16% ABV or less; mead and low-alcohol grape wine under 8.5%</td><td>$1.07</td><td>$0.07</td><td>$0.17</td><td>$0.535</td></tr>
+        <tr><td>Still wine, over 16% to 21%</td><td>$1.57</td><td>$0.57</td><td>$0.67</td><td>$1.035</td></tr>
+        <tr><td>Still wine, over 21% to 24%</td><td>$3.15</td><td>$2.15</td><td>$2.25</td><td>$2.615</td></tr>
+        <tr><td>Artificially carbonated wine</td><td>$3.30</td><td>$2.30</td><td>$2.40</td><td>$2.765</td></tr>
+        <tr><td>Sparkling wine</td><td>$3.40</td><td>$2.40</td><td>$2.50</td><td>$2.865</td></tr>
+        <tr><td>Hard cider</td><td>$0.226</td><td>$0.164</td><td>$0.17</td><td>$0.193</td></tr>
+      </tbody>
+    </table></div>
+    <p>The credit is $1.00 a gallon on the first 30,000 gallons, 90 cents on the next 100,000 and 53.5 cents up to 750,000 (6.2, 5.6 and 3.3 cents for hard cider). It applies to every tax class, and all your wine counts toward the same 30,000, 130,000 and 750,000 marks. Past 750,000 gallons there's no credit.</p>
+    <h3>Distilled spirits (per proof gallon)</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Who removes it</th><th>Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Plant that distilled or processed the spirits (since 2022, bottling alone doesn't count): first 100,000 proof gallons</td><td>$2.70</td></tr>
+        <tr><td>Same plant: over 100,000 up to 22,230,000 proof gallons</td><td>$13.34</td></tr>
+        <tr><td>Everyone else, and anything past the reduced tiers</td><td>$13.50</td></tr>
+      </tbody>
+    </table></div>
+    <p>A proof gallon is one gallon at 100 proof (50% ABV). Multiply wine gallons by the proof and divide by 100: 100 gallons of 80-proof (40%) whiskey is 80 proof gallons.</p>
+
+    <h2>Why removals that cross a tier need splitting</h2>
+    <p>Say a brewery has removed 59,500 barrels by the start of December and removes 1,000 more in the month. The first 500 barrels are still in the $3.50 tier and the other 500 are taxed at $16.00: $1,750 + $8,000 = $9,750, not $3,500 or $16,000. Wine works the same way with the credit. A winery that has removed 29,500 gallons of table wine and removes 1,000 more gets the $1.00 credit on 500 gallons and 90 cents on the other 500: $35 + $85 = $120 of tax.</p>
+    <p>If you remove several wine classes in one period, list them in the order they left the bonded premises. The credit per gallon is the same for every class except hard cider, so the order only changes the answer when cider is part of a period that crosses a tier.</p>
+
+    <h2>Which return period you can use</h2>
+    <p>Taxpayers who defer payment file semimonthly unless they qualify for something longer. Each rule is per Employer Identification Number, with all locations combined:</p>
+    <ul>
+      <li><strong>Annual:</strong> not liable for more than $1,000 in the tax last calendar year, and you reasonably expect no more than $1,000 this year. Due January 14 for the year before.</li>
+      <li><strong>Quarterly:</strong> not more than $50,000 last year, and you expect no more than $50,000 this year. Due the 14th day after each quarter: January 14, April 14, July 14 and October 14.</li>
+      <li><strong>Semimonthly:</strong> everyone else. Due the 14th day after each half-month, with a special split of the second half of September.</li>
+    </ul>
+    <p>If the 14th day lands on a Saturday, Sunday or legal holiday, the return and payment are due the business day before. If no tax is due for a period, you don't file a return for it. Once your tax for the year passes $1,000 (annual) or $50,000 (quarterly), you can't keep using that period for the rest of the year; the regulations say when the unpaid tax is then due.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Does the calculator handle controlled groups?</strong> Only if you enter the group's combined removals. Brewers, wineries and plants under common control share one set of reduced tiers, and TTB requires the group to apportion them. Enter what the whole group has already used.</p>
+    <p><strong>Can I use the wine credit on wine I bought in bulk?</strong> The credit belongs to the producer, who can transfer it with wine moved in bond to another winery or bonded wine cellar. If the credit didn't come with the wine, choose "No: full rate."</p>
+    <p><strong>What about wine over 24% ABV?</strong> It's taxed as distilled spirits, so use the spirits option.</p>
+    <p><strong>Is this my state excise tax too?</strong> No. States tax alcohol separately, at their own rates, on their own returns.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>TTB, <a href="https://www.ttb.gov/tax-and-fee-rates" rel="noopener">Tax Rates</a>: beer, wine and distilled spirits rates and CBMA tiers for calendar years 2018 to present, and the effective wine rates after credit.</li>
+      <li>TTB, <a href="https://www.ttb.gov/regulated-commodities/beverage-alcohol/cbma/craft-beverage-modernization-and-tax-reform-cbmtra" rel="noopener">CBMA resources</a>: controlled groups, transfers and assignments, and the 2022 processing rule for spirits.</li>
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/5001" rel="noopener">5001</a> (spirits), <a href="https://www.law.cornell.edu/uscode/text/26/5041" rel="noopener">5041</a> (wine) and <a href="https://www.law.cornell.edu/uscode/text/26/5051" rel="noopener">5051</a> (beer): the tax and the reduced rates and credits.</li>
+      <li>27 CFR <a href="https://www.ecfr.gov/current/title-27/section-24.271" rel="noopener">24.271</a> (wine), <a href="https://www.ecfr.gov/current/title-27/section-25.164" rel="noopener">25.164</a> (beer) and <a href="https://www.ecfr.gov/current/title-27/section-19.235" rel="noopener">19.235</a> (spirits): annual, quarterly and semimonthly return periods and due dates.</li>
+    </ul>
+    <p class="small muted">Checked against TTB's rate table and the eCFR on December 3, 2026. This page isn't affiliated with TTB and isn't tax advice; your return and TTB's rules decide what you owe.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, <a href="../form-1099-k-threshold-by-state/">1099-K threshold by state</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/ttb-excise-engine.js"></script>
+<script>
+(function () {
+  const E = window.TtbExciseEngine;
+  const $ = id => document.getElementById(id);
+  const ROWS = 4;
+  const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const rate = n => '$' + (Math.round(n * 1000) / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+  const amt = n => (Math.round(n * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const long = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }); };
+
+  // Wine class rows.
+  const opts = Object.entries(E.WINE_CLASSES).map(([k, c]) => `<option value="${k}">${c.label} ($${c.rate})</option>`).join('');
+  $('w-rows').innerHTML = Array.from({ length: ROWS }, (_, i) =>
+    `<div class="row"><select id="w-cls-${i}" aria-label="Tax class, row ${i + 1}">${opts}</select><input id="w-qty-${i}" inputmode="decimal" autocomplete="off" aria-label="Quantity, row ${i + 1}" placeholder="${i === 0 ? 'e.g. 1500' : 'optional'}"></div>`).join('');
+
+  function show() {
+    const k = $('kind').value;
+    ['wine', 'beer', 'spirits'].forEach(x => $(`${x}-box`).classList.toggle('hide', x !== k));
+    $('s-abv-wrap').classList.toggle('hide', $('s-unit').value === 'pg');
+  }
+  $('kind').addEventListener('change', show);
+  $('s-unit').addEventListener('change', show);
+
+  const wineGal = (v, unit) => unit === 'l' ? E.litersToGallons(v) : unit === 'case' ? E.litersToGallons(v * 9) : v;
+  const beerBbl = (v, unit) => ({ bbl: v, gal: E.gallonsToBarrels(v), half: v / 2, sixth: v / 6, case: E.gallonsToBarrels(v * 288 / 128) })[unit];
+
+  function clear() { ['stats', 'lines', 'period'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+  const blank = v => String(v).trim() === '';
+  const bad = v => !blank(v) && !(E.num(v) >= 0);
+
+  function go() {
+    clear();
+    const kind = $('kind').value;
+    let r, unit, unitName;
+    if (kind === 'wine') {
+      const u = $('w-unit').value;
+      const rows = [];
+      for (let i = 0; i < ROWS; i++) {
+        const v = $(`w-qty-${i}`).value;
+        if (bad(v)) { $('msg').textContent = `Row ${i + 1}: enter a number of ${u === 'gal' ? 'gallons' : u === 'l' ? 'liters' : 'cases'}.`; return; }
+        if (!blank(v) && E.num(v) > 0) rows.push({ cls: $(`w-cls-${i}`).value, gallons: wineGal(E.num(v), u) });
+      }
+      if (!rows.length) { $('msg').textContent = 'Enter the wine removed this period in at least one row.'; return; }
+      if (bad($('w-prior').value)) { $('msg').textContent = 'Enter what you removed earlier this year as a number (0 if none).'; return; }
+      r = E.wine({ eligible: $('w-elig').value === 'yes', prior: wineGal(E.num($('w-prior').value) || 0, u), rows });
+      unit = 'gal'; unitName = 'wine gallons';
+    } else if (kind === 'beer') {
+      const u = $('b-unit').value, q = $('b-qty').value, p = $('b-prior').value;
+      if (blank(q) || bad(q) || !(E.num(q) > 0)) { $('msg').textContent = 'Enter the beer removed this period.'; return; }
+      if (bad(p)) { $('msg').textContent = 'Enter what you removed earlier this year as a number (0 if none).'; return; }
+      r = E.beer({ status: $('b-status').value, prior: beerBbl(E.num(p) || 0, u), qty: beerBbl(E.num(q), u) });
+      unit = 'bbl'; unitName = 'barrels';
+    } else {
+      const u = $('s-unit').value, q = $('s-qty').value, p = $('s-prior').value;
+      if (blank(q) || bad(q) || !(E.num(q) > 0)) { $('msg').textContent = 'Enter the spirits removed this period.'; return; }
+      if (bad(p)) { $('msg').textContent = 'Enter the proof gallons you removed earlier this year (0 if none).'; return; }
+      let pg = E.num(q);
+      if (u !== 'pg') {
+        const abv = E.num($('s-abv').value);
+        if (!(abv > 0 && abv <= 100)) { $('msg').textContent = 'Enter the alcohol by volume, for example 40.'; return; }
+        pg = E.proofGallons(u === 'l' ? E.litersToGallons(pg) : pg, abv);
+      }
+      r = E.spirits({ status: $('s-status').value, prior: E.num(p) || 0, qty: pg });
+      unit = 'pg'; unitName = 'proof gallons';
+    }
+
+    $('msg').textContent = `This period: ${amt(r.qty)} ${unitName}, after ${amt(r.prior)} already removed this year.`;
+    const cells = [stat('Tax this period', money(r.tax), true)];
+    if (kind === 'wine') cells.push(stat('Tax before credit', money(r.gross)), stat('CBMA credit', money(r.credit)));
+    cells.push(stat(`Average rate per ${unit === 'gal' ? 'gallon' : unit === 'bbl' ? 'barrel' : 'proof gallon'}`, rate(r.effective)), stat('Removed this year after this period', `${amt(r.ytdAfter)} ${unitName}`));
+    $('stats').innerHTML = cells.join('');
+
+    const head = kind === 'wine'
+      ? '<tr><th>Class</th><th>Tier (gallons this year)</th><th>Gallons</th><th>Rate less credit</th><th>Tax</th></tr>'
+      : `<tr><th>Tier (${unitName} this year)</th><th>${unitName[0].toUpperCase() + unitName.slice(1)}</th><th>Rate</th><th>Tax</th></tr>`;
+    const tier = l => `${amt(l.from)} to ${amt(l.to)}`;
+    const body = r.lines.map(l => kind === 'wine'
+      ? `<tr><td>${l.label}</td><td>${tier(l)}</td><td>${amt(l.qty)}</td><td>${rate(l.rate)} - ${rate(l.credit)} = ${rate(l.net)}</td><td>${money(l.tax)}</td></tr>`
+      : `<tr><td>${tier(l)}</td><td>${amt(l.qty)}</td><td>${rate(l.rate)}</td><td>${money(l.tax)}</td></tr>`).join('');
+    $('lines').innerHTML = `<div class="table-scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+
+    let text = r.lines.length > 1 && new Set(r.lines.map(l => kind === 'wine' ? l.credit : l.rate)).size > 1
+      ? 'Part of this period falls in a higher tier, so it is taxed at two rates. '
+      : '';
+    if (kind === 'wine') {
+      text += r.eligible
+        ? `On the return, report the tax before credit (${money(r.gross)}) and the CBMA credit (${money(r.credit)}) for a net ${money(r.tax)}.`
+        : `No credit applied: ${money(r.tax)} at the full rates.`;
+      if (r.eligible && r.ytdAfter > 750000) text += ' Wine past 750,000 gallons this year gets no credit.';
+    } else if (kind === 'beer') {
+      if (r.status === 'small' && r.ytdAfter <= 60000) text += `${amt(60000 - r.ytdAfter)} barrels are left at $3.50 this year.`;
+      else if (r.status === 'none') text += 'Beer you didn\'t brew, or removed after using up the reduced tiers, is taxed at $18.00 a barrel.';
+    } else {
+      if (r.status === 'reduced' && r.ytdAfter <= 100000) text += `${amt(100000 - r.ytdAfter)} proof gallons are left at $2.70 this year.`;
+      else if (r.status === 'none') text += 'Spirits a plant only bottled, or removed after using up the reduced tiers, are taxed at $13.50 a proof gallon.';
+    }
+    $('summary').textContent = text.trim();
+
+    const exp = $('expect').value, last = $('last').value;
+    if (!blank(exp)) {
+      if (bad(exp) || bad(last)) { $('period').innerHTML = '<p>Enter the tax amounts as numbers to see your return period.</p>'; }
+      else {
+        const p = E.returnPeriod(last, exp), y = $('year').value;
+        const why = { annual: 'not more than $1,000', quarterly: 'not more than $50,000', semimonthly: 'over $50,000' }[p];
+        let h = `<p><strong>Return period: ${p}.</strong> ${blank(last) ? `As a new taxpayer, your expected tax this year (${why})` : `Your tax last year and the tax you expect this year (${why})`} ${p === 'semimonthly' ? 'means' : 'let you choose'} ${p === 'semimonthly' ? 'semimonthly returns' : `${p} returns`}.</p>`;
+        const sched = E.schedule(p, y);
+        if (sched.length) {
+          h += `<div class="table-scroll"><table><thead><tr><th>Period</th><th>Return and payment due</th></tr></thead><tbody>${sched.map(s => `<tr><td>${s.label}</td><td>${long(s.due)}</td></tr>`).join('')}</tbody></table></div>`;
+        } else {
+          h += '<p>Semimonthly returns are due 14 days after each half-month (the 1st-15th and the 16th to month end), with the second half of September split into two payment periods. See the regulation for your product in the sources below.</p>';
+        }
+        $('period').innerHTML = h;
+      }
+    }
+    $('note').textContent = 'Rates: TTB tax rate table (CBMA, calendar years 2018 to present). Federal excise tax only; not tax advice.';
+  }
+  $('go').addEventListener('click', go);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  show();
+  window.TtbExcisePage = { go, show };
+})();
+</script>
+</body>
+</html>
