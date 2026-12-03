@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRS Penalty and Interest Calculator: Failure to File and Failure to Pay</title>
+<meta name="description" content="Filed or paid your federal tax return late? Estimate the IRS failure-to-file and failure-to-pay penalties and daily interest for 2021-2025 returns, month by month, with the 60-day minimum and the new automatic penalty exemption.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/irs-penalty-and-interest-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"IRS Penalty and Interest Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>IRS Penalty and Interest Calculator</h1>
+  <p class="lede">Filed your federal return late, paid late, or haven't done either yet? Enter the tax on your return and what you paid to see the failure-to-file penalty, the failure-to-pay penalty, and the interest, month by month, as of any date. It follows the rules in the tax code for Form 1040 returns for 2021 to 2025 and runs entirely in your browser.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="year">Tax year of the return</label>
+        <select id="year"><option value="2025">2025 (due April 15, 2026)</option><option value="2024">2024 (due April 15, 2025)</option><option value="2023">2023 (due April 15, 2024)</option><option value="2022">2022 (due April 18, 2023)</option><option value="2021">2021 (due April 18, 2022)</option></select></div>
+      <div><label for="taxShown">Total tax on the return ($)</label><input id="taxShown" type="number" min="0" step="100" value="12000" inputmode="decimal"></div>
+      <div><label for="paidOnTime">Paid by the due date ($)</label><input id="paidOnTime" type="number" min="0" step="100" value="9000" inputmode="decimal"></div>
+      <div><label for="filed">Date you filed (blank if not yet)</label><input id="filed" type="date"></div>
+    </div>
+    <p class="small muted">Total tax is Form 1040 line 24. "Paid by the due date" is your withholding, estimated tax payments, any payment sent with an extension, and refundable credits (roughly line 33). If that's more than the tax, you're owed a refund.</p>
+    <p><label><input id="extension" type="checkbox"> I filed an extension (Form 4868) by the due date</label></p>
+
+    <h2>Payments after the due date</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Date paid</th><th>Amount ($)</th></tr></thead>
+      <tbody>
+        <tr><td><input id="d0" type="date" aria-label="Payment 1 date"></td><td><input id="a0" type="number" min="0" step="100" aria-label="Payment 1 amount" inputmode="decimal"></td></tr>
+        <tr><td><input id="d1" type="date" aria-label="Payment 2 date"></td><td><input id="a1" type="number" min="0" step="100" aria-label="Payment 2 amount" inputmode="decimal"></td></tr>
+        <tr><td><input id="d2" type="date" aria-label="Payment 3 date"></td><td><input id="a2" type="number" min="0" step="100" aria-label="Payment 3 amount" inputmode="decimal"></td></tr>
+        <tr><td><input id="d3" type="date" aria-label="Payment 4 date"></td><td><input id="a3" type="number" min="0" step="100" aria-label="Payment 4 amount" inputmode="decimal"></td></tr>
+      </tbody>
+    </table></div>
+    <div class="fields">
+      <div><label for="asOf">Figure everything as of</label><input id="asOf" type="date"></div>
+    </div>
+    <p><label><input id="clean" type="checkbox"> For the 3 years before this one, I filed and paid on time and had no IRS penalties (other than the estimated tax penalty)</label></p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">What you owe for filing and paying late</h2>
+    <div class="stats" id="stats"></div>
+    <p id="summary"></p>
+    <p id="advice"></p>
+    <p id="relief" class="hidden"></p>
+    <h3>Month by month</h3>
+    <div class="table-scroll"><table id="months"></table></div>
+    <p class="small muted" id="note"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Don't end up here next April</h3>
+    <p>Most late returns start with not knowing what you'll owe. The <a href="../freelancer-tax-tracker/">Freelancer Tax Tracker</a> spreadsheet for Excel keeps a running total of your profit and tax as you log income and expenses, and shows what to set aside by each due date.</p>
+    <a class="btn" data-product="taxTracker">Get the tracker (<span data-price>$12</span>)</a>
+  </aside>
+
+  <article>
+    <h2>How the IRS late penalties work</h2>
+    <p>There are two separate penalties, plus interest. Both penalties are figured on the <strong>net amount due</strong>: the tax on your return minus what you paid by the due date (withholding, estimated payments, extension payment) and refundable credits. If that's zero or you're owed a refund, there's no penalty for filing late.</p>
+    <ul>
+      <li><strong>Failure to file:</strong> 5% of the net amount due for each month or part of a month the return is late, up to 25% (5 months). Months count from the due date, or from October 15 if you had an extension.</li>
+      <li><strong>Failure to pay:</strong> 0.5% of the tax still unpaid for each month or part of a month after the original due date, up to 25% (50 months). An extension to file does not give you more time to pay. Payments you make lower the base from the next month on.</li>
+      <li><strong>Both in the same month:</strong> the failure-to-file penalty is reduced by the failure-to-pay penalty for that month, so the total is 5% (4.5% + 0.5%). For the first 5 months that's 25% in all; after that only the 0.5% keeps running. Together they can reach 47.5% of the unpaid tax: 22.5% for filing late and 25% for paying late.</li>
+      <li><strong>The 60-day minimum:</strong> if the return is more than 60 days late (counting an extension), the failure-to-file penalty is at least the smaller of a set dollar amount or 100% of the tax due.</li>
+    </ul>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Return due date (without extension)</th><th class="num">Minimum late-filing penalty</th></tr></thead>
+      <tbody>
+        <tr><td>In 2026 (2025 returns)</td><td class="num">$525</td></tr>
+        <tr><td>In 2025 (2024 returns)</td><td class="num">$510</td></tr>
+        <tr><td>In 2024 (2023 returns)</td><td class="num">$485</td></tr>
+        <tr><td>In 2023 (2022 returns)</td><td class="num">$450</td></tr>
+        <tr><td>In 2020 to 2022</td><td class="num">$435</td></tr>
+      </tbody>
+    </table></div>
+    <p>A "month" runs from the due date to the same date the next month: for an April 15 due date, April 16 to May 15 is month 1, May 16 to June 15 is month 2, and so on. One day into a new month counts as a full month. Weekends and holidays don't change the count, though filing or paying on the next business day after a weekend or holiday due date is on time.</p>
+
+    <h2>Interest</h2>
+    <p>Interest runs on unpaid tax from the original due date until you pay, even with an extension. It's compounded daily at the IRS underpayment rate, which is reset every quarter. Interest on the failure-to-file penalty runs from the due date of the return (October 15 with an extension). Interest on the failure-to-pay penalty only starts if you don't pay an IRS bill for it within 21 days, so this calculator leaves it out.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Quarter</th><th class="num">Underpayment rate</th></tr></thead>
+      <tbody>
+        <tr><td>2021 (all quarters), January to March 2022</td><td class="num">3%</td></tr>
+        <tr><td>April to June 2022</td><td class="num">4%</td></tr>
+        <tr><td>July to September 2022</td><td class="num">5%</td></tr>
+        <tr><td>October to December 2022</td><td class="num">6%</td></tr>
+        <tr><td>January to September 2023</td><td class="num">7%</td></tr>
+        <tr><td>October 2023 to December 2024</td><td class="num">8%</td></tr>
+        <tr><td>January 2025 to March 2026</td><td class="num">7%</td></tr>
+        <tr><td>April to June 2026</td><td class="num">6%</td></tr>
+        <tr><td>July to December 2026</td><td class="num">7%</td></tr>
+        <tr><td>January to March 2027</td><td class="num">8%</td></tr>
+      </tbody>
+    </table></div>
+    <p>In leap years (2024) the daily rate is the yearly rate divided by 366. Unlike penalties, interest is generally not removed for a good reason or a clean record; it only goes down when the tax or penalties it's charged on go down.</p>
+
+    <h2>Example: a 2024 return that still isn't filed</h2>
+    <p>Say your 2024 return shows $5,000 of tax that wasn't withheld or paid, and as of December 3, 2025 you haven't filed or paid. April 15 to December 3 is 7 months and 18 days, so 8 months count.</p>
+    <ul>
+      <li>Failure to pay: 0.5% × $5,000 × 8 months = <strong>$200</strong>.</li>
+      <li>Failure to file: 5% × $5,000 × 5 months (the maximum) = $1,250, less the $125 failure-to-pay penalty for those same 5 months = <strong>$1,125</strong>. That's more than the $510 minimum, so the minimum doesn't change it.</li>
+      <li>Interest: 232 days at 7%, compounded daily, on the $5,000 tax and on the $1,125 penalty = <strong>$278.65</strong>.</li>
+      <li>Total: <strong>$6,603.65</strong>, or $1,603.65 more than the tax. Filing on time, even without paying, would have saved $1,125 plus the interest on it.</li>
+    </ul>
+
+    <h2>Ways to lower or remove the penalties</h2>
+    <ul>
+      <li><strong>File now, even if you can't pay.</strong> The late-filing penalty is 10 times the late-payment penalty, and it stops growing the day you file.</li>
+      <li><strong>Pay what you can.</strong> Every payment lowers the late-payment penalty from the next month and stops interest on that amount the day you pay.</li>
+      <li><strong>Payment plan:</strong> if you filed on time, the failure-to-pay penalty drops to 0.25% a month while an approved IRS payment plan is in effect.</li>
+      <li><strong>Automatic Exemption from Penalty (2025 returns and later):</strong> the IRS says that starting with 2025 tax year returns, if you filed and paid on time for the 3 prior years, it won't assess the failure-to-file or failure-to-pay penalty at all. You'll get a letter saying so. You still owe the tax and interest.</li>
+      <li><strong>First Time Abate (earlier years):</strong> with the same clean 3-year record, you can ask the IRS to remove the penalties by calling the number on your notice or sending Form 843. The interest on the removed penalties comes off too.</li>
+      <li><strong>Reasonable cause:</strong> if something like a serious illness, a disaster, or records you couldn't get kept you from filing or paying, you can ask for relief with an explanation.</li>
+    </ul>
+
+    <h2>What this calculator doesn't cover</h2>
+    <ul>
+      <li>Tax the IRS finds later that wasn't on your return (a different failure-to-pay penalty that starts from the IRS's notice).</li>
+      <li>The 0.25% payment plan rate and the 1% rate that applies 10 days after an IRS notice of intent to levy.</li>
+      <li>Disaster postponements: if FEMA declared a disaster in your area, the IRS often moves the due dates, and the penalties start later.</li>
+      <li>Business returns (Forms 1065, 1120, 1120-S), state penalties, and the <a href="../estimated-tax-penalty-calculator/">estimated tax penalty</a>, which is a separate charge for paying too little during the year.</li>
+      <li>IRS bills can differ by a few dollars because of rounding and how payments are dated.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <details><summary>I'm owed a refund. Is there a penalty for filing late?</summary><p>No. Both penalties are a percentage of the tax you still owed on the due date, so if your withholding and payments covered it, the penalty is zero. File anyway to get the refund.</p></details>
+    <details><summary>Does an extension give me more time to pay?</summary><p>No. It moves the filing deadline to October 15, but tax not paid by April 15 still gets interest and, unless you paid at least 90% by April 15 and the rest with the return, the 0.5% late-payment penalty.</p></details>
+    <details><summary>I can't pay. Should I wait to file until I can?</summary><p>No. Filing stops the 5% a month penalty. The 0.5% late-payment penalty and interest keep running until you pay, but that's a tenth of the cost, and an IRS payment plan can lower it further.</p></details>
+    <details><summary>Does this calculator store my data?</summary><p>No. Everything is calculated in your browser, and nothing you type is sent anywhere.</p></details>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>Failure-to-file and failure-to-pay penalties, the reduction when both apply, the 60-day minimum, and net amount due: <a href="https://www.law.cornell.edu/uscode/text/26/6651">IRC section 6651</a>; how months are counted, the extension 90% rule, and partial payments: <a href="https://www.law.cornell.edu/cfr/text/26/301.6651-1">Treas. Reg. 301.6651-1</a>.</li>
+      <li>Minimum penalty amounts by due date: <a href="https://www.irs.gov/payments/failure-to-file-penalty">IRS: Failure to file penalty</a>. Payment plan and levy rates: <a href="https://www.irs.gov/payments/failure-to-pay-penalty">IRS: Failure to pay penalty</a>.</li>
+      <li>Interest from the due date, interest on penalties, daily compounding: <a href="https://www.law.cornell.edu/uscode/text/26/6601">IRC section 6601</a>, IRC 6621 and 6622, and <a href="https://www.irs.gov/payments/interest">IRS: Interest</a>. Rates: <a href="https://www.irs.gov/payments/quarterly-interest-rates">IRS quarterly interest rates</a> and <a href="https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027">IR-2026-144</a> (8% for January to March 2027).</li>
+      <li>Automatic Exemption from Penalty and First Time Abate: <a href="https://www.irs.gov/payments/administrative-penalty-relief">IRS: Administrative penalty relief</a>.</li>
+    </ul>
+    <p class="small muted">Last checked December 3, 2026. For education and planning only, not tax advice.</p>
+    <h2>Related calculators</h2>
+    <p>Paid too little during the year? The <a href="../estimated-tax-penalty-calculator/">estimated tax penalty calculator</a> figures that separate penalty. To stay ahead next year, use the <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> and the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>.</p>
+  </article>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../estimated-tax-penalty-calculator/">Estimated tax penalty calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly estimated tax calculator</a><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a><a href="../printable-tax-logs/">Free printable tax logs</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/irs-late-engine.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const E = window.IrsLateEngine;
+  const money = (n, d = 2) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d });
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : null; };
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const long = s => { const [y, m, d] = s.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+  const short = s => { const [, m, d] = s.split('-').map(Number); return `${MONTHS[m - 1].slice(0, 3)} ${d}`; };
+  const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
+  $('asOf').value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const plusMonth = s => E.ds(E.addMonths(s, 1));
+
+  function render() {
+    const taxShown = num('taxShown');
+    const inp = {
+      year: Number($('year').value), taxShown, paidOnTime: Math.max(0, num('paidOnTime') || 0),
+      extension: $('extension').checked, filed: $('filed').value, asOf: $('asOf').value,
+      payments: [0, 1, 2, 3].map(i => ({ date: $('d' + i).value, amount: num('a' + i) || 0 })),
+    };
+    const clear = msg => {
+      $('stats').innerHTML = ''; $('summary').textContent = msg; $('advice').textContent = ''; $('months').innerHTML = '';
+      $('note').textContent = ''; $('relief').classList.add('hidden');
+    };
+    if (taxShown === null || taxShown < 0) return clear('Enter the total tax on your return to see the penalties.');
+    if (!E.valid(inp.asOf)) return clear('Pick the date to figure everything as of.');
+    const r = E.compute(inp);
+    if (!r.ok) return clear('Check the dates you entered.');
+    const Y = r.dates;
+    const penalties = r.ftfCharged + r.ftpCharged;
+
+    $('stats').innerHTML = stat('Penalties + interest', money(r.totalCharges), true) +
+      stat('Late-filing penalty', money(r.ftf)) + stat('Late-payment penalty', money(r.ftp)) + stat('Interest', money(r.interest)) +
+      stat('Total still owed', money(r.stillOwed));
+
+    const asOf = long(inp.asOf);
+    let summary;
+    if (r.balance === 0) {
+      summary = `No penalty: you paid ${money(r.timely, 0)} by ${long(Y.onTime)}, which covers the ${money(taxShown, 0)} tax on the return` +
+        (r.timely > taxShown ? `, so you're owed a refund of about ${money(r.timely - taxShown, 0)}. File to claim it.` : '. Filing late costs nothing when nothing is owed.');
+    } else {
+      const fileTxt = r.notFiled
+        ? (r.ftfMonths ? `you haven't filed, ${r.ftfMonths >= 5 ? '5 or more months' : r.ftfMonths + (r.ftfMonths === 1 ? ' month' : ' months')} past the ${inp.extension ? 'extended ' : ''}due date` : `the return isn't late yet (due ${long(inp.extension ? Y.extOnTime : Y.onTime)})`)
+        : (r.ftfMonths ? `you filed ${long(inp.filed)}, ${r.ftfMonths} month${r.ftfMonths === 1 ? '' : 's'} late` : 'you filed on time');
+      const payTxt = r.paidInFull ? `paid the ${money(r.balance, 0)} balance in full by ${long(r.paidInFull)}` : `${money(Math.max(0, r.balance - r.latePaid), 0)} of the ${money(r.balance, 0)} balance is still unpaid`;
+      summary = `As of ${asOf}, ${fileTxt}, and ${payTxt}. That adds ${money(penalties)} in penalties and ${money(r.interest)} in interest` +
+        (r.stillOwed > 0 ? `, for ${money(r.stillOwed)} owed if you ${r.notFiled ? 'file and ' : ''}pay on ${asOf}.` : '. Your payments cover it all.');
+      if (r.harbor) summary += ` Because you paid at least 90% of the tax by ${long(Y.onTime)}, filed by ${long(Y.extOnTime)} under your extension, and paid the rest with the return, there's no late-payment penalty: only interest on the part paid late.`;
+      if (r.minApplies && r.minAmount > r.ftfNet) summary += ` The late-filing penalty is the ${money(r.minAmount)} minimum because the return is more than 60 days late.`;
+    }
+    $('summary').textContent = summary;
+
+    // What another month of waiting costs.
+    let advice = '';
+    if (r.balance > 0 && r.stillOwed > 0) {
+      const next = E.compute(Object.assign({}, inp, { asOf: plusMonth(inp.asOf), filed: r.notFiled ? '' : inp.filed }));
+      const more = next.ok ? next.totalCharges - r.totalCharges : 0;
+      if (r.notFiled && r.ftfMonths < 5) advice = `File now, even if you can't pay all of it. The late-filing penalty grows 4.5% of the balance each month until you file, against 0.5% for paying late. Waiting another month adds about ${money(more)}.`;
+      else if (r.notFiled) advice = `File now. The late-filing penalty has reached its maximum, but you still need to file, and waiting another month adds about ${money(more)} in late-payment penalty and interest.`;
+      else advice = `Pay what you can. Each month the balance stays unpaid adds about ${money(more)} in late-payment penalty and interest. If you can't pay it all, an IRS payment plan spreads it out${r.ftfMonths === 0 ? ' and, since you filed on time, cuts the late-payment penalty to 0.25% a month' : ''}.`;
+    }
+    $('advice').textContent = advice;
+
+    const rel = $('relief');
+    if ($('clean').checked && penalties > 0) {
+      const z = E.compute(Object.assign({}, inp, { noPenalties: true }));
+      rel.textContent = r.year >= 2025
+        ? `Automatic Exemption from Penalty: for 2025 returns and later, the IRS says it won't assess the failure-to-file or failure-to-pay penalty when your 3 prior years were filed and paid on time. If that applies, you'd owe interest only: ${money(z.interest)} instead of ${money(r.totalCharges)}, plus any tax still unpaid. The IRS sends a letter when it applies the exemption.`
+        : `First Time Abate: with a clean record for the 3 prior years, you can ask the IRS to remove both penalties: call the number on your IRS notice or send Form 843. If it's granted, the interest on the penalties comes off too, leaving ${money(z.interest)} of interest instead of ${money(r.totalCharges)} in penalties and interest.`;
+      rel.classList.remove('hidden');
+    } else rel.classList.add('hidden');
+
+    const rows = r.months.filter(m => m.ftp > 0 || m.ftf > 0);
+    $('months').innerHTML = rows.length
+      ? '<thead><tr><th>Period</th><th class="num">Unpaid tax</th><th class="num">Late payment</th><th class="num">Late filing</th></tr></thead><tbody>' +
+        rows.map(m => `<tr><td>${short(m.start)} – ${short(m.end)}, ${m.end.slice(0, 4)}</td><td class="num">${money(m.base, 0)}</td><td class="num">${money(m.ftp)}</td><td class="num">${money(m.ftf)}</td></tr>`).join('') +
+        `</tbody><tfoot><tr><td><strong>Total</strong></td><td></td><td class="num"><strong>${money(r.ftp)}</strong></td><td class="num"><strong>${money(r.ftfNet)}</strong></td></tr></tfoot>`
+      : '';
+    const notes = [];
+    if (r.minApplies && r.minAmount > r.ftfNet) notes.push(`Late filing total raised from ${money(r.ftfNet)} to the ${money(r.minAmount)} minimum (more than 60 days late).`);
+    notes.push(`Interest is compounded daily at each quarter's IRS underpayment rate (${Math.round(E.rateOn(E.dn(inp.asOf)) * 100)}% on ${asOf}).`);
+    if (r.rateAssumed) notes.push('Rates after March 31, 2027 aren\'t set yet; we assumed 8% continues.');
+    if (r.ignored) notes.push(`${r.ignored} payment${r.ignored === 1 ? ' is' : 's are'} dated after ${asOf} and left out.`);
+    if (inp.extension && r.balance > 0) notes.push('With an extension, the late-filing months count from October 15; the late-payment months still count from April 15.');
+    $('note').textContent = notes.join(' ');
+  }
+  document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', render));
+  document.querySelectorAll('input[type=checkbox], select').forEach(el => el.addEventListener('change', render));
+  window.IrsLatePage = { render };
+  render();
+})();
+</script>
+</body>
+</html>
