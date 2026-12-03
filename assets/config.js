@@ -10,6 +10,7 @@ window.SITE_PRODUCTS = {
   estateLedger: { url: 'https://jamccormick.gumroad.com/l/executor-estate-ledger', price: '$24' },
   hoaReserve: { url: 'https://jamccormick.gumroad.com/l/hoa-reserve-planner', price: '$12' },
   taxTracker: { url: 'https://jamccormick.gumroad.com/l/freelancer-tax-tracker', price: '$12' },
+  customCalc: { url: 'https://jamccormick.gumroad.com/l/custom-website-calculator', price: '$90' },
 };
 
 // Cookieless page-view counting (GoatCounter: no cookies, no personal data). Empty = off.
