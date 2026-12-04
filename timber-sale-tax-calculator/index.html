@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timber Sale Tax Calculator: Depletion, Capital Gain and NIIT</title>
+<meta name="description" content="Free timber sale tax calculator for landowners: your depletion allowance from your timber basis, the taxable gain, federal capital gains tax and the 3.8% NIIT for 2025 or 2026, what your basis saves, and which IRS forms to use.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/timber-sale-tax-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Timber Sale Tax Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Timber Sale Tax Calculator</h1>
+  <p class="lede">Selling standing timber is often a once-in-a-decade check, and the tax depends on three things most landowners have never had to figure: your timber basis, the depletion it gives you, and how the gain stacks on top of your other income. Enter the sale and your basis, and the calculator works out the depletion allowance, the taxable gain, the federal tax on it (including the 3.8% net investment income tax), and the forms it goes on.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">The sale</h2>
+    <div class="fields">
+      <div><label for="price">Sale price (gross, from the contract or Form 1099-S)</label><input id="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 70,000"></div>
+      <div><label for="expenses">Sale expenses (forester fee, marking, ads, legal)</label><input id="expenses" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,600"></div>
+      <div><label for="unit">Volume unit</label><select id="unit"><option value="MBF">MBF (thousand board feet)</option><option value="tons">Tons</option><option value="cords">Cords</option><option value="units">Other units</option></select></div>
+      <div><label for="sold">Volume sold</label><input id="sold" inputmode="decimal" autocomplete="off" placeholder="e.g. 200"></div>
+    </div>
+    <h2 style="font-size:1.05rem">Your timber basis</h2>
+    <div class="fields">
+      <div><label for="basis">Timber basis left in the account before this sale ($, 0 if none)</label><input id="basis" inputmode="decimal" autocomplete="off" placeholder="e.g. 18,000"></div>
+      <div><label for="account">Volume of timber in the account before this sale</label><input id="account" inputmode="decimal" autocomplete="off" placeholder="e.g. 300"></div>
+      <div><label for="held">How long you've owned the timber</label><select id="held"><option value="long">More than 1 year</option><option value="inherited">Inherited (always long-term)</option><option value="short">1 year or less</option></select></div>
+      <div><label for="activity">How you hold it</label><select id="activity"><option value="investment">As an investment (occasional sales)</option><option value="business">In a timber business you actively run</option></select></div>
+    </div>
+    <h2 style="font-size:1.05rem">Your tax year</h2>
+    <div class="fields">
+      <div><label for="year">Year of the sale</label><select id="year"><option value="2026" selected>2026</option><option value="2025">2025</option></select></div>
+      <div><label for="status">Filing status</label><select id="status"><option value="mfj">Married filing jointly</option><option value="single">Single</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option><option value="qss">Qualifying surviving spouse</option></select></div>
+      <div><label for="ti">Your other taxable income, without the sale (Form 1040 line 15)</label><input id="ti" inputmode="decimal" autocomplete="off" placeholder="e.g. 80,000"></div>
+      <div><label for="magi">Your other adjusted gross income (optional, for the 3.8% tax)</label><input id="magi" inputmode="decimal" autocomplete="off" placeholder="blank = same as taxable income"></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter the sale and your basis, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="forms"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>How a timber sale is taxed</h2>
+    <p>If you've owned standing timber for more than a year and sell it outright (a lump sum) or under a pay-as-cut contract, the gain is usually a long-term capital gain, taxed at 0%, 15% or 20% instead of your ordinary rate, and there's no self-employment tax on it. The gain is the sale price, minus your sale expenses, minus your <strong>depletion allowance</strong>: the part of your timber basis that belongs to the wood you sold.</p>
+    <p>You'll usually get a Form 1099-S for the gross amount. That's not the taxable amount. Without basis and expenses, the IRS sees the whole check as gain.</p>
+
+    <h2>Depletion: getting your basis back</h2>
+    <p>Your timber basis is what you paid for the timber (as part of the land purchase, split between land, timber and anything else by fair market value), or its value on the date of death if you inherited it, or the donor's basis if it was a gift. Planting and site preparation costs you didn't deduct add to it.</p>
+    <p>The regulation divides that basis by the volume in the timber account to get a <strong>depletion unit</strong>, then multiplies by the volume you sold:</p>
+    <ul>
+      <li>Depletion unit = timber basis / total volume in the account</li>
+      <li>Depletion allowance = depletion unit x volume sold</li>
+    </ul>
+    <p>Sell the whole stand and you recover the whole basis. Sell part of it and the rest of the basis stays in the account, with the remaining volume, for the next sale. Volumes come from a timber cruise; a consulting forester's estimate is the usual source.</p>
+    <p><strong>No basis records?</strong> If the trees are still standing, a forester can do a back cruise to estimate what the timber was worth when you bought or inherited it. Without one, the IRS treats the basis as $0. The "what your basis saves" line in the result shows what a basis is worth on your sale.</p>
+
+    <h2>Worked example</h2>
+    <p>A married couple inherited woodland whose timber was appraised at $18,000 for 300 MBF at the date of death. In 2026 they sell 200 MBF outright for $70,000, and their consulting forester charges 8% ($5,600). Their other taxable income is $80,000.</p>
+    <ul>
+      <li>Depletion unit: $18,000 / 300 MBF = $60 per MBF. Depletion: 200 x $60 = $12,000.</li>
+      <li>Gain: $70,000 - $5,600 - $12,000 = $52,400, long-term because it was inherited.</li>
+      <li>Tax: the 0% rate covers taxable income up to $98,900 for joint filers in 2026, so $18,900 of the gain is taxed at 0% and $33,500 at 15%: <strong>$5,025</strong>. Their income is well under $250,000, so no 3.8% tax.</li>
+      <li>Without the basis, the gain would be $64,400 and the tax $6,825: the basis saves $1,800. The other $6,000 of basis stays with the 100 MBF still standing.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>Do I have to file Form T (Timber)?</strong> The instructions require it when you claim depletion or make an outright sale under section 631(b), but not if you only have an occasional sale (one or two sales every 3 or 4 years). You still have to keep records of your basis and volumes.</p>
+    <p><strong>Investment or business?</strong> Most family landowners who sell every few years hold timber as an investment: Form 8949 and Schedule D, and the 3.8% net investment income tax can apply. If you run a timber business with regular sales, the sale goes on Form 4797 as a section 1231 gain, and if you materially participate the 3.8% tax generally doesn't apply. Firewood, pine straw and logs you cut and sell yourself are ordinary income.</p>
+    <p><strong>What about the holding period on a pay-as-cut contract?</strong> The date of disposal is generally the date the timber is cut. For an outright sale, or a payment received before cutting, you can elect to use the payment date for the holding period.</p>
+    <p><strong>Can I deduct replanting?</strong> Yes, separately: up to $10,000 of reforestation costs per stand each year can be deducted, and the rest amortized over 84 months (IRC 194). That isn't part of this calculator.</p>
+    <p><strong>What doesn't this cover?</strong> State income tax, other capital gains or losses you have that year, alternative minimum tax, a sale at a loss (it shows the loss but not its tax effect), installment sales, and the section 631(a) election to treat cutting as a sale.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>IRS <a href="https://www.irs.gov/publications/p544" rel="noopener">Publication 544</a>, Timber: capital asset treatment, cutting contracts and outright sales under section 631(b), date of disposal, Form 4797.</li>
+      <li>Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-1.611-3" rel="noopener">1.611-3(b)</a>: depletion unit and depletion allowance; (f) estimating timber value.</li>
+      <li>IRS <a href="https://www.irs.gov/instructions/it" rel="noopener">Instructions for Form T (Timber)</a>: who must file and the occasional-sale exception.</li>
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/631" rel="noopener">631</a> (timber gains), <a href="https://www.law.cornell.edu/uscode/text/26/1411" rel="noopener">1411</a> (net investment income tax), <a href="https://www.law.cornell.edu/uscode/text/26/194" rel="noopener">194</a> (reforestation).</li>
+      <li>2026 brackets and capital gains breakpoints: Rev. Proc. 2025-32 sections 4.01 and 4.03; 2025: Form 1040 instructions (Tax Computation Worksheet, Qualified Dividends and Capital Gain Tax Worksheet).</li>
+      <li>Rural Tax Education (National Farm Income Tax Extension Committee), <a href="https://www.farmers.gov/sites/default/files/documents/timber-tax-basics-for-landowners-2026.pdf" rel="noopener">Timber Tax Basics From a Landowner's Perspective: 2026</a>: basis, back cruises, investment vs business.</li>
+    </ul>
+    <p class="small muted">Checked against IRS Publication 544, the Form T instructions, the eCFR and Rev. Proc. 2025-32 on December 3, 2026. Federal estimate only; not tax advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../schedule-j-farm-income-averaging-calculator/">Schedule J farm income averaging</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../executor-estate-ledger/">estate ledger for executors</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Are you a consulting forester, timber buyer, or forestry extension office? We can set up this calculator for your site with your name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The rules are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-timber-sale-tax-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Timber%20sale%20tax%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-timber-sale-tax-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/farm-avg-engine.js"></script>
+<script src="../assets/timber-sale-engine.js"></script>
+<script>
+(function () {
+  const E = window.TimberSaleEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const amt = n => (Math.round(n * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3 });
+  const pct = n => (Math.round(n * 1000) / 10).toLocaleString('en-US') + '%';
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const blank = id => $(id).value.trim() === '';
+
+  function clear() { ['stats', 'lines', 'forms'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+
+  function go() {
+    clear();
+    const v = id => E.num($(id).value);
+    const price = v('price'), expenses = blank('expenses') ? 0 : v('expenses'), basis = blank('basis') ? 0 : v('basis');
+    const sold = v('sold'), account = blank('account') ? 0 : v('account'), ti = blank('ti') ? 0 : v('ti'), magi = blank('magi') ? null : v('magi');
+    const unit = $('unit').value;
+    if (!(price > 0)) { $('msg').textContent = 'Enter the sale price.'; return; }
+    if (Number.isNaN(expenses)) { $('msg').textContent = 'Enter your sale expenses as a number (0 if none).'; return; }
+    if (Number.isNaN(basis)) { $('msg').textContent = 'Enter your timber basis as a number (0 if you have none).'; return; }
+    if (!(sold > 0)) { $('msg').textContent = 'Enter the volume sold.'; return; }
+    if (basis > 0 && !(account > 0)) { $('msg').textContent = 'Enter the volume in your timber account before the sale, so the basis can be spread over it.'; return; }
+    if (basis > 0 && sold > account) { $('msg').textContent = 'The volume sold is more than the volume in the account. Use the account volume from your cruise (it includes what you sold).'; return; }
+    if (Number.isNaN(ti) || Number.isNaN(magi)) { $('msg').textContent = 'Enter your other income as a number (0 if none).'; return; }
+
+    const held = $('held').value, business = $('activity').value === 'business';
+    const o = { price, expenses, basis, unitsInAccount: account, unitsSold: sold, longTerm: held !== 'short', business, year: Number($('year').value), status: $('status').value, ti, magi };
+    const r = E.compute(o);
+    const d = r.depletion;
+    $('msg').textContent = `${amt(sold)} ${unit} sold for ${money(price)} in ${o.year}${held === 'short' ? ', held 1 year or less' : ', long-term'}.`;
+    $('stats').innerHTML = [
+      stat(r.loss ? 'Loss on the sale' : 'Taxable gain', money(Math.abs(r.gain))),
+      stat('Federal tax on the sale', money(r.total), true),
+      stat('You keep after expenses and tax', money(r.net)),
+      stat('Depletion allowance', money(d.amount)),
+    ].join('');
+
+    const rows = [
+      ['Sale price', money(price)],
+      ['Minus sale expenses', money(-expenses)],
+      [basis > 0 ? `Minus depletion: ${amt(sold)} ${unit} x ${money(Math.round(d.unit * 100) / 100)} per ${unit === 'units' ? 'unit' : unit.replace(/s$/, '')}` : 'Minus depletion (no basis)', money(-d.amount)],
+      [`<strong>${r.loss ? 'Loss' : 'Gain'}</strong>`, `<strong>${money(r.gain)}</strong>`],
+    ];
+    if (!r.loss) {
+      rows.push([o.longTerm ? 'Income tax on the gain (capital gains rates, on top of your other income)' : 'Income tax on the gain (ordinary rates)', money(r.tax)]);
+      rows.push([business ? '3.8% net investment income tax (generally not owed by an active business)' : `3.8% net investment income tax (above ${money(r.niitThreshold)} of income)`, money(r.niit)]);
+    }
+    $('lines').innerHTML = `<div class="table-scroll"><table><tbody>${rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>`;
+
+    let text = '';
+    if (r.loss) text = business ? 'A loss on a timber business sale is a section 1231 loss on Form 4797, generally deductible against ordinary income.' : 'A loss on timber held as an investment is a capital loss: it offsets capital gains, plus up to $3,000 a year of other income, with the rest carried forward.';
+    else {
+      text = `That's ${pct(r.effective)} of the gain.`;
+      if (basis > 0) text += ` Your basis saves ${money(r.basisSaves)} in federal tax compared with selling with no basis. ${money(d.basisLeft)} of basis stays with the ${amt(d.unitsLeft)} ${unit} still in the account.`;
+      else if (r.noBasis > 0 && o.longTerm) {
+        const per = E.compute(Object.assign({}, o, { basis: 1000, unitsInAccount: sold })).basisSaves;
+        text += ` With no basis, every $1,000 of basis you could document (for example with a forester's back cruise) would save about ${money(per)} on this sale.`;
+      }
+      if (!o.longTerm) text += ' Held 1 year or less, the gain is taxed at ordinary rates' + (business ? ' and may owe self-employment tax.' : '.');
+    }
+    $('summary').textContent = text;
+
+    let f = '<h3>Where it goes</h3><ul>';
+    if (r.forms === '8949') f += '<li>Form 8949, Part II (long-term), then Schedule D. Report the gross on the 1099-S, and your expenses and depletion as the cost or other basis.</li>';
+    else if (r.forms === '4797') f += '<li>Form 4797 (section 1231 gain under section 631(b)), then Schedule D if your net section 1231 result is a gain.</li>';
+    else if (r.forms === 'short') f += '<li>Form 8949, Part I (short-term), then Schedule D.</li>';
+    else f += '<li>Ordinary business income (Schedule C or F, or Form 4797 Part II).</li>';
+    if (d.amount > 0 || o.longTerm) f += '<li>Form T (Timber) if you claim depletion or made an outright sale, unless this is an occasional sale (one or two sales every 3 or 4 years). Keep your basis and volume records either way.</li>';
+    if (!r.loss && o.longTerm) f += '<li>No self-employment tax on a capital gain.</li>';
+    if (!business && r.niit > 0) f += '<li>Form 8960 for the 3.8% net investment income tax.</li>';
+    f += '</ul>';
+    $('forms').innerHTML = f;
+    $('note').textContent = `Federal ${o.year} rate schedules and capital gains breakpoints; assumes no other capital gains, losses or qualified dividends, no AMT${magi == null ? ', and adjusted gross income equal to taxable income for the 3.8% tax' : ''}. Not tax advice.`;
+  }
+
+  function example() {
+    const vals = { price: '70,000', expenses: '5,600', unit: 'MBF', sold: '200', basis: '18,000', account: '300', held: 'inherited', activity: 'investment', year: '2026', status: 'mfj', ti: '80,000', magi: '' };
+    for (const [id, val] of Object.entries(vals)) $(id).value = val;
+    go();
+  }
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  window.TimberSalePage = { go, example };
+})();
+</script>
+</body>
+</html>
