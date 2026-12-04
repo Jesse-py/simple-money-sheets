@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CACFP Reimbursement Calculator for Home Daycare (Tier I and Tier II)</title>
+<meta name="description" content="Free calculator for family child care providers: what the CACFP food program pays you per month at the 2026-27 tier I and tier II rates, which meals count, and how it nets against the IRS standard meal and snack rates at tax time.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/cacfp-home-daycare-reimbursement-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CACFP Reimbursement Calculator for Family Day Care Homes","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.3rem .8rem;margin:.3rem 0 .8rem}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>CACFP Reimbursement Calculator for Home Daycare</h1>
+  <p class="lede">If you run a family child care home, the USDA's Child and Adult Care Food Program (CACFP) pays you back for meals and snacks, through your sponsoring organization. How much depends on your tier, what you serve, and a daily limit per child. Enter your usual day and the calculator shows the monthly check at the July 2026 to June 2027 rates, which meals count, and what it means for the food deduction on your taxes.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="region">Where is your daycare?</label><select id="region"><option value="contiguous">Any other state, or DC</option><option value="alaska">Alaska</option><option value="hawaii">Hawaii, Guam, Puerto Rico or the U.S. Virgin Islands</option></select></div>
+      <div><label for="year">Program year (rates change every July 1)</label><select id="year"><option value="2026-27" selected>July 2026 to June 2027</option><option value="2025-26">July 2025 to June 2026</option></select></div>
+      <div><label for="tier">Your home's tier</label><select id="tier"><option value="I">Tier I (higher rates for every child)</option><option value="II">Tier II</option></select></div>
+      <div><label for="children">Enrolled children on a typical day (not your own)</label><input id="children" inputmode="numeric" autocomplete="off" placeholder="e.g. 6"></div>
+      <div id="higher-wrap" class="hide"><label for="higher">Of those, how many qualify for tier I rates (family income checked by your sponsor)?</label><input id="higher" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <div><label for="own">Your own enrolled children who qualify for free or reduced-price meals</label><input id="own" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <div><label for="days">Days you serve meals in a month</label><input id="days" inputmode="numeric" autocomplete="off" value="21"></div>
+      <div><label for="months">Months a year you're open</label><input id="months" inputmode="numeric" autocomplete="off" value="12"></div>
+    </div>
+    <p class="small" style="margin-bottom:0"><strong>What you serve each child on a typical day:</strong></p>
+    <div class="slots" id="slots"></div>
+    <div class="fields">
+      <div><label for="taxyear">Tax year for the deduction check</label><select id="taxyear"><option value="2026" selected>2026 (return due April 2027)</option><option value="2027">2027 (estimate)</option></select></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Calculate</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter your children, days and menu, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="tax"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>Day care home rates, per meal</h2>
+    <p>USDA sets these every July from the Consumer Price Index for food at home. Your sponsor pays them through to you; its own administrative payment comes separately from USDA.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Where</th><th>Year</th><th>Breakfast I / II</th><th>Lunch or supper I / II</th><th>Snack I / II</th></tr></thead>
+      <tbody>
+        <tr><td>All other states and DC</td><td>Jul 2026-Jun 2027</td><td>$1.74 / $0.62</td><td>$3.31 / $1.99</td><td>$0.98 / $0.27</td></tr>
+        <tr><td></td><td>Jul 2025-Jun 2026</td><td>$1.70 / $0.61</td><td>$3.22 / $1.94</td><td>$0.96 / $0.26</td></tr>
+        <tr><td>Alaska</td><td>Jul 2026-Jun 2027</td><td>$2.79 / $0.98</td><td>$5.36 / $3.23</td><td>$1.59 / $0.44</td></tr>
+        <tr><td></td><td>Jul 2025-Jun 2026</td><td>$2.72 / $0.95</td><td>$5.22 / $3.15</td><td>$1.55 / $0.43</td></tr>
+        <tr><td>Hawaii, Guam, Puerto Rico, Virgin Islands</td><td>Jul 2026-Jun 2027</td><td>$2.25 / $0.79</td><td>$4.30 / $2.59</td><td>$1.28 / $0.35</td></tr>
+        <tr><td></td><td>Jul 2025-Jun 2026</td><td>$2.19 / $0.77</td><td>$4.18 / $2.52</td><td>$1.24 / $0.34</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Tier I, tier II and "mixed" homes</h2>
+    <p>Your sponsor decides your tier. A home is <strong>tier I</strong> if it's in a low-income area (based on school or census data) or if your own household income qualifies; then every enrolled child is paid at tier I rates. Every other home is <strong>tier II</strong>. In a tier II home you can ask the sponsor to check the families' incomes: children who qualify are paid at tier I rates and the rest at tier II. That's what the "how many qualify" box is for. If you don't ask, all children are paid at tier II.</p>
+
+    <h2>The daily limit: two meals and a snack</h2>
+    <p>The program pays for at most <strong>two meals and one snack, or one meal and two snacks</strong>, per child per day. If you serve more, say breakfast, lunch, an afternoon snack and supper, only part of it is paid. The calculator counts the allowed mix that pays the most and lists what's left over. Those extra meals still count at tax time (below).</p>
+    <p>Meals for your own children are paid only if they're enrolled, they qualify for free or reduced-price meals, and other children you care for are there at that meal.</p>
+
+    <h2>Food program money and your taxes</h2>
+    <p>Family child care providers can use the IRS <strong>standard meal and snack rates</strong> instead of saving every grocery receipt. The rates for a tax year are the tier I rates in effect on December 31 before it, so 2026 uses $1.70 breakfast, $3.22 lunch or dinner and $0.96 snack (contiguous states), and the IRS lets you count up to one breakfast, one lunch, one dinner and three snacks per child per day. That's more than the food program pays for.</p>
+    <p>The food program check is taxable only to the extent it's more than your food cost for those children. If the standard meal amount is bigger, the difference is an expense on Schedule C. If the check is bigger, the difference is income. Your own children are left out of both sides.</p>
+    <p><strong>Worked example (tax year 2026):</strong> a tier II home with 5 children, breakfast, lunch and an afternoon snack, 21 days a month, open all year. The program pays $2.81 per child per day through June ($295.05 a month) and $2.88 from July ($302.40 a month): $3,584.70 for the year. The standard meal amount is $5.88 x 5 children x 21 days x 12 months = $7,408.80. So the provider deducts $3,824.10 more than the program paid. A tier I home with the same day is paid $7,503.30 and nets $94.50 of taxable income, because rates rose in July. That's why the deduction matters most to tier II homes.</p>
+    <p>If you use the standard rates you must use them for all your eligible children's food that year, and keep a daily log with each child's name, attendance times and the meals and snacks served (Pub. 587 has a sample log).</p>
+
+    <h2>Questions</h2>
+    <p><strong>Why is my sponsor's check different?</strong> Your claim counts the meals actually served each day, and children come and go. Some tier II homes are paid with a claiming percentage or blended rate that the sponsor resets at least twice a year. Use your real counts for an exact number.</p>
+    <p><strong>Does my sponsor take a cut?</strong> USDA pays sponsors a separate monthly administrative amount for each home ($157 a home for the first 50 homes in 2026-27, contiguous states). A sponsor can hold back money from your meal payments only for food or meals it supplies to you, with your written consent.</p>
+    <p><strong>Does this work for child care centers?</strong> No. Centers are paid free, reduced-price and paid rates per meal, not tiers.</p>
+    <p><strong>Can I deduct my actual grocery costs instead?</strong> Yes, if you keep receipts and separate your family's food. You choose one method for the whole year.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>USDA, <a href="https://www.federalregister.gov/d/2026-15071" rel="noopener">CACFP payment rates for July 1, 2026 through June 30, 2027</a> (FR Doc. 2026-15071) and <a href="https://www.fns.usda.gov/cacfp/fr-072425" rel="noopener">for July 1, 2025 through June 30, 2026</a>: day care home tier I and tier II rates and sponsor administrative rates.</li>
+      <li>7 CFR <a href="https://www.ecfr.gov/current/title-7/section-226.18" rel="noopener">226.18</a> (c) daily limit and (e) providers' own children; <a href="https://www.ecfr.gov/current/title-7/section-226.13" rel="noopener">226.13</a> (c) payments to homes and (d) tier II claiming methods.</li>
+      <li>IRS <a href="https://www.irs.gov/publications/p587" rel="noopener">Publication 587 (2025)</a>: CACFP reimbursements, standard meal and snack rates, recordkeeping; Rev. Proc. 2003-22, sections 3.04 and 3.06 (rates in effect December 31 before the tax year).</li>
+    </ul>
+    <p class="small muted">Checked against the Federal Register notices, the eCFR and IRS Publication 587 on December 3, 2026. This page isn't affiliated with USDA or the IRS and isn't tax advice; your sponsor and your state agency decide your claim.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../home-office-deduction-calculator/">home office deduction calculator</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Are you a CACFP sponsoring organization, child care resource and referral agency, or provider association? We can set up this calculator for your site with your organization's name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The rules are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-cacfp-home-daycare-reimbursement-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=CACFP%20reimbursement%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-cacfp-home-daycare-reimbursement-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/cacfp-home-engine.js"></script>
+<script>
+(function () {
+  const E = window.CacfpHomeEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const NAMES = { b: 'Breakfast', l: 'Lunch or supper', s: 'Snack' };
+  const DEFAULT = { breakfast: true, lunch: true, pmSnack: true };
+  const label = k => E.SLOTS.find(x => x.key === k).label.toLowerCase();
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+  $('slots').innerHTML = E.SLOTS.map(x => `<label><input type="checkbox" id="slot-${x.key}"${DEFAULT[x.key] ? ' checked' : ''}> ${x.label}</label>`).join('');
+
+  function show() { $('higher-wrap').classList.toggle('hide', $('tier').value !== 'II'); }
+  $('tier').addEventListener('change', show);
+
+  function clear() { ['stats', 'lines', 'tax'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+  const field = (id, dflt) => { const v = $(id).value.trim(); return v === '' ? dflt : E.int(v); };
+
+  function go() {
+    clear();
+    const children = field('children', NaN), own = field('own', 0), days = field('days', NaN), months = field('months', 12);
+    const tier = $('tier').value, higher = tier === 'II' ? field('higher', 0) : 0;
+    if (!(children >= 0 && children <= 50)) { $('msg').textContent = 'Enter how many enrolled children you care for on a typical day (a whole number).'; return; }
+    if (!(own >= 0 && own <= 20)) { $('msg').textContent = 'Enter your own qualifying children as a whole number (0 if none).'; return; }
+    if (!(higher >= 0) || higher > children) { $('msg').textContent = `The children who qualify for tier I rates must be a whole number from 0 to ${children}.`; return; }
+    if (!(days >= 1 && days <= 31)) { $('msg').textContent = 'Enter the days you serve meals in a month, from 1 to 31.'; return; }
+    if (!(months >= 1 && months <= 12)) { $('msg').textContent = 'Enter the months a year you are open, from 1 to 12.'; return; }
+    const served = {};
+    E.SLOTS.forEach(x => { served[x.key] = $(`slot-${x.key}`).checked; });
+    if (!E.SLOTS.some(x => served[x.key])) { $('msg').textContent = 'Tick at least one meal or snack you serve.'; return; }
+    if (children + own === 0) { $('msg').textContent = 'Enter at least one enrolled child.'; return; }
+
+    const o = { year: $('year').value, region: $('region').value, tier, children, higher, own, days, served };
+    const r = E.month(o);
+    if (r.ownDropped) { $('msg').textContent = 'Meals for your own children are paid only when other enrolled children are there too. Enter the other children first.'; return; }
+    $('msg').textContent = `${r.children + r.own} children x ${days} days a month, ${o.year === '2026-27' ? 'July 2026 to June 2027' : 'July 2025 to June 2026'} rates, ${tier === 'I' ? 'tier I' : 'tier II'} home.`;
+    $('stats').innerHTML = [
+      stat('Food program payment per month', money(r.total), true),
+      stat(`For ${months} month${months === 1 ? '' : 's'}`, money(E.cents(r.total * months))),
+      stat('Per child per month', money(r.perChild)),
+    ].join('');
+
+    const rows = r.lines.filter(l => l.perDay > 0).map(l => {
+      const parts = [];
+      if (l.countI) parts.push(`${l.countI.toLocaleString('en-US')} x ${money(l.rateI)} (tier I)`);
+      if (l.countII) parts.push(`${l.countII.toLocaleString('en-US')} x ${money(l.rateII)} (tier II)`);
+      return `<tr><td>${NAMES[l.type]}</td><td>${l.perDay}</td><td>${parts.join(' + ')}</td><td>${money(l.amount)}</td></tr>`;
+    }).join('');
+    $('lines').innerHTML = `<div class="table-scroll"><table><thead><tr><th>Meal</th><th>Paid per child per day</th><th>Meals a month x rate</th><th>Per month</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+
+    let text = `Paid each day: ${list(r.claim.slots.map(label))}.`;
+    if (r.unclaimed.length) text += ` Not paid by the program (over the two meals and one snack, or one meal and two snacks, limit): ${list(r.unclaimed.map(label))}. They still count for the IRS standard meal rates.`;
+    if (tier === 'II' && r.lower > 0) text += ` Each child moved to tier I rates would add about ${money(E.cents((r.lines.reduce((t, l) => t + l.perDay * (l.rateI - l.rateII), 0)) * days))} a month.`;
+    if (r.own) text += ` Your own children's share is ${money(r.ownAmount)} a month; leave it out at tax time.`;
+    $('summary').textContent = text;
+
+    const t = E.taxYear({ taxYear: Number($('taxyear').value), region: o.region, tier, children, higher, days, months, served });
+    if (children > 0) {
+      const sr = t.standardRates;
+      let h = `<h3>Tax year ${t.taxYear}: food program vs. IRS standard meal rates</h3>`;
+      h += `<p>Standard rates for ${t.taxYear} (tier I rates in effect December 31, ${t.taxYear - 1}): ${money(sr.b)} breakfast, ${money(sr.l)} lunch or dinner, ${money(sr.s)} snack.</p>`;
+      h += '<div class="table-scroll"><table><tbody>';
+      h += `<tr><td>Standard meal amount (${children} children, ${days} days, ${months} months, everything you serve)</td><td>${money(t.standard)}</td></tr>`;
+      h += `<tr><td>Food program payments for those children in ${t.taxYear}${t.estimated ? ' (July-December estimated at current rates)' : ''}</td><td>${money(t.reimbursed)}</td></tr>`;
+      h += `<tr><td><strong>${t.net >= 0 ? 'Extra food expense on Schedule C' : 'Taxable food program income on Schedule C'}</strong></td><td><strong>${money(Math.abs(t.net))}</strong></td></tr>`;
+      h += '</tbody></table></div>';
+      if (t.extraAmount > 0) h += `<p>${money(t.extraAmount)} of the standard meal amount comes from meals and snacks the program doesn't pay for.</p>`;
+      $('tax').innerHTML = h;
+    }
+    $('note').textContent = 'Rates: USDA Federal Register notices for July 2025-June 2026 and July 2026-June 2027; limits 7 CFR 226.18; tax treatment IRS Pub. 587 and Rev. Proc. 2003-22. An estimate from a typical day, not your sponsor\'s claim, and not tax advice.';
+  }
+  $('go').addEventListener('click', go);
+  document.querySelectorAll('input:not([type=checkbox])').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  show();
+  window.CacfpHomePage = { go, show };
+})();
+</script>
+</body>
+</html>
