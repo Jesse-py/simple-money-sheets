@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raffle Prize Tax Calculator: W-2G and 24% Withholding (2026)</title>
+<meta name="description" content="Free raffle prize tax calculator for charities, schools and clubs: whether a prize needs a Form W-2G under the new $2,000 threshold, the 24% withholding, the 31.58% gross-up if you pay the tax on a car, and what the winner owes.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/raffle-prize-tax-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Raffle Prize Tax Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Raffle Prize Tax Calculator</h1>
+  <p class="lede">Raffling off a car, a trip or a big cash prize? The organization running the raffle has IRS jobs to do: decide whether the prize needs a Form W-2G, withhold 24% when the prize is worth more than $5,000 over the ticket price, and collect that tax from the winner or pay it for them. Enter the prize and the ticket price to see each step for 2026 or 2027, and what the winner will owe at tax time.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">The prize</h2>
+    <div class="fields">
+      <div><label for="kind">Prize type</label><select id="kind"><option value="noncash">Non-cash (car, trip, boat, gift card goods)</option><option value="cash">Cash (including a 50/50 payout)</option></select></div>
+      <div><label for="value">Prize value ($): the cash, or the fair market value</label><input id="value" inputmode="decimal" autocomplete="off" placeholder="e.g. 30,000"></div>
+      <div><label for="price">Ticket price ($)</label><input id="price" inputmode="decimal" autocomplete="off" placeholder="e.g. 50"></div>
+      <div><label for="per">Tickets for that price (5 for $20 = 5)</label><input id="per" inputmode="decimal" autocomplete="off" placeholder="1"></div>
+      <div><label for="year">Year of the drawing</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+      <div><label for="payer">Who pays the 24% on a non-cash prize</label><select id="payer"><option value="winner">The winner pays it to us</option><option value="org">We pay it for the winner</option></select></div>
+      <div><label for="tin">Did the winner give a Social Security number or other TIN?</label><select id="tin"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      <div><label for="sub">Subtract the ticket price before the $2,000 test?</label><select id="sub"><option value="yes">Yes (the payer may)</option><option value="no">No</option></select></div>
+    </div>
+    <h2 style="font-size:1.05rem">The winner's tax (optional)</h2>
+    <div class="fields">
+      <div><label for="status">Winner's filing status</label><select id="status"><option value="mfj">Married filing jointly</option><option value="single">Single</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option><option value="qss">Qualifying surviving spouse</option></select></div>
+      <div><label for="ti">Winner's other taxable income, without the prize</label><input id="ti" inputmode="decimal" autocomplete="off" placeholder="blank = skip this part"></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter the prize and the ticket price, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="todo"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>The three tests</h2>
+    <p>Charity raffles follow the IRS rules for sweepstakes, wagering pools and lotteries. Three numbers decide what the organization has to do:</p>
+    <ul>
+      <li><strong>Form W-2G:</strong> required when the prize is at least the reporting threshold and at least 300 times the ticket price. The threshold was $600 through 2025. A 2025 law raised it to <strong>$2,000 for 2026</strong>, indexed for inflation after that: <strong>$2,100 for 2027</strong>. You may subtract the ticket price from the prize before comparing it with the threshold.</li>
+      <li><strong>24% withholding:</strong> required when the prize minus the ticket price is more than $5,000. The 24% is figured on the whole amount, not just the part over $5,000.</li>
+      <li><strong>Backup withholding:</strong> if the prize needs a W-2G, isn't over $5,000, and the winner won't give a Social Security number or other TIN, withhold 24% anyway.</li>
+    </ul>
+    <p>If tickets sell in bundles, such as 5 for $20, the IRS treats each ticket as a $4 wager.</p>
+
+    <h2>Cars and other non-cash prizes</h2>
+    <p>You can't take 24% out of a car. The IRS gives two ways to handle the withholding on a non-cash prize worth more than $5,000 over the ticket price:</p>
+    <ul>
+      <li><strong>The winner pays it.</strong> The winner hands the organization 24% of the prize's fair market value minus the ticket price before taking the prize. The organization sends it to the IRS.</li>
+      <li><strong>The organization pays it.</strong> The withholding becomes 31.58% of the fair market value minus the ticket price, because the tax you pay for the winner is more income to the winner. The W-2G then shows the prize plus that tax in box 1, and the tax in box 4.</li>
+    </ul>
+    <p>Either way, the withholding isn't the winner's final tax. It's a prepayment. The winner reports the prize as income and pays at their own rate, which can be more or less than 24%.</p>
+
+    <h2>Worked example</h2>
+    <p>A school booster club raffles a $30,000 car in 2026 with $50 tickets. The winner, married filing jointly, has $90,000 of other taxable income.</p>
+    <ul>
+      <li>W-2G: $30,000 - $50 = $29,950, over $2,000, and $30,000 is more than 300 x $50 = $15,000. Required.</li>
+      <li>Withholding: $29,950 is over $5,000, so 24% is required: <strong>$7,188</strong>, which the winner pays the club before driving the car away.</li>
+      <li>If the club pays it instead: 31.58% x $29,950 = <strong>$9,458.21</strong>. The car costs the club $39,458.21, and the W-2G shows $39,458.21 in box 1 and $9,458.21 in box 4.</li>
+      <li>The winner's extra federal tax on $30,000 of prize income is $5,520 (part at 12%, part at 22%), so the $7,188 withheld would bring back about $1,668 at tax time.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>When are the forms due?</strong> Give the winner copies B and C of Form W-2G by January 31 of the next year (you can do it at the drawing). File copy A with the IRS by February 28 on paper or March 31 electronically. A date that falls on a weekend moves to the next business day. If you file 10 or more information returns of all kinds for the year, you must file them electronically.</p>
+    <p><strong>What else does the winner have to do?</strong> When tax is withheld, the winner signs the W-2G under penalties of perjury. You record two forms of ID, one with a photo, in boxes 11 and 12. If the ticket was shared, each person signs Form 5754 and gets their own W-2G.</p>
+    <p><strong>How does the withheld tax get to the IRS?</strong> Deposit it, and report it for the year on Form 945, the annual return of withheld federal income tax. A nonprofit that has never filed Form 945 should check the deposit rules in Publication 15 before the drawing.</p>
+    <p><strong>Is a ticket a donation?</strong> No. A raffle ticket isn't deductible as a charitable gift, because the buyer gets a chance to win something in return.</p>
+    <p><strong>What doesn't this cover?</strong> State withholding and state raffle licenses, winners who are nonresident aliens (different withholding rules), prizes paid over time, and whether your raffle is legal where you hold it. The winner estimate assumes no other gambling winnings or losses, the ticket price isn't deducted, and the prize doesn't change any credits or deductions.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>IRS <a href="https://www.irs.gov/instructions/iw2g" rel="noopener">Instructions for Forms W-2G and 5754</a> (01/2026): section 2 (sweepstakes, wagering pools, lotteries; church raffles and charity drawings), the 300-times test, "five for $1" tickets, 24% regular withholding over $5,000, the 24% and 31.58% noncash methods, backup withholding, the $2,000 threshold for 2026, Form 5754.</li>
+      <li>IRS <a href="https://www.irs.gov/publications/p1099" rel="noopener">Publication 1099 (2026)</a>: W-2G due dates (February 28, March 31 electronically, January 31 to the winner), threshold indexed for inflation, electronic filing at 10 or more returns.</li>
+      <li>Rev. Proc. <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">2026-35</a>: section 3.52, $2,100 reporting threshold for 2027; section 3.01, 2027 tax rate tables.</li>
+      <li>IRS <a href="https://www.irs.gov/pub/irs-pdf/p3079.pdf" rel="noopener">Publication 3079</a>, Tax-Exempt Organizations and Gaming: raffle examples, withholding on a car won at a raffle (its $600 threshold predates the 2026 change).</li>
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/3402" rel="noopener">3402(q)</a>: withholding on proceeds over $5,000 from a lottery or sweepstakes; non-cash proceeds at fair market value.</li>
+      <li>IRS <a href="https://www.irs.gov/publications/p526" rel="noopener">Publication 526</a>: raffle, bingo and lottery tickets aren't deductible contributions.</li>
+      <li>2026 tax brackets: Rev. Proc. 2025-32 section 4.01.</li>
+    </ul>
+    <p class="small muted">Checked against the IRS W-2G instructions, Publication 1099 (2026) and Rev. Proc. 2026-35 on December 4, 2026. Federal rules only; not tax or legal advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../nonprofit-990n-checker/">990-N e-Postcard checker for small nonprofits</a>, <a href="../irs-penalty-and-interest-calculator/">IRS penalty and interest calculator</a>, <a href="../form-941-late-deposit-penalty-calculator/">Form 941 late deposit penalty</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Run a raffle or gala auction platform, or keep the books for nonprofits? We can set up this calculator for your site with your name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The rules are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-raffle-prize-tax-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Raffle%20prize%20tax%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-raffle-prize-tax-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/farm-avg-engine.js"></script>
+<script src="../assets/raffle-prize-engine.js"></script>
+<script>
+(function () {
+  const E = window.RafflePrizeEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const longDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const blank = id => $(id).value.trim() === '';
+
+  function clear() { ['stats', 'lines', 'todo'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+
+  function go() {
+    clear();
+    const v = id => E.num($(id).value);
+    const value = v('value'), price = blank('price') ? 0 : v('price'), per = blank('per') ? 1 : v('per');
+    const ti = blank('ti') ? null : v('ti');
+    if (!(value > 0)) { $('msg').textContent = 'Enter the prize value: the cash amount, or what the prize would sell for (its fair market value).'; return; }
+    if (Number.isNaN(price)) { $('msg').textContent = 'Enter the ticket price as a number (0 for a free drawing).'; return; }
+    if (!(per >= 1) || per !== Math.floor(per)) { $('msg').textContent = 'Enter how many tickets that price buys as a whole number (1 if tickets sell one at a time).'; return; }
+    if (Number.isNaN(ti)) { $('msg').textContent = "Enter the winner's other taxable income as a number, or leave it blank."; return; }
+
+    const cash = $('kind').value === 'cash', year = Number($('year').value);
+    const o = { year, cash, value, ticketPrice: price, ticketsForPrice: per, orgPays: $('payer').value === 'org', subtractWager: $('sub').value === 'yes', tin: $('tin').value === 'yes' };
+    const r = E.compute(o);
+    const wagerText = price > 0 ? (per > 1 ? `${money(r.wager)} a ticket (${per} for ${money(price)})` : `${money(r.wager)} ticket`) : 'free entry';
+    $('msg').textContent = `${cash ? 'Cash prize' : 'Non-cash prize'} of ${money(value)}, ${wagerText}, drawn in ${year}.`;
+
+    const whLabel = r.kind === 'grossup' ? 'Tax you pay for the winner (31.58%)' : r.kind === 'backup' ? 'Backup withholding (24%, no TIN)' : 'Federal withholding';
+    $('stats').innerHTML = [
+      stat('Form W-2G', r.w2g ? 'Required' : 'Not required', r.w2g),
+      stat(whLabel, money(r.withholding), r.withholding > 0),
+      stat(cash ? 'Winner receives in cash' : (r.kind === 'regular' || r.kind === 'backup') ? 'Winner pays you before taking the prize' : 'Winner pays you', money(Math.abs(r.winnerCash))),
+      stat('Total cost to you', money(r.orgCost)),
+    ].join('');
+
+    const yes = b => (b ? 'yes' : 'no');
+    const rows = [
+      [`Reporting threshold for ${year}`, money(r.threshold)],
+      [`Prize${o.subtractWager && r.wager > 0 ? ' minus the ticket price' : ''}: at least ${money(r.threshold)}?`, `${money(r.testAmount)} (${yes(r.meetsThreshold)})`],
+      [`Prize at least 300 x the ticket (${money(300 * r.wager)})?`, `${money(value)} (${yes(r.meets300)})`],
+      ['Prize minus ticket price over $5,000 (24% withholding)?', `${money(r.proceeds)} (${yes(r.regular)})`],
+    ];
+    if (r.w2g) {
+      rows.push(['W-2G box 1 (gross winnings)', money(r.box1)]);
+      rows.push(['W-2G box 4 (federal income tax withheld)', money(r.withholding)]);
+    }
+    $('lines').innerHTML = `<div class="table-scroll"><table><tbody>${rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>`;
+
+    let text;
+    if (!r.w2g) {
+      text = !r.meetsThreshold
+        ? `No W-2G and no withholding: the prize is under the ${money(r.threshold)} reporting threshold for ${year}. The winner still owes tax on it and reports it as other income.`
+        : `No W-2G and no withholding: the prize is less than 300 times the ticket price. The winner still owes tax on it and reports it as other income.`;
+    } else if (r.kind === 'regular') {
+      text = cash
+        ? `Withhold 24% of ${money(r.proceeds)} (the prize minus the ticket price): ${money(r.withholding)}. Pay the winner ${money(r.winnerCash)}.`
+        : `The winner pays you 24% of ${money(r.proceeds)} (fair market value minus the ticket price): ${money(r.withholding)}, before taking the prize. If you'd rather pay it for them, it's 31.58% instead: ${money(E.compute(Object.assign({}, o, { orgPays: true })).withholding)}.`;
+      if (!r.meets300) text += ' The 300-times test only decides reporting for smaller prizes: a raffle prize over $5,000 after the ticket price is subject to withholding at any ticket price, and the W-2G reports the tax withheld.';
+    } else if (r.kind === 'grossup') {
+      text = `You pay 31.58% of ${money(r.proceeds)}: ${money(r.withholding)}. The winner gets the prize with nothing to pay you, but the W-2G shows ${money(r.box1)} of winnings, because the tax you paid is income to them too.`;
+    } else if (r.kind === 'backup') {
+      text = `No regular withholding (the prize isn't over $5,000 after the ticket price), but without a TIN you must backup withhold 24%: ${money(r.withholding)}.` + (cash ? '' : ' Collect it from the winner before handing over the prize.');
+    } else {
+      text = `File a W-2G, but no withholding: the prize isn't over $5,000 after the ticket price and the winner gave a TIN.`;
+    }
+    if (o.orgPays && !cash && r.kind !== 'grossup' && r.w2g) text += ' (Paying the tax for the winner at 31.58% only applies when 24% withholding is required.)';
+    if (ti != null) {
+      const extra = E.winnerTax(year, $('status').value, ti, r.income);
+      const diff = E.cents(extra - r.withholding);
+      text += ` Winner: about ${money(extra)} of extra federal income tax on ${money(r.income)} of prize income`;
+      if (r.withholding > 0) text += diff > 0 ? `, so about ${money(diff)} more is due when they file.` : diff < 0 ? `, so about ${money(-diff)} of the withholding comes back when they file.` : ', the same as the withholding.';
+      else text += ', all due when they file (consider an estimated tax payment).';
+    }
+    $('summary').textContent = text;
+
+    if (r.w2g) {
+      const d = E.dueDates(year);
+      let t = '<h3>Your to-do list</h3><ul>';
+      t += '<li>Get the winner\'s name, address and Social Security number (or ITIN), and two forms of ID, one with a photo (W-2G boxes 9, 11 and 12). A shared ticket: each winner fills out Form 5754, and each gets a W-2G.</li>';
+      if (r.kind === 'regular' || r.kind === 'grossup') t += '<li>Have the winner sign the W-2G under penalties of perjury (required when tax is withheld).</li>';
+      t += `<li>Box 3: "Raffle, ${r.wager > 0 ? money(r.wager) + ' ticket' : 'free entry'}". Box 2: the date of the drawing.</li>`;
+      if (r.withholding > 0) t += '<li>Deposit the withheld tax and report it on Form 945 for the year (deposit schedule in Publication 15).</li>';
+      t += `<li>Copies B and C to the winner by ${longDate(d.winner)}. Copy A to the IRS by ${longDate(d.paper)} on paper, or ${longDate(d.electronic)} if you file electronically (required at 10 or more information returns).</li>`;
+      t += '</ul>';
+      $('todo').innerHTML = t;
+    }
+    $('note').textContent = `Federal ${year} rules${ti != null ? ` and ${year} tax rate schedules for the winner estimate (no other gambling winnings or losses, ticket not deducted)` : ''}. State tax not included. Not tax or legal advice.`;
+  }
+
+  function example() {
+    const vals = { kind: 'noncash', value: '30,000', price: '50', per: '1', year: '2026', payer: 'winner', tin: 'yes', sub: 'yes', status: 'mfj', ti: '90,000' };
+    for (const [id, val] of Object.entries(vals)) $(id).value = val;
+    go();
+  }
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  window.RafflePrizePage = { go, example };
+})();
+</script>
+</body>
+</html>
