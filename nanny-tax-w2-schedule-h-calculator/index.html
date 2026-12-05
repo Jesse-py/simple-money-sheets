@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nanny Tax Calculator: W-2 Boxes and Schedule H Totals (2026)</title>
+<meta name="description" content="Free nanny tax calculator for families who pay a household employee themselves: the $3,000 test for 2026, social security, Medicare and FUTA, every W-2 box, the Schedule H totals, and what changes if you paid the nanny's share yourself.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/nanny-tax-w2-schedule-h-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Nanny Tax Calculator: W-2 and Schedule H","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Nanny Tax Calculator: W-2 and Schedule H</h1>
+  <p class="lede">Paid a nanny, housekeeper or caregiver yourself this year, without a payroll service? If you paid one person $3,000 or more in cash wages in 2026, you owe social security and Medicare taxes, a Form W-2 is due by February 1, 2027, and the taxes go on Schedule H with your Form 1040. Enter the year's total pay to see every W-2 box, the Schedule H amounts, and what it costs you, including the common case where you never took the nanny's share out of their pay.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">The employee and the year</h2>
+    <div class="fields">
+      <div><label for="year">Year the wages were paid</label><select id="year"><option value="2026" selected>2026</option><option value="2027">2027</option></select></div>
+      <div><label for="wages">Total cash wages paid to this person that year ($)</label><input id="wages" inputmode="decimal" autocomplete="off" placeholder="e.g. 26,000"></div>
+      <div><label for="mode">The nanny's 7.65% share of social security and Medicare</label><select id="mode"><option value="withheld">I took it out of their pay (or will settle it with them)</option><option value="paid">I paid it myself and never took it out</option></select></div>
+      <div><label for="fit">Federal income tax you withheld ($, only if they asked you to)</label><input id="fit" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="relation">Is the worker one of these?</label><select id="relation">
+        <option value="none">None of these</option>
+        <option value="spouse">My spouse</option>
+        <option value="child">My child under 21</option>
+        <option value="parent">My parent</option>
+        <option value="parentCare">My parent, under the child-care exception below</option>
+        <option value="minor">Under 18 all year and it isn't their main job (for example a student)</option>
+      </select></div>
+    </div>
+    <h2 style="font-size:1.05rem">Federal unemployment (FUTA)</h2>
+    <div class="fields">
+      <div><label for="quarter">In any calendar quarter of this year or last year, did you pay $1,000 or more in cash wages to all your household employees together?</label><select id="quarter"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      <div><label for="state">State whose unemployment tax covers the wages</label><select id="state"><option value="other">Any state except California</option><option value="CA">California (credit reduction state for 2026)</option></select></div>
+      <div><label for="ontime">Did you (or will you) pay all the state unemployment tax by April 15 of the next year?</label><select id="ontime"><option value="yes">Yes</option><option value="no">No, it will be late</option></select></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter the year's total cash wages, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <p id="summary"></p>
+    <div id="lines"></div>
+    <div id="todo"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Doing it yourself again next year?</h3>
+    <p>The <strong>Household Payroll Workbook</strong> (Excel) logs each payday, takes out the right social security and Medicare amounts, keeps the quarter totals your state unemployment return asks for, and fills in the W-2 boxes and Schedule H totals at year end. Set up for 2026 and 2027 wages. One payment, no monthly fee.</p>
+    <p><a class="btn" data-product="householdPayroll" data-goatcounter-click="buy-household-payroll">Get the workbook (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <article>
+    <h2>The rules in four numbers</h2>
+    <ul>
+      <li><strong>$3,000 (2026), $3,100 (2027):</strong> if you pay one household employee this much or more in cash wages in the year, all of that year's cash wages are subject to social security and Medicare tax. Under it, neither applies.</li>
+      <li><strong>7.65% + 7.65%:</strong> you owe 6.2% social security and 1.45% Medicare as the employer, and the employee owes the same, which you normally withhold from each paycheck. Social security stops at the wage base ($184,500 in 2026, $192,300 in 2027); Medicare doesn't.</li>
+      <li><strong>$1,000 in a quarter:</strong> if you paid $1,000 or more in cash wages to all household employees in any calendar quarter of this year or last, you owe federal unemployment (FUTA) tax on the first $7,000 of each employee's wages. With the full state credit the rate is 0.6%, at most $42 a person.</li>
+      <li><strong>February 1, 2027:</strong> the 2026 Form W-2 is due to your employee and, with Form W-3, to the Social Security Administration. Schedule H goes with your 2026 Form 1040.</li>
+    </ul>
+    <p>Federal income tax withholding is optional for household employees: you withhold it only if the employee asks and you agree. Cash wages include checks and payment apps; food and lodging you provide aren't cash wages.</p>
+
+    <h2>Worked example</h2>
+    <p>A family pays their nanny $500 a week for all of 2026: $26,000. They live outside California, paid more than $1,000 in a quarter, and paid their state unemployment tax on time.</p>
+    <ul>
+      <li>Social security: 6.2% x $26,000 = $1,612 from the nanny and $1,612 from the family. Medicare: 1.45% x $26,000 = $377 each.</li>
+      <li>FUTA: 0.6% x $7,000 = <strong>$42</strong>.</li>
+      <li>If they withheld the nanny's share: W-2 box 1, 3 and 5 are each $26,000, box 4 is $1,612, box 6 is $377. The family's own cost is $1,612 + $377 + $42 = <strong>$2,031</strong>.</li>
+      <li>If they paid the nanny's share themselves: boxes 4 and 6 stay the same, but the $1,989 they paid for the nanny is extra income to the nanny, so box 1 becomes <strong>$27,989</strong>. Boxes 3 and 5 stay at $26,000. The family's cost is <strong>$4,020</strong>.</li>
+      <li>Either way, Schedule H shows $3,224 of social security tax, $754 of Medicare tax and $42 of FUTA tax: <strong>$4,020</strong> added to the family's 2026 tax return.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>I never withheld anything all year. What now?</strong> You still owe both halves. You can pay the nanny's share yourself (choose "I paid it myself" above), which makes it extra wages in box 1 of the W-2. The IRS doesn't let you count the taxes you paid for them as social security or Medicare wages.</p>
+    <p><strong>Do I need an EIN?</strong> Yes. The W-2 and Schedule H need an employer identification number, not your Social Security number. You can apply free at IRS.gov/EIN.</p>
+    <p><strong>How do I file the W-2?</strong> Give copies B, C and 2 to the employee. Send copy A with Form W-3 to the Social Security Administration; filing online through SSA.gov/employer is free. Don't send a W-2 to the SSA if wages were under the $3,000 test and you withheld no income tax.</p>
+    <p><strong>Will I owe a penalty for paying all of this in April?</strong> Possibly. Household employment taxes count toward your own estimated tax. To avoid the underpayment penalty, raise the withholding at your own job or make estimated payments during the year. Our <a href="../estimated-tax-penalty-calculator/">estimated tax penalty calculator</a> shows what a shortfall costs.</p>
+    <p><strong>Who doesn't count?</strong> Wages to your spouse, your child under 21, and your parent aren't social security, Medicare or FUTA wages. A parent's wages do count for social security and Medicare when they care for your child who is under 18 (or needs adult care for at least 4 weeks in the quarter) and you are divorced and not remarried, widowed, or living with a spouse who can't care for the child for at least 4 weeks in the quarter. Wages to an employee under 18 don't count for social security and Medicare unless household work is their main job; a student's isn't. FUTA still applies to them.</p>
+    <p><strong>What doesn't this cover?</strong> State income tax withholding, state unemployment and disability taxes (each state has its own forms and rates), noncash wages, more than one employee (run each one separately, and answer the FUTA question for all of them together), and Additional Medicare Tax when you pay the employee's share yourself on wages over $200,000.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>IRS <a href="https://www.irs.gov/publications/p926" rel="noopener">Publication 926 (2026), Household Employer's Tax Guide</a>: the $3,000 test, rates, $184,500 wage base, wages not counted, FUTA tests and the 0.6% net rate, the late state payment limit on the credit, "Not withholding the employee's share" (box 1, boxes 4 and 6), Additional Medicare Tax, optional income tax withholding, EIN, W-2 due February 1, 2027.</li>
+      <li>Social Security Administration, <a href="https://www.ssa.gov/OACT/COLA/CovThresh.html" rel="noopener">Employment Coverage Thresholds</a>: domestic employee threshold $3,100 for 2027; <a href="https://www.ssa.gov/OACT/COLA/cbb.html" rel="noopener">Contribution and Benefit Base</a>: $184,500 for 2026, $192,300 for 2027.</li>
+      <li>U.S. Department of Labor, <a href="https://oui.doleta.gov/unemploy/futa_credit.asp" rel="noopener">FUTA Credit Reductions</a> (updated November 12, 2026): final 2026 list; California's credit is reduced by 1.5%, for a 2.1% FUTA rate.</li>
+      <li>IRS <a href="https://www.irs.gov/forms-pubs/about-schedule-h-form-1040" rel="noopener">Schedule H (Form 1040) and instructions</a>: where the totals go, credit reduction states.</li>
+    </ul>
+    <p class="small muted">Checked against Publication 926 (2026), the SSA's 2027 figures and the DOL's 2026 credit reduction list on December 4, 2026. Federal rules only; not tax or legal advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a>, <a href="../cacfp-home-daycare-reimbursement-calculator/">CACFP day care home calculator</a>, <a href="../estimated-tax-penalty-calculator/">estimated tax penalty calculator</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Run a nanny agency or keep the books for families? We can set up this calculator for your site with your name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-nanny-tax-w2-schedule-h-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Nanny%20tax%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-nanny-tax-w2-schedule-h-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/household-tax-engine.js"></script>
+<script>
+(function () {
+  const E = window.HouseholdTaxEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const longDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const table = rows => `<div class="table-scroll"><table><tbody>${rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</tbody></table></div>`;
+  const pct = x => (Math.round(x * 10000) / 100) + '%';
+  const WHO = { spouse: 'your spouse', child: 'your child under 21', parent: 'your parent', minor: 'an employee under 18 whose main job isn\'t household work' };
+
+  function clear() { ['stats', 'lines', 'todo'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+
+  function go() {
+    clear();
+    const wages = E.num($('wages').value);
+    const fit = $('fit').value.trim() === '' ? 0 : E.num($('fit').value);
+    if (!(wages > 0)) { $('msg').textContent = 'Enter the total cash wages you paid this person in the year (checks, cash and payment apps).'; return; }
+    if (Number.isNaN(fit)) { $('msg').textContent = 'Enter the federal income tax you withheld as a number, or leave it blank.'; return; }
+    if (fit > wages) { $('msg').textContent = 'The income tax withheld can\'t be more than the wages.'; return; }
+    const year = Number($('year').value);
+    const r = E.compute({ year, wages, fit, relation: $('relation').value, mode: $('mode').value, futaQuarter: $('quarter').value === 'yes', state: $('state').value, stateOnTime: $('ontime').value === 'yes' });
+    if (r.tooHigh) { $('msg').textContent = 'Over $200,000 with the employee\'s share paid by you: Additional Medicare Tax applies and this calculator doesn\'t cover that case. See Publication 926.'; return; }
+    $('msg').textContent = `${money(wages)} of cash wages paid in ${year}.`;
+
+    $('stats').innerHTML = [
+      stat('Form W-2', r.w2 ? 'Required' : 'Not required', r.w2),
+      stat('Your own cost in taxes', money(r.familyCost)),
+      stat(r.paid ? 'Nanny\'s share (you paid it)' : 'Withheld from their pay', money(r.paid ? r.box[4] + r.box[6] : r.employeeShare + r.h.fit)),
+      stat('Schedule H total', money(r.h.total), r.scheduleH),
+    ].join('');
+
+    let text;
+    if (!r.fica) {
+      text = r.relation !== 'none' && r.relation !== 'parentCare' && r.wages >= r.threshold
+        ? `No social security or Medicare tax: wages paid to ${WHO[r.relation]} don't count.`
+        : `No social security or Medicare tax: ${money(wages)} is under the ${money(r.threshold)} test for ${year}.`;
+      text += r.h.futaTax > 0 ? ` You still owe ${money(r.h.futaTax)} of FUTA tax on Schedule H.` : r.futa ? '' : ' No FUTA tax either.';
+      if (!r.w2) text += ' No W-2 is needed for this person.';
+    } else if (r.paid) {
+      text = `You owe both halves: ${money(r.box[4] + r.box[6])} as the employer and the same again for the nanny. Because you paid their share, it counts as more wages for income tax: W-2 box 1 is ${money(r.box[1])}, while boxes 3 and 5 stay at the cash wages.`;
+    } else {
+      text = `Withhold ${money(r.box[4])} of social security and ${money(r.box[6])} of Medicare from the year's pay, and pay the same amount again yourself. Their take-home pay after these taxes${r.h.fit > 0 ? ' and income tax' : ''} is ${money(r.netPay)}.`;
+    }
+    $('summary').textContent = text;
+
+    const rows = [];
+    if (r.w2) {
+      rows.push(['<strong>Form W-2</strong>', '']);
+      rows.push(['Box 1: wages, tips, other compensation', money(r.box[1])]);
+      rows.push(['Box 2: federal income tax withheld', money(r.box[2])]);
+      rows.push(['Box 3: social security wages', money(r.box[3])]);
+      rows.push(['Box 4: social security tax' + (r.paid ? ' (paid by you)' : ' withheld'), money(r.box[4])]);
+      rows.push(['Box 5: Medicare wages and tips', money(r.box[5])]);
+      rows.push(['Box 6: Medicare tax' + (r.paid ? ' (paid by you)' : ' withheld'), money(r.box[6])]);
+    }
+    if (r.scheduleH) {
+      rows.push(['<strong>Schedule H</strong>', '']);
+      rows.push(['Social security wages', money(r.h.ssWages)]);
+      rows.push(['Social security tax (12.4%)', money(r.h.ssTax)]);
+      rows.push(['Medicare wages', money(r.h.medWages)]);
+      rows.push(['Medicare tax (2.9%)', money(r.h.medTax)]);
+      if (r.h.addl > 0) rows.push(['Additional Medicare Tax withheld (0.9% over $200,000)', money(r.h.addl)]);
+      if (r.h.fit > 0) rows.push(['Federal income tax withheld', money(r.h.fit)]);
+      rows.push([`FUTA wages (first $7,000)`, money(r.h.futaWages)]);
+      rows.push([`FUTA tax (${pct(r.futaRate)})`, money(r.h.futaTax)]);
+      rows.push(['<strong>Total household employment taxes</strong>', `<strong>${money(r.h.total)}</strong>`]);
+    }
+    $('lines').innerHTML = rows.length ? table(rows) : '';
+
+    if (r.w2 || r.scheduleH) {
+      const filing = year === 2026 ? 'your 2026 Form 1040, due April 15, 2027' : `your ${year} Form 1040`;
+      let t = '<h3>Your to-do list</h3><ul>';
+      t += '<li>Get an employer identification number (EIN) at IRS.gov/EIN if you don\'t have one. The forms need it, not your Social Security number.</li>';
+      if (r.w2) t += `<li>Give the employee copies B, C and 2 of Form W-2, and send copy A with Form W-3 to the Social Security Administration, by ${longDate(r.w2Due)}. Filing online at SSA.gov/employer is free.</li>`;
+      t += `<li>File Schedule H with ${filing}, and pay the ${money(r.h.total)} with that return.</li>`;
+      if (r.futa) t += '<li>File your state\'s unemployment tax return and pay it on time: paying late cuts your FUTA credit.</li>';
+      t += `<li>For ${year + 1}, raise your own withholding or make estimated payments so these taxes don't all land at once.</li>`;
+      t += '</ul>';
+      $('todo').innerHTML = t;
+    }
+    let note = `Federal ${year} rules for one employee. State taxes not included. Not tax or legal advice.`;
+    if (year === 2027 && $('state').value === 'CA') note += ' The 2027 FUTA credit reductions are set in November 2027; this uses 0.6%.';
+    $('note').textContent = note;
+  }
+
+  function example() {
+    const vals = { year: '2026', wages: '26,000', mode: 'withheld', fit: '', relation: 'none', quarter: 'yes', state: 'other', ontime: 'yes' };
+    for (const [id, val] of Object.entries(vals)) $(id).value = val;
+    go();
+  }
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  window.HouseholdTaxPage = { go, example };
+})();
+</script>
+</body>
+</html>
