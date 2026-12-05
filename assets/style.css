@@ -1,33 +1,21 @@
 :root {
-  --bg: #f7f8f6;
+  /* Light only: warm paper background, white cards, navy headings, the green brand accent. */
+  --bg: #f7f5f0;
   --surface: #ffffff;
-  --text: #1c2321;
-  --muted: #5b6662;
-  --border: #dde3df;
+  --panel: #f3f0ea;
+  --text: #1b2430;
+  --heading: #14213d;
+  --muted: #55605c;
+  --border: #ddd8ce;
+  --field: #b9b3a8;
   --accent: #1f7a52;
   --accent-strong: #165c3d;
   --accent-soft: #e5f2eb;
-  --warn: #9a5b00;
+  --warn: #8a5200;
   --warn-soft: #fff4e0;
   --alt: #3b5bab;
-  --radius: 10px;
+  --radius: 12px;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121615;
-    --surface: #1a201e;
-    --text: #e6ebe8;
-    --muted: #9aa6a1;
-    --border: #2c3532;
-    --accent: #4cc38a;
-    --accent-strong: #7ad6a8;
-    --accent-soft: #1d3329;
-    --warn: #f0b45a;
-    --warn-soft: #33281a;
-    --alt: #8aa6f0;
-    color-scheme: dark;
-  }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -50,29 +38,35 @@ header.site .wrap { display: flex; align-items: center; justify-content: space-b
 nav.top a { margin-left: 16px; text-decoration: none; color: var(--muted); font-size: .95rem; }
 nav.top a:hover { color: var(--text); }
 main { padding: 28px 0 48px; }
-h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin: 0 0 8px; }
-h2 { font-size: 1.35rem; margin: 36px 0 10px; }
-h3 { font-size: 1.08rem; margin: 22px 0 6px; }
-.lede { color: var(--muted); font-size: 1.08rem; margin-top: 0; }
+h1, h2 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; color: var(--heading); font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 40px 0 12px; }
+h3 { font-size: 1.08rem; margin: 22px 0 6px; color: var(--heading); }
+.lede { color: var(--text); font-size: 1.1rem; margin-top: 0; }
+.crumbs { font-size: .88rem; color: var(--muted); margin: 0 0 14px; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
-  margin: 20px 0;
+  padding: 22px;
+  margin: 22px 0;
+  box-shadow: 0 1px 2px rgba(20,33,61,.04), 0 6px 20px rgba(20,33,61,.05);
 }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 .tool-link { display: block; text-decoration: none; color: var(--text); }
 .tool-link:hover { border-color: var(--accent); }
 .tool-link strong { display: block; color: var(--accent); margin-bottom: 4px; }
-label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
+label { display: block; font-size: .9rem; font-weight: 600; color: var(--text); margin-bottom: 5px; }
 input, select {
   width: 100%;
   font: inherit;
-  padding: 9px 10px;
-  border: 1px solid var(--border);
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--field);
   border-radius: 8px;
-  background: var(--bg);
+  background: #fff;
   color: var(--text);
 }
 input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -89,7 +83,6 @@ input[type=checkbox] { width: auto; margin: 0 6px 0 0; vertical-align: middle; }
   cursor: pointer;
   text-decoration: none;
 }
-@media (prefers-color-scheme: dark) { .btn { color: #0d1411; } }
 .btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn.ghost:hover { background: var(--accent-soft); color: var(--accent-strong); }
@@ -139,3 +132,20 @@ tr.hl td { font-weight: 700; }
 .sheet h3 { margin: 0; }
 .sheet p { margin: 0; color: var(--muted); }
 .cta code { word-break: break-all; }
+/* Big answer next to the inputs: .calc > .calc-in (inputs on a tinted panel) + .calc-out (the result). Stacks on phones. */
+.card.calc { padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); border-top: 4px solid var(--accent); }
+.calc-in { background: var(--panel); padding: 22px; }
+.calc-out { padding: 28px 24px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.calc-out .big-k { font-size: .95rem; color: var(--text); }
+.calc-out .big-v { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-size: clamp(2.3rem, 6vw, 3.1rem); font-weight: 700; color: var(--heading); line-height: 1.1; margin: 6px 0 14px; font-variant-numeric: tabular-nums; }
+.calc-out .big-sub { border-top: 1px solid var(--border); padding-top: 14px; margin: 0; }
+@media (max-width: 700px) { .card.calc { grid-template-columns: 1fr; } .calc-in, .calc-out { padding: 18px 16px; } }
+/* $ before or % / months after a number input: <div class="affix" data-pre="$"><input ...></div> */
+.affix { position: relative; }
+.affix::before, .affix::after { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.affix[data-pre]::before { content: attr(data-pre); left: 12px; }
+.affix[data-pre] input { padding-left: 26px; }
+.affix[data-suf]::after { content: attr(data-suf); right: 12px; }
+.affix[data-suf] input { padding-right: 64px; }
+.affix input { -moz-appearance: textfield; appearance: textfield; }
+.affix input::-webkit-outer-spin-button, .affix input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
