@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicaid Waiver Payments and the EITC: Include or Exclude? (2025-2026)</title>
+<meta name="description" content="Free calculator for live-in family caregivers (IHSS and other Medicaid waiver programs) with tax-free Notice 2014-7 pay: compare your earned income credit and additional child tax credit with the pay left out and with all of it counted.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/medicaid-waiver-payments-eitc-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Medicaid Waiver Payments EITC Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Medicaid Waiver Payments and the Earned Income Credit</h1>
+  <p class="lede">If you're paid through a Medicaid waiver program (California's IHSS, New York's CDPAP and many others) to care for someone who lives with you, that pay is usually free of federal income tax under IRS Notice 2014-7. You also get a choice: count <strong>all</strong> of it as earned income for the earned income credit and the additional child tax credit, or count none of it. Counting it can add thousands to a refund, or cut one. Enter your numbers to see both, for 2025 or 2026 returns.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">Your household</h2>
+    <div class="fields">
+      <div><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026 (filed in 2027)</option><option value="2025">2025</option></select></div>
+      <div><label for="status">Filing status</label><select id="status"><option value="hoh">Head of household</option><option value="single">Single</option><option value="mfj">Married filing jointly</option></select></div>
+      <div><label for="eicKids">Qualifying children for the earned income credit</label><select id="eicKids"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3 or more</option></select></div>
+      <div><label for="ctcKids">Children under 17 for the child tax credit</label><input id="ctcKids" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <div id="ageBox"><label for="age">No qualifying children: are you (or your spouse) 25 to 64 at year end?</label><select id="age"><option value="yes">Yes</option><option value="no">No</option></select></div>
+    </div>
+    <h2 style="font-size:1.05rem">Your income for the year</h2>
+    <div class="fields">
+      <div><label for="waiver">Your tax-free waiver pay ($), from W-2 box 12 code II or your pay records</label><input id="waiver" inputmode="decimal" autocomplete="off" placeholder="e.g. 28,000"></div>
+      <div id="spouseBox"><label for="waiverSpouse">Your spouse's tax-free waiver pay ($)</label><input id="waiverSpouse" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="wages">Other wages (W-2 box 1, both spouses)</label><input id="wages" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="other">Other income in your AGI (unemployment, interest, taxable Social Security...)</label><input id="other" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="invest">Investment income (interest, dividends, capital gains, rents)</label><input id="invest" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Compare</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter your tax-free waiver pay and your household, then press Compare.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="todo"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>Who has tax-free waiver pay</h2>
+    <p>Notice 2014-7 treats payments from a state Medicaid Home and Community-Based Services waiver program as "difficulty of care" payments, which aren't taxable income, when you care for someone who lives in <strong>your</strong> home. Your relationship to them doesn't matter: a parent, an adult child, a sibling or a friend all qualify. The IRS Q&amp;A gives the details:</p>
+    <ul>
+      <li><strong>Same home.</strong> It counts if you moved into the care recipient's home and have no other home. It doesn't count if you keep a separate home where you live on weekends or holidays.</li>
+      <li><strong>Two caregivers in one home</strong> can both exclude their pay.</li>
+      <li><strong>Not covered:</strong> respite care given somewhere else, vacation pay from the program, and money the care recipient pays you from their own funds.</li>
+      <li><strong>Limits:</strong> up to 10 people under 19, or 5 people 19 or older, in your care.</li>
+    </ul>
+    <p>Many programs leave this pay out of W-2 box 1 and show it in box 12 with code II. If box 1 is blank or zero and you're not counting the pay for a credit, you don't need to report that W-2 at all.</p>
+
+    <h2>The choice: all or nothing</h2>
+    <p>Since 2020 the IRS has said that "for open tax years, you may choose to include all, but not part, of these payments in earned income" for the earned income credit (EIC) and the additional child tax credit (ACTC). The pay stays tax-free either way. Your adjusted gross income doesn't change. Only the earned income used for the two credits does.</p>
+    <ul>
+      <li><strong>Counting it usually helps</strong> when the waiver pay is most of what you earn. With no other wages, leaving it out means no earned income, so no EIC and no ACTC at all.</li>
+      <li><strong>Counting it can hurt</strong> when you have other wages too. The EIC shrinks once earned income passes about $24,000 ($31,000 married filing jointly, with children), so adding the waiver pay can push you down the phaseout.</li>
+    </ul>
+    <p>The calculator figures both ways and picks the bigger total. If you're married and both of you have waiver pay, it tries every combination.</p>
+
+    <h2>Worked examples (2026)</h2>
+    <p><strong>Counting it helps.</strong> Ana files as head of household with two children under 17. She is paid $28,000 through IHSS to care for her mother, who lives with her, and has no other income.</p>
+    <ul>
+      <li>Left out: earned income is $0, so the EIC and the ACTC are both $0.</li>
+      <li>Counted: earned income is $28,000. EIC with two children: <strong>$6,445</strong>. ACTC: 15% of ($28,000 - $2,500) = $3,825, capped at $1,700 per child: <strong>$3,400</strong>.</li>
+      <li>Counting it is worth <strong>$9,845</strong>, and her waiver pay is still tax-free.</li>
+    </ul>
+    <p><strong>Counting it hurts.</strong> A married couple filing jointly with one child. One spouse earns $30,000 in wages; the other is paid $25,000 of tax-free waiver pay.</p>
+    <ul>
+      <li>Left out: earned income $30,000, under the $31,160 phaseout start, so the full EIC of <strong>$4,427</strong>, plus a $1,700 ACTC: $6,127.</li>
+      <li>Counted: earned income $55,000, so the EIC drops to <strong>$613</strong>. The total falls to $2,313. Leaving it out is $3,814 better.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>Where does it go on the return?</strong> W-2 box 1 goes on Form 1040 line 1a as usual. If you count the pay for a credit, also enter the box 12 code II amount on line 1d, then enter the tax-free total on Schedule 1, line 8s, as a negative number. The EIC worksheet (Form 1040 instructions, Step 5, line 2) and the Schedule 8812 earned income worksheet (line 4) each ask for the waiver pay you <em>don't</em> want counted: enter 0 to count all of it. Not counting it and box 1 is blank? Don't attach that W-2.</p>
+    <p><strong>Do the two credits need the same answer?</strong> The two worksheets ask separately, and the instructions don't say the answers must match. Married couples can clearly choose differently from each other. The IRS Q&amp;A speaks of one choice "for determining the EIC or the ACTC", so the calculator's main answer uses the same choice for both. If answering differently would pay more, it says so; ask a VITA preparer before relying on that.</p>
+    <p><strong>Can I fix an earlier year?</strong> Yes, for open years. If you left the pay out in a year when counting it would have paid more, file Form 1040-X. The refund window is generally 3 years from when you filed, or 2 years from when you paid the tax, whichever is later. This calculator covers 2025 and 2026; for earlier years use the IRS's own EITC Assistant.</p>
+    <p><strong>Do I still pay Social Security tax?</strong> Usually, if you're an employee of the agency or the care recipient: the pay is still wages for Social Security and Medicare. Exceptions include caring for your spouse or your own child, or a child under 21 caring for a parent, when the care recipient is the employer. Counting the pay for the credits doesn't change this.</p>
+    <p><strong>What doesn't this cover?</strong> Married filing separately, self-employment income, the other dependent credit, the 3-or-more-children Social Security method for the ACTC (it can only raise it), state credits (California's CalEITC has its own rules), and the other EIC tests: a valid Social Security number, the child's age, relationship and residency, and not being someone else's qualifying child. Income tax uses the standard deduction and no other credits. Check the final numbers in your tax software or with a free VITA site.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>IRS <a href="https://www.irs.gov/individuals/certain-medicaid-waiver-payments-may-be-excludable-from-income" rel="noopener">Certain Medicaid waiver payments may be excludable from income</a> (Notice 2014-7 Q&amp;A, reviewed April 29, 2026): Q2-Q8 (same home, two caregivers, respite, vacation pay), Q9 (include all but not part for the EIC or ACTC), Q10 (amended returns), Q11 (lines 1a, 1d and Schedule 1 line 8s; W-2 box 12 code II), Q12 and Q19 (Social Security and Medicare).</li>
+      <li>Taxpayer Advocate Service, <a href="https://www.taxpayeradvocate.irs.gov/news/tax-tips/certain-medicaid-waiver-payments-may-be-excludable-from-income/2026/05/" rel="noopener">Certain Medicaid waiver payments may be excludable from income</a> (May 11, 2026): the 10 / 5 limits and the refund window.</li>
+      <li>Rev. Proc. <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">2025-32</a>: section 4.06, 2026 EIC amounts and the $12,200 investment income limit; section 4.05, $2,200 child tax credit and $1,700 refundable; section 4.14, 2026 standard deduction; sections 2.03 and 2.08, the 2025 $2,200 credit and standard deduction.</li>
+      <li>Rev. Proc. <a href="https://www.irs.gov/pub/irs-drop/rp-24-40.pdf" rel="noopener">2024-40</a>: section 3.06, 2025 EIC amounts and the $11,950 limit; section 3.05, $1,700 refundable; section 3.01, 2025 tax rate tables.</li>
+      <li>IRS <a href="https://www.irs.gov/instructions/i1040s8" rel="noopener">Instructions for Schedule 8812 (2025)</a>: 15% of earned income over $2,500, $1,700 per child, the $200,000 / $400,000 phase-out.</li>
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/32" rel="noopener">32(b)</a>: EIC credit and phaseout percentages. The EIC is looked up the way the IRS EIC Table does it, at the middle of each $50 row.</li>
+    </ul>
+    <p class="small muted">Checked against the IRS Notice 2014-7 Q&amp;A, Rev. Proc. 2024-40 and 2025-32, and the 2025 Schedule 8812 instructions on December 5, 2026. Federal rules only; not tax advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../nanny-tax-w2-schedule-h-calculator/">nanny tax calculator (W-2 and Schedule H)</a>, <a href="../amend-2025-return-calculator/">should I amend my 2025 return?</a>, <a href="../cacfp-home-daycare-reimbursement-calculator/">CACFP day care home calculator</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Run a VITA site, a caregiver agency, a fiscal intermediary, or a provider union page? We can set up this calculator for your site with your name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The numbers are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-medicaid-waiver-payments-eitc-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Waiver%20pay%20EITC%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-medicaid-waiver-payments-eitc-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/farm-avg-engine.js"></script>
+<script src="../assets/caregiver-credit-engine.js"></script>
+<script>
+(function () {
+  const E = window.CaregiverCreditEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const blank = id => $(id).value.trim() === '';
+  const v = id => (blank(id) ? 0 : E.num($(id).value));
+
+  function clear() { ['stats', 'lines', 'todo'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+  function toggle() {
+    $('spouseBox').hidden = $('status').value !== 'mfj';
+    $('ageBox').hidden = $('eicKids').value !== '0';
+  }
+
+  function label(c, mfj, spouseHas) {
+    if (!c.you && !c.spouse) return 'Leave it all out';
+    if (!mfj || !spouseHas) return 'Count all of it';
+    if (c.you && c.spouse) return 'Both count theirs';
+    return c.you ? 'Only you count yours' : 'Only your spouse counts theirs';
+  }
+
+  function go() {
+    clear();
+    toggle();
+    const mfj = $('status').value === 'mfj';
+    const o = {
+      year: Number($('year').value), status: $('status').value, eicKids: Number($('eicKids').value), ctcKids: v('ctcKids'),
+      waiver: v('waiver'), waiverSpouse: mfj ? v('waiverSpouse') : 0, wages: v('wages'), otherIncome: v('other'), investment: v('invest'),
+      age25to64: $('age').value === 'yes',
+    };
+    for (const [k, id, what] of [['ctcKids', 'ctcKids', 'the number of children under 17'], ['waiver', 'waiver', 'your waiver pay'], ['waiverSpouse', 'waiverSpouse', "your spouse's waiver pay"], ['wages', 'wages', 'other wages'], ['otherIncome', 'other', 'other income'], ['investment', 'invest', 'investment income']]) {
+      if (Number.isNaN(o[k])) { $('msg').textContent = `Enter ${what} as a number, or leave it blank for 0.`; $(id).focus(); return; }
+    }
+    if (o.ctcKids !== Math.floor(o.ctcKids)) { $('msg').textContent = 'Enter the number of children under 17 as a whole number.'; return; }
+    if (!(o.waiver > 0) && !(o.waiverSpouse > 0)) { $('msg').textContent = 'Enter the tax-free waiver pay (W-2 box 12 code II, or the total from your pay stubs).'; return; }
+
+    const r = E.compute(o);
+    const spouseHas = o.waiverSpouse > 0;
+    const best = r.best, base = r.base;
+    const counted = best.you || best.spouse;
+    $('msg').textContent = `${o.year} return, ${{ hoh: 'head of household', single: 'single', mfj: 'married filing jointly' }[o.status]}: ${money(o.waiver + o.waiverSpouse)} of tax-free waiver pay, AGI ${money(r.agi)}.`;
+
+    const countAll = r.choices.reduce((a, c) => (c.earned > a.earned ? c : a), base);
+    $('stats').innerHTML = [
+      stat('Best choice', label(best, mfj, spouseHas), true),
+      stat('EIC + ACTC, left out', money(base.total), !counted),
+      stat('EIC + ACTC, counted', money(countAll.total), countAll === best && counted),
+      stat(counted ? 'Extra refund from counting it' : 'Counting it would cost', money(counted ? r.gain : base.total - countAll.total)),
+    ].join('');
+
+    const rows = r.choices.map(c => `<tr${c === best ? ' class="best"' : ''}><td>${label(c, mfj, spouseHas)}${c === best ? ' (best)' : ''}</td><td>${money(c.earned)}</td><td>${money(c.eic)}</td><td>${money(c.actc)}</td><td><strong>${money(c.total)}</strong></td></tr>`);
+    $('lines').innerHTML = `<div class="table-scroll"><table><thead><tr><th>Waiver pay for the credits</th><th>Earned income</th><th>EIC</th><th>ACTC</th><th>Total</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+
+    let text;
+    if (r.eicBlocked === 'investment') text = `No earned income credit either way: investment income over ${money(r.investLimit)} rules it out for ${o.year}. `;
+    else if (r.eicBlocked === 'age') text = 'No earned income credit either way: with no qualifying children, you or your spouse must be 25 to 64 at the end of the year. ';
+    else text = '';
+    if (r.gain > 0) text += `Count ${mfj && spouseHas && !(best.you && best.spouse) ? (best.you ? 'your' : "your spouse's") : 'all of the'} waiver pay as earned income for the credits: ${money(best.total)} instead of ${money(base.total)}, ${money(r.gain)} more. The pay itself stays tax-free.`;
+    else if (countAll.total < base.total) text += `Leave the waiver pay out of earned income. Counting it would lower your credits from ${money(base.total)} to ${money(countAll.total)}, because the extra earned income moves you down the EIC phaseout.`;
+    else text += `It makes no difference this year: ${money(base.total)} either way. Leaving it out is simpler.`;
+    if (r.split.total > best.total) text += ` Answering the two worksheets differently (${r.split.eicChoice === base ? 'leave it out' : 'count it'} for the EIC, ${r.split.actcChoice === base ? 'leave it out' : 'count it'} for the ACTC) would give ${money(r.split.total)}. The instructions ask separately and don't say the answers must match, but the IRS Q&A describes one choice, so check with a VITA preparer first.`;
+    if (r.tax > 0) text += ` Income tax before credits: about ${money(r.tax)} on ${money(r.taxable)} of taxable income (standard deduction), the same either way; ${money(best.nonrefundable)} of the child tax credit offsets it.`;
+    $('summary').textContent = text;
+
+    let t = '<h3>On your return</h3><ul>';
+    t += counted ? '<li>Report W-2 box 1 on Form 1040 line 1a as usual; enter the tax-free waiver pay on Schedule 1, line 8s, as a negative number.</li>'
+      : '<li>Report W-2 box 1 on Form 1040 line 1a as usual. If box 1 of the waiver W-2 is blank or zero, you don\'t report or attach it; if it includes tax-free pay, subtract that on Schedule 1, line 8s.</li>';
+    if (counted) {
+      const other = mfj && spouseHas && !(best.you && best.spouse) ? ` (enter ${best.you ? "your spouse's" : 'your'} ${money(best.you ? o.waiverSpouse : o.waiver)} there)` : '';
+      t += `<li>Also enter the box 12 code II amount on Form 1040 line 1d. On the EIC worksheet (Step 5, line 2) and the Schedule 8812 earned income worksheet (line 4), enter the waiver pay you don't want counted: 0 to count all of it${other}. It's all of a person's pay or none of it.</li>`;
+    }
+    t += '<li>Keep proof that the care recipient lived with you all year (a lease, mail, the care plan). The IRS asks for it on an amended return.</li>';
+    if (counted) t += `<li>Left the pay out in an earlier year? You can amend open years with Form 1040-X (generally 3 years from filing).</li>`;
+    t += '</ul>';
+    $('todo').innerHTML = t;
+    $('note').textContent = `Federal ${o.year} amounts. EIC figured like the IRS EIC Table ($50 rows); ACTC from Schedule 8812 Part II-A; income tax with the standard deduction and no other credits. Assumes you pass the other EIC tests. Not tax advice.`;
+  }
+
+  function example() {
+    const vals = { year: '2026', status: 'hoh', eicKids: '2', ctcKids: '2', age: 'yes', waiver: '28,000', waiverSpouse: '', wages: '', other: '', invest: '' };
+    for (const [id, val] of Object.entries(vals)) $(id).value = val;
+    go();
+  }
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  $('status').addEventListener('change', toggle);
+  $('eicKids').addEventListener('change', toggle);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  toggle();
+  window.CaregiverCreditPage = { go, example };
+})();
+</script>
+</body>
+</html>
