@@ -6,6 +6,7 @@ window.SITE_PRODUCTS = {
   sinkingFunds: { url: 'https://jamccormick.gumroad.com/l/sinking-funds-tracker', price: '$6' },
   bundle: { url: 'https://jamccormick.gumroad.com/l/money-sheets-bundle', price: '$15' },
   moHomeschool: { url: 'https://jamccormick.gumroad.com/l/mo-homeschool-hours-log', price: '$7' },
+  nyHomeschool: { url: 'https://jamccormick.gumroad.com/l/ny-homeschool-hours-log', price: '$7' },
   txProtest: { url: 'https://jamccormick.gumroad.com/l/texas-property-tax-protest-worksheet', price: '$12' },
   estateLedger: { url: 'https://jamccormick.gumroad.com/l/executor-estate-ledger', price: '$24' },
   hoaReserve: { url: 'https://jamccormick.gumroad.com/l/hoa-reserve-planner', price: '$12' },

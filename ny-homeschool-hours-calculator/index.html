@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New York Homeschool Hours Calculator: 900 / 990 Hours by Quarter</title>
+<meta name="description" content="Free New York homeschool hours calculator: hours left of the 900 (grades 1-6) or 990 (grades 7-12), each quarterly report's share, and hours a week to finish.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/ny-homeschool-hours-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="New York Homeschool Hours Calculator: 900 / 990 Hours by Quarter">
+<meta property="og:description" content="Free New York homeschool hours calculator: hours left of the 900 (grades 1-6) or 990 (grades 7-12), each quarterly report's share, and hours a week to finish.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/ny-homeschool-hours-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "New York homeschool hours calculator", "item": "https://simpletoolshop.com/simple-money-sheets/ny-homeschool-hours-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"New York Homeschool Hours Calculator","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  tr.now td { font-weight: 600; background: #eef5fb; }
+  tfoot td { font-weight: 600; border-top: 2px solid #ccd5d0; }
+  .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>New York homeschool hours calculator</h1>
+  <p class="lede">New York asks for 900 hours of instruction a year in grades 1 to 6 and 990 hours in grades 7 to 12, and each of the four quarterly reports has to give the hours taught that quarter. Enter your report dates and the hours logged in each quarter. This shows what's left for the year, how the current quarter compares with an even share, and how many hours a week it takes to catch up. It runs in your browser; nothing is sent anywhere.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="on">Today's date</label><input id="on" type="date"></div>
+      <div><label for="grade">Grade</label><select id="grade">
+        <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+      </select></div>
+    </div>
+    <p id="year" class="small"></p>
+    <h2 style="font-size:1.05rem">Quarterly report dates (from your IHIP)</h2>
+    <div class="dates">
+      <div><label for="d1">Report 1</label><input id="d1" type="date"></div>
+      <div><label for="d2">Report 2</label><input id="d2" type="date"></div>
+      <div><label for="d3">Report 3</label><input id="d3" type="date"></div>
+      <div><label for="d4">Report 4</label><input id="d4" type="date"></div>
+    </div>
+    <p class="small muted">Filled in with the dates NYC's Department of Education suggests (Nov 15, Jan 31, Apr 15, Jun 30). Use the dates in your own IHIP. <button type="button" id="nyc" class="btn" style="padding:.2rem .6rem;font-size:.85rem">Use NYC's suggested dates</button></p>
+    <h2 style="font-size:1.05rem">Hours logged in each quarter</h2>
+    <div class="dates">
+      <div><label for="q1">Quarter 1</label><input id="q1" type="number" min="0" step="0.25" value="240" inputmode="decimal"></div>
+      <div><label for="q2">Quarter 2</label><input id="q2" type="number" min="0" step="0.25" value="95" inputmode="decimal"></div>
+      <div><label for="q3">Quarter 3</label><input id="q3" type="number" min="0" step="0.25" value="0" inputmode="decimal"></div>
+      <div><label for="q4">Quarter 4</label><input id="q4" type="number" min="0" step="0.25" value="0" inputmode="decimal"></div>
+    </div>
+    <p class="small muted">Do this per child. Quarter 1 starts July 1; each later quarter starts the day after the previous report date. Hours after the 4th report date but by June 30 still count toward the year; add them to quarter 4. The example numbers are made up; replace them with yours.</p>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Where you stand</h2>
+    <p id="warning" class="hidden small" style="color:#b42318"></p>
+    <div class="stats" id="stats"></div>
+    <div class="table-scroll" id="quarters"></div>
+    <p id="advice" class="small"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Keep the daily log in Excel and let it fill in the report hours</h3>
+    <p>This calculator works from totals. The <strong>New York Homeschool Hours Log</strong> for Excel is the daily log itself: one row per student, subject and day. It splits each student's hours into your four report periods, gives the number each quarterly report asks for with a subject-by-subject breakdown, and tracks the 900 or 990 for the year. Up to 4 students, 3,000 log rows, and a filled-in sample.</p>
+    <p><a class="btn" data-product="nyHomeschool">Get the log (<span data-price>$7</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; tested in Excel &middot; no macros</span></p>
+  </aside>
+
+  <section class="card">
+    <h2 style="margin-top:0">What New York's rule says</h2>
+    <p>Home instruction in New York is governed by the Commissioner's regulation <a href="https://www.law.cornell.edu/regulations/new-york/8-NYCRR-100.10" rel="noopener">8 NYCRR 100.10</a>. The parts about time and reports:</p>
+    <ul>
+      <li><strong>Hours:</strong> the substantial equivalent of 180 days of instruction each school year. The cumulative hours of instruction are <strong>900 a year for grades 1 through 6</strong> and <strong>990 a year for grades 7 through 12</strong> (100.10(f)(1) and (2)). Averaged over 180 days, that's 5 and 5.5 hours a day, but the rule sets the yearly total, not a daily minimum.</li>
+      <li><strong>School year:</strong> July 1 to June 30 (100.10(b)(1)). The notice of intent is due by July 1 each year, or within 14 days of starting home instruction mid-year.</li>
+      <li><strong>Quarterly reports:</strong> on the dates the parent lists in the IHIP, spaced "in even and logical periods" (100.10(d)(3)). Each report gives the number of hours of instruction during that quarter, a description of the material covered in each subject, a grade or written narrative for each subject, and a written explanation if less than 80 percent of the planned material in any subject was covered (100.10(g)).</li>
+      <li><strong>Attendance records:</strong> the parent keeps them and makes them available to the school district on request (100.10(f)(4)).</li>
+    </ul>
+    <p>NYC's Department of Education lists the same 900 and 990 hour minimums and suggests report dates of November 15, January 31, April 15 and June 30 (the 4th with the annual assessment). It also says that if you start mid-year, the number of reports reflects the remaining time (<a href="https://www.schools.nyc.gov/enrollment/enrollment-help/home-schooling" rel="noopener">NYC DOE home schooling page</a>).</p>
+    <p class="small muted">This is a plain-language summary, not legal advice. Rules change; check the current text and your school district's process. For a specific legal question, ask a New York attorney or a homeschool legal organization.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">How the numbers work</h2>
+    <ul>
+      <li><strong>Hours still needed</strong> is 900 or 990 minus the hours in all four quarters.</li>
+      <li><strong>Hours per week to finish by June 30</strong> divides that by the weeks left in the school year, counting today.</li>
+      <li><strong>Even share</strong> is a quarter of the year's hours: 225 for grades 1-6, 247.5 for grades 7-12. The rule doesn't set a per-quarter minimum; the share is a way to see early whether the year is on track. For the current quarter, the calculator shows how far you are from that share and the hours a week to reach it by the report date.</li>
+      <li><strong>Status</strong> compares your total with an even pace from July 1 to June 30. Many families teach most hours from September to June, so "Behind pace" in July or August is normal.</li>
+    </ul>
+    <p class="small muted">Example: grade 3, NYC's suggested dates, December 8, 240 hours in quarter 1 and 95 so far in quarter 2. Quarter 2 needs 130 more hours to reach its even share of 225 by January 31; that's 55 days away counting today, so about 16.6 hours a week. The year needs 565 more hours; 205 days are left to June 30, so about 19.3 hours a week.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">What's inside the Excel log</h2>
+    <ul>
+      <li><strong>Log tab:</strong> date, student, subject, hours, and notes, with drop-downs. A Check column flags a missing date, an unknown student, a date outside the school year, or missing hours. Prints in landscape with the header on every page.</li>
+      <li><strong>Summary tab:</strong> your four report dates, then for up to 4 students: grade, the 900 or 990 target, hours in each quarter, total, hours still needed, hours per week needed, an even-pace line, and a status.</li>
+      <li><strong>Quarterly Report tab:</strong> pick a student and a quarter to get that quarter's dates, its total hours (the number the report asks for), and the hours in each subject.</li>
+      <li><strong>Subjects tab</strong> prefilled with the subjects the regulation lists for grades 1-6 and the main ones for later grades; edit it to match your IHIP. <strong>Months tab:</strong> hours per month for each student, with a chart.</li>
+    </ul>
+    <p>No macros, no add-ons, no sign-up. Every formula was recalculated in Excel and checked against thousands of test cases before release. The 900 and 990 targets are editable cells, in case the rule changes.</p>
+  </section>
+
+  <h2>FAQ</h2>
+  <details><summary>Does kindergarten need 900 hours?</summary><p>The 900 and 990 hour figures in 100.10(f)(2) are for grades 1 through 6 and 7 through 12. The notice and reports apply to a child of compulsory school attendance age (Education Law section 3205), and there's no kindergarten hour figure in the regulation. Ask your school district how it treats a child who is 5 or about to turn 6.</p></details>
+  <details><summary>Do the hours have to be the same each quarter?</summary><p>No. The report dates have to be spaced evenly, and each report gives that quarter's hours, but the rule sets a yearly total. A light summer quarter and heavier fall and spring quarters are common. The even share is only a guide.</p></details>
+  <details><summary>We started homeschooling mid-year. What then?</summary><p>You file a notice within 14 days of starting, and NYC's DOE says the number of reports reflects the remaining time. The regulation doesn't spell out how the yearly hours are prorated for a partial year, so ask your school district how it handles your case. Earlier months at school count as school attendance, not home instruction hours.</p></details>
+  <details><summary>What counts as instruction?</summary><p>The regulation lists the subjects required at each grade level (100.10(e)), such as arithmetic, reading, spelling, writing, science, health, music, visual arts and physical education in grades 1-6. It doesn't define an hour of instruction in more detail. Many families log the time spent on the subjects in their IHIP, including field trips and outside classes that cover them.</p></details>
+  <details><summary>Does it work in Google Sheets?</summary><p>The log is made for Microsoft Excel and tested there. It uses only standard functions that Google Sheets and LibreOffice also have, so you can upload it to Google Drive and open it with Google Sheets, but we haven't tested Sheets or LibreOffice yet and some formatting may differ.</p></details>
+  <details><summary>What about other states?</summary><p>This is for New York only. Missouri families can use the <a href="../mo-homeschool-hours-calculator/">Missouri homeschool hours calculator</a> (1,000 / 600 / 400 hours). Other states have different rules; check your own state's statute or education department.</p></details>
+
+  <p><a class="btn" data-product="nyHomeschool">Get the log (<span data-price>$7</span>)</a></p>
+
+  <aside class="cta">
+    <h3>Homeschooling costs add up too</h3>
+    <p>Curriculum, co-op fees, testing and field trips come once or twice a year. The free <a href="../sinking-funds-tracker/">sinking funds calculator</a> shows how much to set aside each month for them, and the <a href="../budget-calculator/">50/30/20 budget calculator</a> shows where the rest of your pay goes.</p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../mo-homeschool-hours-calculator/">Missouri homeschool hours</a><a href="../sinking-funds-tracker/">Sinking funds</a><a href="../budget-calculator/">50/30/20 budget calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/ny-homeschool-engine.js"></script>
+<script src="../assets/ny-homeschool-page.js"></script>
+</body>
+</html>
