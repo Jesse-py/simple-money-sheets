@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daycare Time-Space Percentage Calculator (Form 8829)</title>
+<meta name="description" content="Free time-space percentage calculator for home daycare providers: Form 8829 lines 1-7, rooms used only for daycare, part-year use, and the simplified method.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/daycare-time-space-percentage-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Daycare Time-Space Percentage Calculator (Form 8829)">
+<meta property="og:description" content="Free time-space percentage calculator for home daycare providers: Form 8829 lines 1-7, rooms used only for daycare, part-year use, and the simplified method.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/daycare-time-space-percentage-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Daycare Time-Space Percentage Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/daycare-time-space-percentage-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Daycare Time-Space Percentage Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Daycare Time-Space Percentage Calculator</h1>
+  <p class="lede">If you run a licensed child care business in your home, you can deduct part of your rent or mortgage interest, utilities, insurance and repairs, even though your family uses the same rooms at night and on weekends. The share you deduct is your <strong>time-space percentage</strong>: how much of the home you use for daycare, times how much of the year you use it. Enter your square footage and hours and the calculator fills in Form 8829 lines 1 to 7 the way the IRS instructions describe, including rooms you use only for daycare.</p>
+
+  <section class="card">
+    <div class="fields">
+      <div><label for="year">Tax year</label><select id="year"><option value="2026" selected>2026 (return due April 2027)</option><option value="2025">2025</option><option value="2027">2027</option></select></div>
+      <div><label for="home">Total square feet of your home</label><input id="home" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,000"></div>
+      <div><label for="regular">Square feet used regularly for daycare and also by your family</label><input id="regular" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,400"></div>
+      <div><label for="exclusive">Square feet used only for daycare (optional)</label><input id="exclusive" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <div id="hours-box">
+      <p class="small" style="margin-bottom:0"><strong>Hours the space was used for daycare:</strong></p>
+      <div class="fields">
+        <div><label for="perday">Hours a day, including set-up and clean-up</label><input id="perday" inputmode="decimal" autocomplete="off" placeholder="e.g. 11"></div>
+        <div><label for="perweek">Days a week</label><input id="perweek" inputmode="decimal" autocomplete="off" value="5"></div>
+        <div><label for="weeks">Weeks open in the year</label><input id="weeks" inputmode="decimal" autocomplete="off" value="50"></div>
+        <div><label for="extra">Other business hours in the year with no children present (optional)</label><input id="extra" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="total">Or: total hours from your own log (replaces the four boxes above)</label><input id="total" inputmode="decimal" autocomplete="off" placeholder=""></div>
+      </div>
+    </div>
+    <div class="fields">
+      <div><label for="days">Days the home was available for daycare (only if you started or stopped during the year)</label><input id="days" inputmode="numeric" autocomplete="off" placeholder="full year"></div>
+    </div>
+    <p class="small" style="margin-bottom:0"><strong>Optional: your home expenses for the year</strong> (to see the dollar amount)</p>
+    <div class="fields">
+      <div><label for="indirect">Whole-home costs: rent or mortgage interest, property tax, insurance, utilities, general repairs</label><input id="indirect" inputmode="decimal" autocomplete="off" placeholder="e.g. 18,000"></div>
+      <div><label for="direct">Costs only for the shared daycare rooms (e.g. painting the playroom)</label><input id="direct" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div id="directexc-wrap" class="hide"><label for="directexc">Costs only for the daycare-only rooms</label><input id="directexc" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Calculate</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter your square footage and hours, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <div id="money"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Logging meals for the food deduction too?</h3>
+    <p>Food isn't part of the time-space deduction; it's a separate Schedule C expense. The <strong>Daycare Meal Log</strong> (Excel) keeps the daily record the IRS asks for if you use the standard meal and snack rates: each child's times in and out and the meals and snacks served. It applies the rates for your year, leaves out children who live in your home, estimates each month's food program check, and gives the Schedule C food figure at year end. Set up for 2026 and 2027. One payment, no monthly fee.</p>
+    <p><a class="btn" data-product="daycareMealLog" data-goatcounter-click="buy-daycare-meal-log-timespace">Get the meal log (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <article>
+    <h2>How the time-space percentage works</h2>
+    <p><strong>Space:</strong> divide the square feet you use regularly for daycare by the total square feet of the home (Form 8829 lines 1 to 3). Count every room the children use or that you use for the business on a regular basis: playroom, kitchen, bathroom, nap room, a hallway they walk through. A room you use only now and then for the business doesn't count.</p>
+    <p><strong>Time:</strong> divide the hours those rooms were used for daycare by the hours in the year: 8,760 (24 x 365) for 2025, 2026 and 2027 (lines 4 to 6). The IRS line 4 example: open Monday to Friday 12 hours a day for 250 days, plus 50 Saturdays at 8 hours, is 3,400 hours.</p>
+    <p><strong>Time-space percentage</strong> = space % x time % (line 7). You apply it to costs for the whole home. A cost only for a room you share with your family is multiplied by the time % alone.</p>
+    <p><strong>Worked example (IRS Publication 587):</strong> Rene runs a daycare in a 1,600 square foot basement of a 3,200 square foot home, 12 hours a day, 5 days a week, 50 weeks a year. Space: 1,600 / 3,200 = 50%. Time: 3,000 / 8,760 = 34.25%. Time-space: 50% x 34.25% = 17.12%. Rent of $8,400 and utilities of $850 give $1,584, and the $500 to paint the basement gives $171 (34.25%), for $1,755 in total. If Rene also uses a nap room each day and the two areas are 60% of the home, the percentage is 20.55%.</p>
+
+    <h2>Rooms used only for daycare</h2>
+    <p>If some rooms are used only for the business and others are shared with your family, the IRS says you can't use Part I of Form 8829 as printed. Instead: figure the daycare-only area as a percentage of the home, figure the shared area the normal way (space % x time %), and add the two. Enter the total on line 7, write "See attached computation" just above it, and attach a statement showing the math. The calculator writes that statement for you. Costs only for a daycare-only room are deductible in full.</p>
+
+    <h2>Which hours count</h2>
+    <p>Count the hours the space is used for the business. The IRS says a room that's available all day and used regularly for daycare counts for each full business day, so you don't need to log when the children were in each room. State child care agencies, such as the Texas Workforce Commission, also tell providers to count time spent preparing and cleaning up when no children are there; if you add those hours, keep a simple log to back them up. If you started or stopped doing daycare during the year, the denominator is 24 hours times the days your home was available for daycare, not 8,760. The IRS example: stopping June 24 after 25 weeks is 1,500 hours out of 4,200, or 35.71%.</p>
+
+    <h2>Who qualifies</h2>
+    <p>The exception that lets you deduct rooms your family also uses applies only if you are in the business of providing daycare for children, people 65 or older, or people who can't care for themselves, and you have applied for (and weren't rejected), hold, or are exempt from a state license, certification, registration or approval as a daycare center or family or group daycare home. If your application was rejected or your license was revoked, this rule doesn't apply.</p>
+
+    <h2>The simplified method</h2>
+    <p>Instead of Form 8829 you can take $5 a square foot for up to 300 square feet. If the space isn't used only for daycare, the $5 is cut by your time %: Rene's rate would be $5 x 0.3425 = $1.71, so 300 x $1.71 = $513, far less than the $1,755 above. If you use 300 square feet or more only for daycare, the full $5 applies. For a home with both kinds of rooms but less than 300 square feet used only for daycare, Publication 587 doesn't spell out the math, so the calculator leaves that case to you or your preparer.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Is this the whole deduction?</strong> No. Form 8829 also adds depreciation on the home (if you own it) and limits the deduction to your business's income from the home; unused amounts carry forward. The calculator gives the percentage and the expense lines before those steps.</p>
+    <p><strong>Do I need to recalculate every year?</strong> Yes. Hours and rooms change, and leap years have 8,784 hours.</p>
+    <p><strong>What about my food costs?</strong> Food for daycare children is a separate Schedule C expense, not a home expense. See the <a href="../cacfp-home-daycare-reimbursement-calculator/">CACFP food program calculator</a> for the standard meal rates and how the food program check nets out.</p>
+    <p><strong>I only work from a home office, not a daycare.</strong> The time part doesn't apply to you; use the <a href="../home-office-deduction-calculator/">home office deduction calculator</a>.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>IRS, <a href="https://www.irs.gov/instructions/i8829" rel="noopener">Instructions for Form 8829 (2026)</a>: Daycare Facilities, Special Computation for Certain Daycare Facilities, lines 4, 5 and 7.</li>
+      <li>IRS, <a href="https://www.irs.gov/publications/p587" rel="noopener">Publication 587 (2025)</a>: Daycare Facility (qualification, regular use, Examples 1 to 3), Using the Simplified Method, Daycare Facility Worksheet.</li>
+      <li>Texas Workforce Commission, <a href="https://www.childcare.texas.gov/timespace-calculation" rel="noopener">Time/space calculation</a>: counting preparation and clean-up time.</li>
+    </ul>
+    <p class="small muted">Checked against the IRS instructions and Publication 587 on December 8, 2026. This page isn't affiliated with the IRS and isn't tax advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../cacfp-home-daycare-reimbursement-calculator/">CACFP food program calculator</a>, <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Are you a child care resource and referral agency, CACFP sponsor, provider association or tax preparer who works with home daycares? We can set up this calculator for your site with your organization's name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The rules are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-daycare-time-space-percentage-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Daycare%20time-space%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-daycare-time-space-percentage-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/daycare-time-space-engine.js"></script>
+<script>
+(function () {
+  const E = window.DaycareTimeSpaceEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const money2 = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const pc = n => n.toFixed(2) + '%';
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const field = id => { const v = $(id).value.trim(); return v === '' ? null : E.num(v); };
+
+  function show() {
+    const exc = field('exclusive'), reg = field('regular');
+    $('directexc-wrap').classList.toggle('hide', !(exc > 0));
+    $('hours-box').classList.toggle('hide', exc > 0 && !(reg > 0));
+  }
+  ['exclusive', 'regular'].forEach(id => $(id).addEventListener('input', show));
+
+  function clear() { ['stats', 'lines', 'money'].forEach(id => { $(id).innerHTML = ''; }); $('note').textContent = ''; }
+  function bad(text) { $('msg').textContent = text; }
+
+  function go() {
+    clear();
+    const year = Number($('year').value);
+    const vals = {};
+    for (const id of ['home', 'regular', 'exclusive', 'perday', 'perweek', 'weeks', 'extra', 'total', 'days', 'indirect', 'direct', 'directexc']) {
+      const v = field(id);
+      if (Number.isNaN(v)) { bad(`"${$(id).labels[0].textContent}" must be a number.`); return; }
+      vals[id] = v;
+    }
+    const reg = vals.regular || 0, exc = vals.exclusive || 0;
+    let hours = null;
+    if (reg > 0) {
+      if (vals.total != null) hours = vals.total;
+      else {
+        if (!(vals.perday > 0 && vals.perday <= 24)) return bad('Enter the hours a day the rooms are used for daycare (up to 24).');
+        if (!(vals.perweek > 0 && vals.perweek <= 7)) return bad('Enter the days a week you are open (1 to 7).');
+        if (!(vals.weeks > 0 && vals.weeks <= 53)) return bad('Enter the weeks you were open in the year (up to 53).');
+        hours = E.scheduleHours(vals.perday, vals.perweek, vals.weeks, vals.extra);
+      }
+    }
+    const r = E.compute({ year, homeSqft: vals.home, regularSqft: reg, exclusiveSqft: exc, hours,
+      daysAvailable: vals.days == null ? null : vals.days, indirect: vals.indirect, direct: vals.direct, directExclusive: vals.directexc });
+    if (!r.ok) {
+      const e = r.errors[0];
+      const text = {
+        home: 'Enter the total square feet of your home.',
+        area: 'Enter the square feet you use for daycare: shared rooms, daycare-only rooms, or both.',
+        areaTooBig: 'The daycare areas add up to more than the whole home. Check the square feet.',
+        days: `Days available must be a whole number from 1 to ${r.fullDays}.`,
+        hours: 'Enter your daycare hours.',
+        hoursTooMany: `That's ${fmt(hours)} hours, more than the ${fmt(r.avail)} hours in the ${r.avail === r.fullDays * 24 ? 'year' : 'days available'}. Check the hours, weeks and days.`,
+      }[e];
+      return bad(text);
+    }
+
+    $('msg').textContent = r.mode === 'exclusive'
+      ? `Tax year ${year}. All of your daycare space is used only for daycare, so time doesn't matter: your business percentage is the space percentage.`
+      : `Tax year ${year}. ${fmt(r.line4)} daycare hours out of ${fmt(r.line5)}${r.partYear ? ` (${r.days} days available x 24)` : ''}.`;
+    const s = [stat('Time-space percentage (line 7)', pc(r.line7), true)];
+    if (r.mode !== 'exclusive') s.push(stat('Time percentage (line 6)', pc(r.timePct)));
+    s.push(stat(r.mode === 'special' ? 'Shared space percentage' : 'Space percentage (line 3)', pc(r.line3)));
+    $('stats').innerHTML = s.join('');
+
+    let rows = '';
+    const row = (l, t, v) => { rows += `<tr><td>${l}</td><td>${t}</td><td>${v}</td></tr>`; };
+    row('1', r.mode === 'special' ? 'Area used regularly for daycare and shared (special computation: shared area only)' : (r.mode === 'exclusive' ? 'Area used only for daycare' : 'Area used regularly for daycare'), fmt(r.line1) + ' sq ft');
+    row('2', 'Total area of home', fmt(r.line2) + ' sq ft');
+    row('3', 'Line 1 / line 2', pc(r.line3));
+    if (r.mode !== 'exclusive') {
+      row('4', 'Hours used for daycare during the year', fmt(r.line4));
+      row('5', r.partYear ? `Hours available: 24 x ${r.days} days` : `Total hours available (24 x ${r.fullDays})`, fmt(r.line5));
+      row('6', 'Line 4 / line 5 (decimal)', r.line6.toFixed(4));
+    }
+    row('7', r.mode === 'special' ? 'Business percentage (see attached computation)' : (r.mode === 'exclusive' ? 'Business percentage (same as line 3)' : 'Line 6 x line 3'), `<strong>${pc(r.line7)}</strong>`);
+    let h = `<div class="table-scroll"><table><thead><tr><th>Form 8829 line</th><th></th><th>${year}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    if (r.mode === 'special') {
+      h += `<h3>Statement to attach (special computation)</h3><p>Area used exclusively for daycare: ${fmt(exc)} / ${fmt(r.line2)} sq ft = ${pc(r.exclusivePct)}. ` +
+        `Area used regularly but not exclusively: ${fmt(reg)} / ${fmt(r.line2)} sq ft = ${pc(r.line3)}, x ${fmt(r.line4)} / ${fmt(r.line5)} hours (${r.line6.toFixed(4)}) = ${pc(r.partlyPct)}. ` +
+        `Business percentage on line 7: ${pc(r.exclusivePct)} + ${pc(r.partlyPct)} = ${pc(r.line7)}.</p>`;
+    }
+    $('lines').innerHTML = h;
+
+    let m = '';
+    if (r.hasExpenses) {
+      m += '<h3>Home expenses you can count (before depreciation and the income limit)</h3><div class="table-scroll"><table><tbody>';
+      if (vals.indirect) m += `<tr><td>Whole-home costs ${money(vals.indirect)} x ${pc(r.line7)} (line 7)</td><td>${money(r.indirectPart)}</td></tr>`;
+      if (vals.direct && reg > 0) m += `<tr><td>Shared daycare room costs ${money(vals.direct)} x ${pc(r.timePct)} (line 6)</td><td>${money(r.directPart)}</td></tr>`;
+      if (vals.direct && reg === 0) m += '<tr><td>Shared daycare room costs: you entered no shared rooms, so these aren\'t counted</td><td>$0</td></tr>';
+      if (vals.directexc && exc > 0) m += `<tr><td>Daycare-only room costs (100%)</td><td>${money(r.directExcPart)}</td></tr>`;
+      m += `<tr><td><strong>Total</strong></td><td><strong>${money(r.actual)}</strong></td></tr></tbody></table></div>`;
+    }
+    if (r.simplified) {
+      const sm = r.simplified;
+      m += `<p><strong>Simplified method instead:</strong> ${fmt(sm.area)} sq ft x ${money2(sm.rate)}${sm.rate < E.RATE ? ` ($5 x ${r.line6.toFixed(4)})` : ''} = ${money2(sm.amount)}` +
+        (r.hasExpenses ? `, ${sm.amount > r.actual ? 'more' : 'less'} than the ${money(r.actual)} above (Form 8829 can add depreciation if you own the home).` : '.') + '</p>';
+    } else {
+      m += '<p><strong>Simplified method:</strong> with both kinds of rooms and less than 300 sq ft used only for daycare, Publication 587 doesn\'t give the reduced rate; ask your preparer.</p>';
+    }
+    $('money').innerHTML = m;
+    $('note').textContent = 'Method: IRS Instructions for Form 8829 (2026) and Publication 587 (2025). Percentages rounded to 2 places as entered on the form; dollar amounts to whole dollars. An estimate, not tax advice.';
+  }
+  $('go').addEventListener('click', go);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  show();
+  window.DaycareTimeSpacePage = { go, show };
+})();
+</script>
+</body>
+</html>
