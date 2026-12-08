@@ -10,6 +10,7 @@ window.SITE_PRODUCTS = {
   estateLedger: { url: 'https://jamccormick.gumroad.com/l/executor-estate-ledger', price: '$24' },
   hoaReserve: { url: 'https://jamccormick.gumroad.com/l/hoa-reserve-planner', price: '$12' },
   householdPayroll: { url: 'https://jamccormick.gumroad.com/l/household-payroll-workbook', price: '$12' },
+  daycareMealLog: { url: 'https://jamccormick.gumroad.com/l/daycare-meal-log', price: '$12' },
   taxTracker: { url: 'https://jamccormick.gumroad.com/l/freelancer-tax-tracker', price: '$12' },
   customCalc: { url: 'https://jamccormick.gumroad.com/l/custom-website-calculator', price: '$90' },
 };
