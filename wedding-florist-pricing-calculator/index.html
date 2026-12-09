@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Florist Pricing Calculator: Recipe Cost, Markup and Quote</title>
+<meta name="description" content="Free florist pricing calculator: price each stem recipe with your markups, labor and buffer, then get a wedding quote and a stem order rounded to bunches.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/wedding-florist-pricing-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Wedding Florist Pricing Calculator: Recipe Cost, Markup and Quote">
+<meta property="og:description" content="Free florist pricing calculator: price each stem recipe with your markups, labor and buffer, then get a wedding quote and a stem order rounded to bunches.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/wedding-florist-pricing-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Wedding florist pricing calculator", "item": "https://simpletoolshop.com/simple-money-sheets/wedding-florist-pricing-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Wedding Florist Pricing Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  fieldset.design { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 0 0 14px; }
+  fieldset.design legend { font-weight: 600; padding: 0 6px; }
+  table.recipe input { width: 100%; min-width: 70px; }
+  table.recipe td:first-child input { min-width: 130px; }
+  .x { background: none; border: 1px solid var(--border); border-radius: 6px; width: 2rem; height: 2rem; font-size: 1.1rem; cursor: pointer; color: var(--muted); }
+  .small-btn { padding: .25rem .7rem; font-size: .88rem; }
+  .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+  .hours-only { display: none; }
+  body.labor-hours .hours-only { display: block; }
+  tfoot td { font-weight: 600; }
+  tfoot tr.grand td { border-top: 2px solid var(--border); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #quoteText { width: 100%; min-height: 9rem; font-family: ui-monospace, Consolas, monospace; margin-top: 8px; }
+  @media print {
+    header.site, footer.site, #editor, .cta, .no-print, details, .card.info { display: none !important; }
+    .card { border: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Wedding florist pricing calculator</h1>
+  <p class="lede">Price a wedding or event the way florists do it: a stem recipe for each design, your markup on flowers and on hard goods, labor, and a buffer for breakage. You get a price for each design, the event total with fees and deposit, and a stem order grouped by flower and rounded up to whole bunches. It runs in your browser and saves your work on this device only; nothing is sent anywhere, and there's no sign-up.</p>
+
+  <div id="editor">
+  <section class="card">
+    <h2 style="margin-top:0">Your pricing</h2>
+    <div class="fields">
+      <div><label for="flowerMarkup">Flower markup (x wholesale)</label><input id="flowerMarkup" type="number" min="1" step="0.05" inputmode="decimal"></div>
+      <div><label for="hardMarkup">Hard goods markup (x cost)</label><input id="hardMarkup" type="number" min="1" step="0.05" inputmode="decimal"></div>
+      <div><label for="bufferPct">Stem buffer for breakage (%)</label><input id="bufferPct" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="laborMethod">Labor charged as</label><select id="laborMethod"><option value="percent">% of materials price</option><option value="hours">Hours x hourly rate</option></select></div>
+      <div id="laborPctBox"><label for="laborPct">Labor (% of materials price)</label><input id="laborPct" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div id="laborRateBox" class="hidden"><label for="laborRate">Labor rate ($ per hour)</label><input id="laborRate" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="delivery">Delivery ($)</label><input id="delivery" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="setup">Setup ($)</label><input id="setup" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="teardown">Teardown / pickup ($)</label><input id="teardown" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="taxPct">Sales tax (%)</label><input id="taxPct" type="number" min="0" step="0.001" inputmode="decimal"></div>
+      <div><label for="depositPct">Deposit to book (%)</label><input id="depositPct" type="number" min="0" step="1" inputmode="decimal"></div>
+    </div>
+    <p class="small"><label><input id="taxFees" type="checkbox"> Charge sales tax on delivery, setup and teardown too</label></p>
+    <p class="small muted">The numbers filled in are an example, not a recommendation. There's no industry standard markup; use the rates that cover your costs and the profit you want. With hours-based labor, each design gets its own labor hours box.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Designs and recipes</h2>
+    <p class="small muted">One block per design: bridal bouquet, boutonnieres, centerpieces, arch. Enter the stems in one piece and your wholesale cost per stem; quantity multiplies it. "Stems per bunch" is how your wholesaler sells it (leave blank to order loose stems). The example's prices are made up; use your supplier's.</p>
+    <div id="designs"></div>
+    <p class="row-btns"><button type="button" class="btn" data-act="add-design">Add a design</button>
+    <button type="button" class="btn ghost" data-act="clear">Start a blank quote</button>
+    <button type="button" class="btn ghost" data-act="reset">Load the example</button></p>
+  </section>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Quote</h2>
+    <p id="warning" class="hidden small" style="color:#b42318"></p>
+    <div class="stats" id="stats"></div>
+    <div class="table-scroll" id="lines"></div>
+    <p class="row-btns no-print"><button type="button" class="btn" id="copyQuote">Copy quote as text</button> <button type="button" class="btn ghost" id="printQuote">Print quote and order</button></p>
+    <p id="copyMsg" class="small no-print" role="status"></p>
+    <textarea id="quoteText" class="hidden no-print" aria-label="Quote text" readonly></textarea>
+    <h3>Stem order</h3>
+    <div class="table-scroll" id="order"></div>
+    <p id="orderNote" class="small"></p>
+  </section>
+
+  <section class="card no-print">
+    <h2 style="margin-top:0">Work backward from a client's budget</h2>
+    <p>A couple says they have $125 per centerpiece. How much can you spend on stems and still keep your markups? This uses the pricing settings above.</p>
+    <div class="fields">
+      <div><label for="rBudget">Client's budget for one design ($)</label><input id="rBudget" type="number" min="0" step="1" value="125" inputmode="decimal"></div>
+      <div><label for="rHard">Hard goods for it ($)</label><input id="rHard" type="number" min="0" step="0.01" value="8" inputmode="decimal"></div>
+      <div id="rLaborBox" class="hidden"><label for="rLabor">Labor hours for it</label><input id="rLabor" type="number" min="0" step="0.05" value="0.4" inputmode="decimal"></div>
+    </div>
+    <p id="rOut" aria-live="polite"></p>
+  </section>
+
+  <aside class="cta embed-offer">
+    <h3>Want a flower estimate calculator on your own website?</h3>
+    <p>Many couples want a ballpark before they book a consultation. We can build a calculator for your site with your own designs, your price ranges and minimums, your colors, and a "book a consultation" button: the couple picks bouquets, boutonnieres and centerpieces and sees an estimate. It's one block of code you paste into WordPress, Squarespace or most site builders. No monthly fee, and nothing loads from our servers.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-wedding-florist-pricing-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Flower%20estimate%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-wedding-florist-pricing-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+
+  <section class="card info">
+    <h2 style="margin-top:0">How the numbers work</h2>
+    <ul>
+      <li><strong>Flower cost per design</strong> = the sum of stems x cost per stem, plus the buffer. A 15% buffer on a $24.65 recipe makes it $28.35, because you buy extra stems for breakage, bad heads and test pieces.</li>
+      <li><strong>Materials price</strong> = flower cost x flower markup + hard goods (vessels, ribbon, mechanics, pins) x hard goods markup.</li>
+      <li><strong>Labor</strong> is either a percent of the materials price or labor hours x your hourly rate, per design.</li>
+      <li><strong>Price per design</strong> = materials price + labor, rounded to the cent. Line total = price x quantity.</li>
+      <li><strong>Event total</strong> = designs + delivery, setup and teardown + sales tax. Tax is on the designs, and on the fees too if you tick the box. Whether delivery and labor are taxable depends on your state; check with your state's revenue department.</li>
+      <li><strong>Stem order</strong> adds up each flower across all designs (same name and same cost), adds the buffer, rounds up to whole stems, then up to whole bunches. If bunch rounding buys more than the buffer already covers, the calculator shows how much.</li>
+      <li><strong>Materials cost share</strong> = your wholesale cost (buffered flowers + hard goods) as a share of the design total, a quick check on your cost of goods.</li>
+    </ul>
+    <p class="small muted">Example (the numbers filled in): flowers x3, hard goods x2, 25% labor, 15% buffer. A low centerpiece with 3 garden roses at $3.50, 5 spray roses at $1.75 and 6 eucalyptus at $0.90 is $24.65 of stems, $28.35 with the buffer. That's $85.04 of flowers at retail plus $16 of hard goods = $101.04, plus 25% labor = <strong>$126.30</strong>. The whole example wedding is $2,268.90 of designs, $2,593.90 with $325 of fees, and the flower order is $571.00.</p>
+  </section>
+
+  <section class="card info">
+    <h2 style="margin-top:0">Where the method comes from</h2>
+    <p>Florists price in different ways, and there isn't one standard markup. Curate, which makes florist proposal software, says so directly: "a single industry standard doesn't exist" (<a href="https://curate.co/blog/florist-floral-markup/" rel="noopener">How should you determine your markup?</a>). Its <a href="https://curate.co/blog/wedding-florist-pricing/" rel="noopener">wedding florist pricing guide</a> lists the same parts this calculator uses: stem and sundry costs times a markup, labor (as hours times a rate), delivery and logistics, and a 15 to 20 percent waste buffer on perishables. This calculator lets you set each one yourself.</p>
+    <p class="small muted">We aren't affiliated with Curate or any florist software. This is a free pricing aid, not business or tax advice.</p>
+  </section>
+
+  <h2>FAQ</h2>
+  <details><summary>What markup should a florist use?</summary><p>There isn't a fixed answer. Your markup has to cover overhead (rent, cooler, van, insurance, software, consult time), the flowers you lose, and your profit, and it differs by market and by the work you do. A good check is the materials cost share in the results: if your wholesale cost is a large share of the design price, there's little left for everything else. Try a few markups and see what the quote and the share do.</p></details>
+  <details><summary>Why is labor a percent of the materials price?</summary><p>That's a common shortcut: bigger designs usually take longer. If you know your time per piece, switch "Labor charged as" to hours and give each design its hours. The hours method is more honest for designs that are cheap in flowers but slow to make, like boutonnieres and flower crowns.</p></details>
+  <details><summary>What goes in hard goods?</summary><p>Everything in the piece that isn't a flower or greenery: vases and vessels you sell or don't get back, ribbon, pins, foam or other mechanics, boutonniere magnets, wristlets. Rentals you take back can go in at a rental price, or as a separate design with no stems.</p></details>
+  <details><summary>Should I order the buffer or price it?</summary><p>Both. The buffer is in the price of every design, so the client pays for the stems you'll lose, and the order list adds the same buffer to what you buy. Bunch rounding can push the order past the buffer; the note under the order list shows how much, so you can use those stems elsewhere or price them in.</p></details>
+  <details><summary>Is my data saved?</summary><p>Your settings and designs are saved in this browser on this device (local storage), so they're there next time. Nothing is uploaded. Clearing your browser data removes them. Use "Copy quote as text" or "Print" to keep a copy.</p></details>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../self-employment-tax-calculator/">Self-employment tax</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/florist-pricing-engine.js"></script>
+<script src="../assets/florist-pricing-page.js"></script>
+</body>
+</html>
