@@ -31,12 +31,12 @@
     return date > SF_KNOWN_TO ? null : r;
   }
 
-  // Connecticut Department of Banking, "Deposit Index and Interest Rates" (CY 2026 page) and "Previous Interest Rates" (12/2025):
+  // Connecticut Department of Banking, "Deposit Index and Interest Rates" (CY 2027 page, read 2026-12-10) and "Previous Interest Rates" (12/2025):
   // the rental security deposit rate for each calendar year.
   const CT_RATES = {
     1994: 2.5, 1995: 2.8, 1996: 3.1, 1997: 2.8, 1998: 2.6, 1999: 2.3, 2000: 2.2, 2001: 2.4, 2002: 1.5, 2003: 1.5, 2004: 1.5,
     2005: 1.5, 2006: 1.5, 2007: 1.5, 2008: 1.5, 2009: 1.5, 2010: 1.5, 2011: 1.5, 2012: 0.16, 2013: 0.11, 2014: 0.09, 2015: 0.08,
-    2016: 0.08, 2017: 0.08, 2018: 0.09, 2019: 0.15, 2020: 0.15, 2021: 0.08, 2022: 0.06, 2023: 0.27, 2024: 0.55, 2025: 0.52, 2026: 0.49,
+    2016: 0.08, 2017: 0.08, 2018: 0.09, 2019: 0.15, 2020: 0.15, 2021: 0.08, 2022: 0.06, 2023: 0.27, 2024: 0.55, 2025: 0.52, 2026: 0.49, 2027: 0.52,
   };
 
   // Maryland, Real Property 8-203(e) for leases from Jan 1, 2015 (SB 345 of 2014): the greater of 1.5% or the 1-year Treasury
