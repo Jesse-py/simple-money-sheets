@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missouri Homeschool Hours Calculator: 1,000 / 600 / 400 Hours</title>
-<meta name="description" content="Free Missouri homeschool hours calculator: what's left of the 1,000 total, 600 core, and 400 core-at-home hours, and the hours a week to finish by June 30.">
+<meta name="description" content="Free Missouri homeschool hours calculator: what's left of the 1,000 / 600 / 400 hours, hours a week to finish by June 30, and a printable record by subject.">
 <link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/mo-homeschool-hours-calculator/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Simple Tool Shop">
 <meta property="og:title" content="Missouri Homeschool Hours Calculator: 1,000 / 600 / 400 Hours">
-<meta property="og:description" content="Free Missouri homeschool hours calculator: what's left of the 1,000 total, 600 core, and 400 core-at-home hours, and the hours a week to finish by June 30.">
+<meta property="og:description" content="Free Missouri homeschool hours calculator: what's left of the 1,000 / 600 / 400 hours, hours a week to finish by June 30, and a printable record by subject.">
 <meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/mo-homeschool-hours-calculator/">
 <meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -23,6 +23,29 @@
 </script>
 <style>
   .bar { grid-template-columns: 110px 1fr 120px; }
+  .subj { border-top: 1px solid #ddd8ce; padding: .6rem 0; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: .5rem .75rem; }
+  .subj input, .subj select { width: 100%; }
+  .subj textarea { width: 100%; min-height: 2.6rem; font: inherit; padding: .4rem; border: 1px solid #b9b3a8; border-radius: 8px; }
+  .subj .wide { grid-column: 1 / -1; }
+  @media (max-width: 560px) { .subj { grid-template-columns: 1fr 1fr; } }
+  .qr-doc { border: 1px solid #ddd8ce; border-radius: 8px; padding: 1rem 1.25rem; background: #fff; font-size: .95rem; }
+  .qr-doc h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  @media screen { .qr-doc { overflow-x: auto; } }
+  .qr-doc table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+  .qr-doc th, .qr-doc td { border: 1px solid #999; padding: .35rem .5rem; vertical-align: top; text-align: left; }
+  .qr-doc td.blank { height: 2.6em; }
+  .qr-doc tfoot td { font-weight: 600; }
+  .qr-doc .meta { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem 1rem; margin: .5rem 0; }
+  .qr-doc .gap { display: inline-block; width: 4em; border-bottom: 1px solid #333; }
+  .qr-doc .sign { margin-top: 1.5rem; display: flex; gap: 2rem; }
+  .qr-doc .sign span { flex: 1; border-top: 1px solid #333; padding-top: .2rem; font-size: .85rem; }
+  @media print {
+    header.site, footer.site, main .wrap > *:not(#record), #record .no-print { display: none !important; }
+    body, main { background: #fff; padding: 0; }
+    #record { border: 0; box-shadow: none; padding: 0; margin: 0; }
+    .qr-doc { border: 0; padding: 0; font-size: 11pt; }
+    .qr-doc tr { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -32,7 +55,7 @@
 </div></header>
 <main><div class="wrap">
   <h1>Missouri homeschool hours calculator</h1>
-  <p class="lede">Missouri asks a home school for 1,000 hours of instruction a year, 600 of them in core subjects, and 400 of those core hours at home. Enter the hours you have logged so far and this shows how much is left of each number, whether you're on pace, and how many hours a week it takes to finish by June 30. It runs in your browser; nothing is sent anywhere.</p>
+  <p class="lede">Missouri asks a home school for 1,000 hours of instruction a year, 600 of them in core subjects, and 400 of those core hours at home. Enter the hours you have logged so far and this shows how much is left of each number, whether you're on pace, and how many hours a week it takes to finish by June 30. Then print a one-page record of subjects, activities, and hours. It runs in your browser; nothing is sent anywhere.</p>
 
   <section class="card">
     <div class="fields">
@@ -51,6 +74,30 @@
     <div class="stats" id="stats"></div>
     <div class="bar-chart" id="bars"></div>
     <p id="advice" class="small"></p>
+  </section>
+
+  <section class="card" id="record">
+    <div class="no-print">
+    <h2 style="margin-top:0">Print a record of subjects, activities and hours</h2>
+    <p>Besides the hours, Missouri asks you to keep a plan book, diary, or other written record of the subjects taught and activities, a portfolio of samples of the child's work, and a record of evaluations (RSMo 167.012.2(1)). This builds a one-page record of the first kind with the hours next to it: one row per subject, hours at home and away, and what you did. It totals them against the 1,000 / 600 / 400 hours, for the school year so far or any stretch you pick. Type the hours in from your daily log, or leave cells blank and write them by hand after printing.</p>
+    <div class="fields">
+      <div><label for="rStudent">Student's name</label><input id="rStudent" type="text" autocomplete="off"></div>
+      <div><label for="rParent">Parent or instructor</label><input id="rParent" type="text" autocomplete="off"></div>
+      <div><label for="rFrom">Period from</label><input id="rFrom" type="date"></div>
+      <div><label for="rTo">Period to</label><input id="rTo" type="date"></div>
+    </div>
+    <p id="rWarn" class="hidden small" style="color:#b42318"></p>
+    <h3 style="font-size:1rem">Subjects</h3>
+    <p class="small muted">The list starts with the five core areas the statute names and three common electives. Rename, add, or remove rows to match what you teach. Mark a row Core if it's reading, language arts, mathematics, social studies, science, or an academic course related to them; anything else is Other and counts toward the 1,000 only.</p>
+    <div id="rSubjects"></div>
+    <p><button type="button" id="rAdd" class="btn ghost">Add a subject</button> <button type="button" id="rReset" class="btn ghost">Reset the list</button></p>
+    <p id="rTotals" class="small" aria-live="polite"></p>
+    <p><button type="button" id="rUse" class="btn ghost">Put these totals in the calculator above</button></p>
+    <p><button type="button" id="rPrint" class="btn" data-goatcounter-click="mo-record-print">Print this record</button> <span class="small muted">&nbsp;Or choose "Save as PDF" in the print window. What you type is saved in this browser only, so it's still here next time.</span></p>
+    <p class="small">The statute names the <strong>daily log</strong> as the defense (subsection 4), so keep this record with your log, not instead of it. The <a href="#" data-product="moHomeschool" data-goatcounter-click="buy-mo-log-record">Excel hours log</a> is that daily log and adds up the hours by subject for you.</p>
+    <h3 style="font-size:1rem">Preview</h3>
+    </div>
+    <div id="recDoc" class="qr-doc"></div>
   </section>
 
   <aside class="cta">
@@ -93,6 +140,7 @@
 
   <h2>FAQ</h2>
   <details><summary>Do I have to send my log to anyone?</summary><p>The statute doesn't say the records must be submitted. It says that keeping them is evidence of regular instruction, and that a daily log is a defense to a prosecution or neglect charge. Records are reviewable only by the local prosecuting attorney. Keep them; for specifics about your situation, ask a Missouri attorney or a homeschool legal organization.</p></details>
+  <details><summary>What should the written record of subjects and activities look like?</summary><p>The statute doesn't set a form. It asks for a plan book, diary, or other written record of the subjects taught and activities, plus a portfolio of work samples and a record of evaluations, or other written or credible evidence equivalent to them (RSMo 167.012.2(1)). The <a href="#record">record above</a> lists each subject with its activities and hours at home and away, and prints on one page. Keep it with your daily log, which subsection 4 names as the defense.</p></details>
   <details><summary>Does a child 16 or older need 1,000 hours?</summary><p>Under RSMo 167.012.3, the records and hours requirements in subsection 2 don't apply to a pupil 16 or older. Check the statute for the details that apply to a pupil that age, such as a student who attended a metropolitan school district the year before.</p></details>
   <details><summary>Can the 400 hours at home include field trips or co-op?</summary><p>The statute says at least 400 of the 600 core hours must occur at the regular home school location. Instruction elsewhere, like a co-op class or a library program, can still count toward the core and the total, but not toward the 400 at home. The log has a Home or Away column for this.</p></details>
   <details><summary>Does it work in Google Sheets?</summary><p>It's made for Microsoft Excel and tested there: every formula is recalculated in Excel and checked. It uses only standard functions that Google Sheets and LibreOffice also have, so you can upload it to Google Drive and open it with Google Sheets, but we haven't tested Sheets or LibreOffice yet and some formatting may differ. The progress bars may not show outside Excel; the percentages always do.</p></details>

@@ -34,7 +34,19 @@
     };
   }
 
-  const api = { TARGETS, schoolYear, compute };
+  // Hours by subject for the printable record. rows: [{ core, home, away }]; blank or negative hours count as 0.
+  // Every hour counts toward the total; core rows count toward the 600, and their home hours toward the 400 (RSMo 167.012.2(2)).
+  function summarize(rows) {
+    const s = { total: 0, core: 0, home: 0, away: 0, atHome: 0 };
+    for (const x of rows) {
+      const h = pos(+x.home), a = pos(+x.away);
+      s.total += h + a; s.atHome += h; s.away += a;
+      if (x.core) { s.core += h + a; s.home += h; }
+    }
+    return s;
+  }
+
+  const api = { TARGETS, schoolYear, compute, summarize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MoHomeschool = api;
 })(typeof window !== 'undefined' ? window : globalThis);
