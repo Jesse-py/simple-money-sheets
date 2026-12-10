@@ -68,7 +68,28 @@
     };
   }
 
-  const api = { TARGETS, NYC_DATES, schoolYear, target, nycDates, compute };
+  // Starting subject list for the quarterly report, from the subjects 100.10(e)(2) requires for the grade band.
+  // Families replace it with the subjects in their own IHIP.
+  const SUBJECTS = {
+    elementary: ['Arithmetic', 'Reading', 'Spelling', 'Writing', 'English language', 'Geography', 'United States history',
+      'Science', 'Health education', 'Music', 'Visual arts', 'Physical education'],
+    middle: ['English', 'History and geography', 'Science', 'Mathematics', 'Physical education', 'Health education',
+      'Art', 'Music', 'Practical arts', 'Library skills'],
+    high: ['English', 'Social studies', 'Mathematics', 'Science', 'Art and/or music', 'Health education', 'Physical education', 'Electives'],
+  };
+  function subjects(grade) { return (grade <= 6 ? SUBJECTS.elementary : grade <= 8 ? SUBJECTS.middle : SUBJECTS.high).slice(); }
+
+  // The numbers for quarterly report k (1-4) from a compute() result: that quarter's dates and hours (100.10(g)(1)),
+  // plus the year's hours through that quarter against the 900 / 990 target.
+  function report(r, k) {
+    if (!r || r.errors.length || !(k >= 1 && k <= 4)) return null;
+    const p = r.periods[k - 1];
+    const toDate = r.hours.slice(0, k).reduce((a, b) => a + b, 0);
+    return { quarter: k, from: p.from, to: p.to, report: p.report, hours: r.hours[k - 1], toDate, target: r.target,
+      left: Math.max(0, r.target - toDate), evenToDate: r.share * k };
+  }
+
+  const api = { TARGETS, NYC_DATES, SUBJECTS, schoolYear, target, nycDates, compute, subjects, report };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.NyHomeschool = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New York Homeschool Hours Calculator: 900 / 990 Hours by Quarter</title>
-<meta name="description" content="Free New York homeschool hours calculator: hours left of the 900 (grades 1-6) or 990 (grades 7-12), each quarterly report's share, and hours a week to finish.">
+<meta name="description" content="Free New York homeschool hours calculator: hours left of the 900 (grades 1-6) or 990 (grades 7-12), hours a week to finish, and a printable quarterly report.">
 <link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/ny-homeschool-hours-calculator/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Simple Tool Shop">
 <meta property="og:title" content="New York Homeschool Hours Calculator: 900 / 990 Hours by Quarter">
-<meta property="og:description" content="Free New York homeschool hours calculator: hours left of the 900 (grades 1-6) or 990 (grades 7-12), each quarterly report's share, and hours a week to finish.">
+<meta property="og:description" content="Free New York homeschool hours calculator: hours left of the 900 (grades 1-6) or 990 (grades 7-12), hours a week to finish, and a printable quarterly report.">
 <meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/ny-homeschool-hours-calculator/">
 <meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -25,6 +25,26 @@
   tr.now td { font-weight: 600; background: #eef5fb; }
   tfoot td { font-weight: 600; border-top: 2px solid #ccd5d0; }
   .dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; }
+  .subj { border-top: 1px solid #ddd8ce; padding: .6rem 0; display: grid; grid-template-columns: 1fr 2fr 1.5fr; gap: .5rem .75rem; }
+  .subj textarea { width: 100%; min-height: 3.2rem; font: inherit; padding: .4rem; border: 1px solid #b9b3a8; border-radius: 8px; }
+  .subj .wide { grid-column: 1 / -1; }
+  .subj .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 560px) { .subj { grid-template-columns: 1fr; } }
+  .qr-doc { border: 1px solid #ddd8ce; border-radius: 8px; padding: 1rem 1.25rem; background: #fff; font-size: .95rem; }
+  .qr-doc h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  .qr-doc table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+  .qr-doc th, .qr-doc td { border: 1px solid #999; padding: .35rem .5rem; vertical-align: top; text-align: left; }
+  .qr-doc td.blank { height: 3.2em; }
+  .qr-doc .meta { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem 1rem; margin: .5rem 0; }
+  .qr-doc .sign { margin-top: 1.5rem; display: flex; gap: 2rem; }
+  .qr-doc .sign span { flex: 1; border-top: 1px solid #333; padding-top: .2rem; font-size: .85rem; }
+  @media print {
+    header.site, footer.site, main .wrap > *:not(#report), #report .no-print { display: none !important; }
+    body, main { background: #fff; padding: 0; }
+    #report { border: 0; box-shadow: none; padding: 0; margin: 0; }
+    .qr-doc { border: 0; padding: 0; font-size: 11pt; }
+    .qr-doc tr { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -34,7 +54,7 @@
 </div></header>
 <main><div class="wrap">
   <h1>New York homeschool hours calculator</h1>
-  <p class="lede">New York asks for 900 hours of instruction a year in grades 1 to 6 and 990 hours in grades 7 to 12, and each of the four quarterly reports has to give the hours taught that quarter. Enter your report dates and the hours logged in each quarter. This shows what's left for the year, how the current quarter compares with an even share, and how many hours a week it takes to catch up. It runs in your browser; nothing is sent anywhere.</p>
+  <p class="lede">New York asks for 900 hours of instruction a year in grades 1 to 6 and 990 hours in grades 7 to 12, and each of the four quarterly reports has to give the hours taught that quarter. Enter your report dates and the hours logged in each quarter. This shows what's left for the year, how the current quarter compares with an even share, and how many hours a week it takes to catch up. Then print the quarterly report with the hours filled in. It runs in your browser; nothing is sent anywhere.</p>
 
   <section class="card">
     <div class="fields">
@@ -69,6 +89,27 @@
     <div class="stats" id="stats"></div>
     <div class="table-scroll" id="quarters"></div>
     <p id="advice" class="small"></p>
+  </section>
+
+  <section class="card" id="report">
+    <div class="no-print">
+    <h2 style="margin-top:0">Print this quarter's report</h2>
+    <p>Each quarterly report has four parts (100.10(g)): the hours of instruction that quarter, a description of the material covered in each subject in your IHIP, a grade or a written narrative for each subject, and a written explanation for any subject where less than 80 percent of the material planned for the quarter was covered. This fills in the hours from the calculator above. Type the rest here, or leave it blank and write it by hand after printing.</p>
+    <div class="fields">
+      <div><label for="rq">Report</label><select id="rq"><option value="1">Quarter 1</option><option value="2">Quarter 2</option><option value="3">Quarter 3</option><option value="4">Quarter 4</option></select></div>
+      <div><label for="rStudent">Student's name</label><input id="rStudent" type="text" autocomplete="off"></div>
+      <div><label for="rParent">Parent or instructor</label><input id="rParent" type="text" autocomplete="off"></div>
+      <div><label for="rDistrict">School district</label><input id="rDistrict" type="text" autocomplete="off"></div>
+    </div>
+    <h3 style="font-size:1rem">Subjects</h3>
+    <p class="small muted">The list starts with the subjects the regulation requires for the grade (100.10(e)). Change it to match your IHIP. Untick the box if less than 80 percent of the subject's planned material was covered this quarter; a box for the explanation appears.</p>
+    <div id="rSubjects"></div>
+    <p><button type="button" id="rAdd" class="btn ghost">Add a subject</button> <button type="button" id="rReset" class="btn ghost">Reset to the grade's subjects</button></p>
+    <p><button type="button" id="rPrint" class="btn" data-goatcounter-click="ny-quarterly-print">Print this report</button> <span class="small muted">&nbsp;Or choose "Save as PDF" in the print window to email it. What you type is saved in this browser only, so it's still here next quarter.</span></p>
+    <p class="small">Want hours by subject too? The <a href="#" data-product="nyHomeschool" data-goatcounter-click="buy-ny-log-report">Excel hours log</a> adds them up from your daily log for each quarter.</p>
+    <h3 style="font-size:1rem">Preview</h3>
+    </div>
+    <div id="qrDoc" class="qr-doc"></div>
   </section>
 
   <aside class="cta">
@@ -114,6 +155,7 @@
 
   <h2>FAQ</h2>
   <details><summary>Does kindergarten need 900 hours?</summary><p>The 900 and 990 hour figures in 100.10(f)(2) are for grades 1 through 6 and 7 through 12. The notice and reports apply to a child of compulsory school attendance age (Education Law section 3205), and there's no kindergarten hour figure in the regulation. Ask your school district how it treats a child who is 5 or about to turn 6.</p></details>
+  <details><summary>What goes in a quarterly report?</summary><p>Four things (100.10(g)): the hours of instruction that quarter, a description of the material covered in each subject listed in your IHIP, a grade or a written narrative for each subject, and a written explanation for any subject where less than 80 percent of the material planned for the quarter was covered. The <a href="#report">quarterly report form above</a> fills in the hours and prints the rest as you type it, or with blank boxes to write in. Some districts have their own form; use theirs if they ask for it.</p></details>
   <details><summary>Do the hours have to be the same each quarter?</summary><p>No. The report dates have to be spaced evenly, and each report gives that quarter's hours, but the rule sets a yearly total. A light summer quarter and heavier fall and spring quarters are common. The even share is only a guide.</p></details>
   <details><summary>We started homeschooling mid-year. What then?</summary><p>You file a notice within 14 days of starting, and NYC's DOE says the number of reports reflects the remaining time. The regulation doesn't spell out how the yearly hours are prorated for a partial year, so ask your school district how it handles your case. Earlier months at school count as school attendance, not home instruction hours.</p></details>
   <details><summary>What counts as instruction?</summary><p>The regulation lists the subjects required at each grade level (100.10(e)), such as arithmetic, reading, spelling, writing, science, health, music, visual arts and physical education in grades 1-6. It doesn't define an hour of instruction in more detail. Many families log the time spent on the subjects in their IHIP, including field trips and outside classes that cover them.</p></details>

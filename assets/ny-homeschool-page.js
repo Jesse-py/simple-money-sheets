@@ -28,6 +28,102 @@
     N.nycDates(year).forEach((p, i) => { $('d' + (i + 1)).value = iso(p); });
   }
 
+  // Quarterly report (100.10(g)): subjects and text are kept in this browser only (localStorage).
+  const KEY = 'nyQuarterlyReport.v1';
+  const ENT = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ENT[c]);
+  const multi = t => esc(t).replace(/\n/g, '<br>');
+  const blankSubject = name => ({ name, material: '', grade: '', ok: true, why: '' });
+  const fresh = grade => N.subjects(grade).map(blankSubject);
+  let rep = null;
+  let lastResult = null;
+  function load() {
+    try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && Array.isArray(v.subjects)) return v; } catch (e) { /* nothing saved */ }
+    return null;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(rep)); } catch (e) { /* private mode: no saving */ } }
+
+  function drawSubjects() {
+    $('rSubjects').innerHTML = rep.subjects.map((x, i) => `<div class="subj" data-i="${i}">
+      <div><label for="sn${i}">Subject</label><input id="sn${i}" data-f="name" type="text" value="${esc(x.name)}"></div>
+      <div><label for="sm${i}">Material covered this quarter</label><textarea id="sm${i}" data-f="material">${esc(x.material)}</textarea></div>
+      <div><label for="sg${i}">Grade or narrative</label><textarea id="sg${i}" data-f="grade">${esc(x.grade)}</textarea></div>
+      <div class="wide row"><label><input type="checkbox" data-f="ok"${x.ok ? ' checked' : ''}> At least 80% of the planned material covered</label>
+        <button type="button" class="btn ghost" data-remove style="padding:.15rem .6rem;font-size:.85rem">Remove ${esc(x.name || 'subject')}</button></div>
+      <div class="wide${x.ok ? ' hidden' : ''}" data-why><label for="sw${i}">Why less than 80% was covered</label><textarea id="sw${i}" data-f="why">${esc(x.why)}</textarea></div>
+    </div>`).join('');
+  }
+
+  function drawReport() {
+    const r = lastResult;
+    const doc = $('qrDoc');
+    const k = +$('rq').value;
+    const q = N.report(r, k);
+    if (!q) { doc.innerHTML = '<p class="small">Fix the grade and report dates above to fill in the hours.</p>'; return; }
+    const line = (label, v) => `<div><strong>${label}:</strong> ${v ? esc(v) : '&nbsp;'}</div>`;
+    const rows = rep.subjects.filter(x => x.name.trim() || x.material.trim() || x.grade.trim());
+    const short = rows.filter(x => !x.ok);
+    doc.innerHTML = `<h2>Home instruction quarterly report</h2>
+      <p class="small" style="margin:0">New York, 8 NYCRR 100.10(g)</p>
+      <div class="meta">${line('Student', rep.student)}${line('Grade', $('grade').value)}
+        ${line('School year', `${r.year}-${r.year + 1}`)}${line('School district', rep.district)}
+        ${line('Parent or instructor', rep.parent)}${line('Report', `Quarter ${k} of 4, due ${show(q.report)}`)}</div>
+      <p style="margin:.25rem 0">Period covered: ${show(q.from)} to ${show(q.to)}</p>
+      <p style="margin:.25rem 0"><strong>Hours of instruction this quarter: ${fmt(q.hours)}</strong></p>
+      <p style="margin:.25rem 0">Hours this school year through this quarter: ${fmt(q.toDate)} of ${q.target}${q.left === 0 ? ' (the yearly requirement is met)' : ` (${fmt(q.left)} to go by June 30)`}.</p>
+      <table><thead><tr><th scope="col" style="width:22%">Subject</th><th scope="col">Material covered</th><th scope="col" style="width:30%">Grade or narrative</th></tr></thead><tbody>
+      ${rows.map(x => `<tr><td>${esc(x.name)}</td><td class="${x.material.trim() ? '' : 'blank'}">${multi(x.material)}</td><td>${multi(x.grade)}</td></tr>`).join('')}
+      </tbody></table>
+      ${short.length
+        ? '<p style="margin:.5rem 0 .25rem"><strong>Less than 80 percent of the planned material was covered in:</strong></p>'
+          + short.map(x => `<p style="margin:.15rem 0">${esc(x.name)}: ${x.why.trim() ? multi(x.why) : '<br><br>'}</p>`).join('')
+        : '<p style="margin:.5rem 0">At least 80 percent of the material planned for this quarter was covered in each subject.</p>'}
+      ${k === 4 ? '<p style="margin:.25rem 0">The annual assessment is filed with this report (100.10(h)).</p>' : ''}
+      <div class="sign"><span>Parent signature</span><span>Date</span></div>`;
+  }
+
+  function initReport(currentQuarter) {
+    rep = load() || { student: '', parent: '', district: '', touched: false, subjects: fresh(+$('grade').value) };
+    const textFields = { rStudent: 'student', rParent: 'parent', rDistrict: 'district' };
+    Object.entries(textFields).forEach(([id, f]) => {
+      $(id).value = rep[f] || '';
+      $(id).addEventListener('input', () => { rep[f] = $(id).value; save(); drawReport(); });
+    });
+    if (currentQuarter) $('rq').value = String(currentQuarter);
+    drawSubjects();
+    $('rq').addEventListener('change', drawReport);
+    const box = $('rSubjects');
+    const onEdit = e => {
+      const f = e.target.dataset.f; const row = e.target.closest('.subj');
+      if (!f || !row) return;
+      const x = rep.subjects[+row.dataset.i];
+      x[f] = f === 'ok' ? e.target.checked : e.target.value;
+      if (f === 'ok') row.querySelector('[data-why]').classList.toggle('hidden', x.ok);
+      rep.touched = true; save(); drawReport();
+    };
+    box.addEventListener('input', onEdit);
+    box.addEventListener('change', onEdit);
+    box.addEventListener('click', e => {
+      if (!e.target.closest('[data-remove]')) return;
+      rep.subjects.splice(+e.target.closest('.subj').dataset.i, 1);
+      rep.touched = true; save(); drawSubjects(); drawReport();
+    });
+    $('rAdd').addEventListener('click', () => {
+      rep.subjects.push(blankSubject(''));
+      rep.touched = true; save(); drawSubjects(); drawReport();
+      $('sn' + (rep.subjects.length - 1)).focus();
+    });
+    $('rReset').addEventListener('click', () => {
+      rep.subjects = fresh(+$('grade').value); rep.touched = false; save(); drawSubjects(); drawReport();
+    });
+    $('grade').addEventListener('input', () => {
+      // An untouched list follows the grade band; an edited one is the family's own and stays.
+      if (!rep.touched) { rep.subjects = fresh(+$('grade').value); save(); drawSubjects(); drawReport(); }
+    });
+    $('rPrint').addEventListener('click', () => window.print());
+    drawReport();
+  }
+
   function render() {
     const on = parseDate($('on').value) || today();
     const r = N.compute({
@@ -40,6 +136,8 @@
     const warn = $('warning');
     warn.classList.toggle('hidden', r.errors.length === 0);
     warn.textContent = r.errors.map(e => ERR[e]).join(' ');
+    lastResult = r;
+    if (rep) drawReport();
     if (r.errors.length) { $('stats').innerHTML = ''; $('quarters').innerHTML = ''; $('advice').textContent = ''; return; }
 
     const c = r.current;
@@ -75,5 +173,6 @@
     });
     ['on', 'grade', 'q1', 'q2', 'q3', 'q4', 'd1', 'd2', 'd3', 'd4'].forEach(id => $(id).addEventListener('input', render));
     render();
+    initReport(lastResult.current ? lastResult.current.quarter : null);
   });
 })();
