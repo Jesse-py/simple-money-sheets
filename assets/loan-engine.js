@@ -31,6 +31,22 @@
     return { payment: pay, months: month, interest, paid, schedule };
   }
 
+  // Payments made `perYear` times a year (26 = every two weeks, 52 = weekly), interest charged each period at APR / perYear.
+  // `pay` is the amount per period; with no `pay`, the amortized payment that clears the loan in `periods` payments.
+  function periodic(principal, apr, perYear, periods, pay) {
+    const r = apr / 100 / perYear;
+    const p = pay > 0 ? pay : r === 0 ? principal / periods : principal * r / (1 - Math.pow(1 + r, -periods));
+    let bal = principal, count = 0, interest = 0;
+    while (bal > 0.005 && count < 100000) {
+      const i = bal * r;
+      if (p <= i) return { payment: p, periods: Infinity, interest: Infinity, paid: Infinity };
+      count++;
+      bal += i - Math.min(p, bal + i);
+      interest += i;
+    }
+    return { payment: p, periods: count, interest, paid: principal + interest };
+  }
+
   // Debt consolidation loan that pays off `payoff` dollars of debt. An origination fee (percent) is either taken out of
   // the loan ('deducted': you borrow payoff / (1 - fee) so the proceeds still cover the debts) or added on top ('added':
   // you borrow payoff x (1 + fee)). The fee is a finance charge (12 CFR 1026.4(b)(3)), so the loan's APR, the rate that
@@ -62,7 +78,7 @@
     return (lo + hi) / 2 * 12 * 100;
   }
 
-  const api = { payment, amortize, consolidation, aprFor };
+  const api = { payment, amortize, periodic, consolidation, aprFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.LoanEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

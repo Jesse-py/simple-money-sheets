@@ -51,6 +51,12 @@
     <p id="summary"></p>
     <h3>What paying extra each month saves</h3>
     <div class="table-scroll"><table id="compare"></table></div>
+    <h3 id="targetH">Extra needed to pay it off sooner</h3>
+    <p class="small muted" id="targetNote"></p>
+    <div class="table-scroll"><table id="target"></table></div>
+    <h3>Paying weekly or every two weeks</h3>
+    <p class="small muted">Without the extra payments above. Interest is charged each period at the APR &divide; 26 (every two weeks) or &divide; 52 (weekly).</p>
+    <div class="table-scroll"><table id="freq"></table></div>
     <h3 id="byAmountH">Monthly payment by loan amount and term</h3>
     <p class="small muted" id="byAmountNote"></p>
     <div class="table-scroll"><table id="byAmount"></table></div>
@@ -90,11 +96,26 @@
       <li><strong>Keep a cushion.</strong> Money paid into a loan is hard to get back. Many people build a small emergency fund first; the <a href="../savings-goal-calculator/">savings goal calculator</a> shows how long that takes.</li>
     </ul>
 
+    <h2 id="payoff-date">Paying off a loan by a date you choose</h2>
+    <p>If you know when you want to be done, the extra you need each month is the difference between the payment on that shorter term and your current payment. The <a href="#targetH">extra needed</a> table above does this for each whole year shorter than your loan. On the $25,000 loan at 7% over 5 years, finishing in 4 years takes $103.63 extra a month ($598.66 in all) and saves $966 in interest; finishing in 3 years takes $276.90 extra and saves $1,912.</p>
+    <p>Already partway through? Enter your current balance and the months left as the loan, and the table works from there.</p>
+
+    <h2 id="weekly">Weekly and biweekly loan payments</h2>
+    <p>"Weekly" or "biweekly" can mean two different things, and they save very different amounts:</p>
+    <ul>
+      <li><strong>A loan set up with weekly or every-two-weeks payments.</strong> The payment is worked out for that schedule over the same term. $25,000 at 7% for 5 years is $228.18 every two weeks or $114.02 a week. Interest comes to $4,663 and $4,646, only $39 and $55 less than paying monthly ($4,702), because the balance drops a little sooner each month.</li>
+      <li><strong>Paying half your monthly payment every two weeks.</strong> That's 26 half-payments, the same as 13 monthly payments a year instead of 12. On the same loan, $247.51 every two weeks (half of $495.03) pays it off in about 4 years 7 months and cuts interest to $4,216, a saving of $486. Paying a quarter of the payment every week works out almost the same.</li>
+    </ul>
+    <p>Before you switch, ask your lender how it handles payments that arrive between due dates. Some apply them right away; some hold partial payments until a full monthly payment has come in, which removes most of the benefit. Some "biweekly programs" also charge a setup or per-payment fee. Making one extra monthly payment a year yourself, or adding your payment &divide; 12 to each monthly payment, gets nearly the same result for free.</p>
+
+    <h2 id="multiple-loans">Several loans at once</h2>
+    <p>This calculator works on one loan at a time. With several loans, run each one here to get its payment, interest, and payoff date; your total monthly payment is the sum of the payments. To decide which loan gets your extra money, the <a href="../debt-payoff-calculator/">debt snowball vs avalanche calculator</a> takes all your loans and cards at once, rolls each paid-off payment into the next one, and shows the payoff date and total interest for each order.</p>
+
     <h2>FAQ</h2>
     <details><summary>Why is my lender's number slightly different?</summary><p>Lenders may charge interest daily, round each payment to the cent, or have a first payment period that isn't exactly one month. Those details move the totals by a few dollars. This calculator uses the standard monthly method.</p></details>
     <details><summary>Should I pay extra on my loan or save the money?</summary><p>Paying extra earns you a guaranteed return equal to the loan's interest rate. If the rate is higher than what your savings earn after tax, extra payments usually come out ahead, as long as you still have an emergency fund and aren't missing out on an employer retirement match.</p></details>
     <details><summary>How do I estimate a payment from the per-$1,000 row?</summary><p>Multiply the per-$1,000 payment by the number of thousands you borrow. At 7% over 5 years, each $1,000 costs $19.80 a month, so a $12,000 loan is about 12 &times; $19.80 = $237.60 a month. The exact payment is $237.61: the table rounds each cell to the cent, so scaling it up can be off by a few cents.</p></details>
-    <details><summary>What about biweekly payments?</summary><p>Paying half your payment every two weeks adds up to 26 half-payments, or 13 full payments a year. That's about the same as paying one-twelfth of a payment extra each month: enter your payment &divide; 12 as the extra amount to see the effect.</p></details>
+    <details><summary>What about biweekly payments?</summary><p>Paying half your payment every two weeks adds up to 26 half-payments, or 13 full payments a year. <a href="#weekly">Weekly and biweekly loan payments</a> above compares this with a loan set up for weekly or biweekly payments, and the results table shows both for your loan. It's about the same as paying one-twelfth of a payment extra each month: enter your payment &divide; 12 as the extra amount to see it in the full schedule.</p></details>
     <details><summary>Does this calculator store my data?</summary><p>No. Everything is calculated in your browser.</p></details>
     <p>Shopping for a car? The <a href="../car-affordability-calculator/">car affordability calculator</a> works backward from the payment you want to the price you can afford.</p>
     <p class="small muted">For education and planning only. This isn't financial advice. Results are estimates; your loan agreement and lender statements are the final word.</p>
@@ -123,8 +144,8 @@
     const P = num('amount'), apr = Math.min(40, num('apr'));
     const n = Math.min(600, Math.max(1, Math.round(num('term') * Number($('unit').value)) || 1));
     const extra = num('extra'), lump = num('lump'), lumpMonth = Math.max(1, Math.round(num('lumpMonth')) || 1);
-    ['compare', 'byAmount', 'yearly', 'schedule'].forEach(id => { $(id).innerHTML = ''; });
-    $('byAmountNote').textContent = '';
+    ['compare', 'target', 'freq', 'byAmount', 'yearly', 'schedule'].forEach(id => { $(id).innerHTML = ''; });
+    $('byAmountNote').textContent = ''; $('targetNote').textContent = '';
     if (P <= 0) {
       $('stats').innerHTML = ''; $('summary').textContent = 'Enter a loan amount to get started.';
       return;
@@ -138,6 +159,7 @@
       (paysExtra ? stat('Paid off in', span(plan.months), true) + stat('Interest saved', money(saved), true)
         : stat('Paid off in', span(base.months))) +
       stat('Total interest', money(plan.interest)) +
+      stat('Total paid', money(plan.paid)) +
       stat('Payoff date', dateAfter(plan.months));
     const extras = [extra > 0 ? `${money(extra)} extra a month` : '', hasLump ? `a one-time ${money(lump)}` : ''].filter(Boolean).join(' and ');
     $('summary').textContent = paysExtra
@@ -153,6 +175,32 @@
         const mine = x === extra ? ' style="font-weight:700"' : '';
         return `<tr${mine}><td>${x ? money(x) : 'None'}</td><td class="num">${money(base.payment + x, 2)}</td><td class="num">${span(a.months)}</td><td class="num">${money(a.interest)}</td><td class="num">${x ? money(base.interest - a.interest) : '-'}</td></tr>`;
       }).join('') + '</tbody>';
+
+    // Extra a month that pays the loan off in t months: the t-month payment minus the current one (no other extras).
+    const targets = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 40].map(y => y * 12).filter(t => t < base.months).slice(-6).reverse();
+    $('targetNote').textContent = targets.length
+      ? 'Pick the payoff time you want. Based on the loan above with no other extra payments.'
+      : 'The loan is already a year or less, so there is no shorter whole-year term to show.';
+    if (targets.length) {
+      $('target').innerHTML = '<thead><tr><th>Paid off in</th><th class="num">Extra per month</th><th class="num">Monthly total</th><th class="num">Total interest</th><th class="num">Interest saved</th></tr></thead><tbody>' +
+        targets.map(t => {
+          const x = E.payment(P, apr, t) - base.payment;
+          const a = E.amortize(P, apr, n, x);
+          return `<tr><td>${span(t)}</td><td class="num">${money(x, 2)}</td><td class="num">${money(base.payment + x, 2)}</td><td class="num">${money(a.interest)}</td><td class="num">${money(base.interest - a.interest)}</td></tr>`;
+        }).join('') + '</tbody>';
+    }
+
+    // Weekly and every-two-weeks schedules: a loan set up that way over the same term, or the monthly payment split up.
+    const termYears = base.months / 12;
+    const freqRows = [
+      ['Monthly (12 payments a year)', { payment: base.payment, periods: base.months, interest: base.interest }, 12],
+      ['Every two weeks, same term (26 a year)', E.periodic(P, apr, 26, Math.round(termYears * 26)), 26],
+      ['Weekly, same term (52 a year)', E.periodic(P, apr, 52, Math.round(termYears * 52)), 52],
+      ['Half the monthly payment every two weeks', E.periodic(P, apr, 26, 0, base.payment / 2), 26],
+      ['A quarter of the monthly payment every week', E.periodic(P, apr, 52, 0, base.payment / 4), 52],
+    ];
+    $('freq').innerHTML = '<thead><tr><th>How you pay</th><th class="num">Each payment</th><th class="num">Paid off in</th><th class="num">Total interest</th></tr></thead><tbody>' +
+      freqRows.map(([label, f, per]) => `<tr><td>${label}</td><td class="num">${money(f.payment, 2)}</td><td class="num">${span(Math.max(1, Math.round(f.periods * 12 / per)))}</td><td class="num">${money(f.interest)}</td></tr>`).join('') + '</tbody>';
 
     // Payment table for common amounts at the entered APR; the user's own amount gets a bold row.
     const amounts = [5000, 6000, 10000, 15000, 20000, 25000, 30000, 40000, 45000, 50000, 75000, 100000];
