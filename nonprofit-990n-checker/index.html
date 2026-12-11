@@ -44,7 +44,7 @@
       <div><label for="q">Name (a few words)</label><input id="q" autocomplete="off" placeholder="Lincoln PTA"></div>
     </div>
     <p><button class="btn" id="go" type="button">Check</button></p>
-    <p class="small muted">Data: the IRS e-Postcard bulk file dated <span class="asof">November 23, 2026</span> and the IRS Automatic Revocation List dated <span class="revasof">November 17, 2026</span>, covering groups whose latest e-Postcard is for tax year 2016 or later. The lookup runs in your browser; nothing you type is sent anywhere except the request for the matching public data file.</p>
+    <p class="small muted">Data: the IRS e-Postcard bulk file dated <span class="asof">December 7, 2026</span> and the IRS Automatic Revocation List dated <span class="revasof">December 8, 2026</span>, covering groups whose latest e-Postcard is for tax year 2016 or later. The lookup runs in your browser; nothing you type is sent anywhere except the request for the matching public data file.</p>
   </section>
 
   <section class="card" aria-live="polite" id="out">
@@ -91,10 +91,22 @@
     <ol>
       <li>Have ready: the EIN, the group's legal name, any other names it uses, its mailing address, a website address if it has one, the name and address of a principal officer, and the tax year.</li>
       <li>On a computer (the IRS says not to use a phone or tablet), go to the IRS <a href="https://www.irs.gov/charities-non-profits/annual-electronic-filing-requirement-for-small-exempt-organizations-form-990-n-e-postcard" rel="noopener">Form 990-N page</a> and open the Form 990-N Electronic Filing system. You sign in with an IRS username or an ID.me account (or create one).</li>
-      <li>Answer the two questions (are gross receipts still normally $50,000 or less, and has the group ended), then submit and save the confirmation.</li>
+      <li>Answer the two questions (are gross receipts still normally $50,000 or less, and has the group ended), then submit. Print the confirmation page if you want a copy: you can't print it again later.</li>
       <li>If the group's mailing address has changed, just enter the new one on the e-Postcard. That address is where the IRS sends its reminders.</li>
     </ol>
-    <p>Form 990-N is filed free at IRS.gov, and there is no paper form.</p>
+    <p>Form 990-N is filed free at IRS.gov, and there is no paper form. The IRS sends no confirmation email: to see whether it was accepted or rejected, sign back in to the filing system and open "Manage Form 990-N Submission". An accepted e-Postcard shows up in the IRS Tax Exempt Organization Search within about four weeks. You can't amend a 990-N; correct anything (an old address, a new officer) on next year's.</p>
+
+    <h2>Filing a 990-N for a previous year</h2>
+    <p>The free IRS filing system only accepts the most recent tax year that has ended. If your year ends December 31 and you try to file for 2024 after December 31, 2025, it will only let you file for 2025. To file a missed earlier year, the IRS says to use one of its <a href="https://www.irs.gov/e-file-providers/exempt-organizations-and-other-tax-exempt-entities-modernized-e-file-mef-providers" rel="noopener">approved e-file providers for exempt organizations</a>.</p>
+    <p>There is still no penalty for a late e-Postcard, and the requirement is annual, so the IRS expects every year to be filed. If you're short on time, file the current year first: revocation comes only after three missed years in a row, so for a group that hasn't yet missed three, an on-time e-Postcard for the latest year keeps the streak from reaching three.</p>
+
+    <h2>Looking up a group's 990-N filings</h2>
+    <p>Every e-Postcard is public. There are two ways to look one up:</p>
+    <ul>
+      <li><strong>This checker</strong> (above) finds a group by EIN, or by state and part of its name, and shows the tax year of its latest e-Postcard, which years after that have no e-Postcard, and whether it's on the revocation list. It covers groups whose latest e-Postcard is for tax year 2016 or later.</li>
+      <li><strong>The IRS <a href="https://apps.irs.gov/app/eos/" rel="noopener">Tax Exempt Organization Search</a></strong> (TEOS) lists each e-Postcard on file for a group, with what was reported on it: the tax year and period, the mailing address, the principal officer, any website, and whether the group said it has ended. Search by EIN for the most exact match; a filing can take up to four weeks to appear. A TEOS page is also the record to print if you need proof the group filed.</li>
+    </ul>
+    <p>If you want everything at once, the IRS publishes the whole e-Postcard database as a monthly <a href="https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads" rel="noopener">bulk download</a>. That's what this checker is built from.</p>
 
     <h2>If your group was revoked</h2>
     <p>The IRS reinstates exemption only on a new application: Form 1023, Form 1023-EZ, Form 1024, or Form 1024-A, with the user fee. Revenue Procedure 2014-11 sets out four routes: streamlined retroactive reinstatement, retroactive reinstatement within 15 months of the revocation letter, retroactive reinstatement after 15 months, and reinstatement from the postmark date. The streamlined route is for groups that were eligible to file a 990-EZ or 990-N for the three missed years, haven't been revoked before, and apply within 15 months of the later of the revocation letter (CP-120A) or the date they appeared on the revocation list. See the IRS page <a href="https://www.irs.gov/charities-non-profits/charitable-organizations/automatic-revocation-how-to-have-your-tax-exempt-status-reinstated" rel="noopener">How to have your tax-exempt status reinstated</a>, and consider asking a tax professional which route fits.</p>
@@ -103,6 +115,7 @@
     <ul class="small">
       <li>IRS, <a href="https://www.irs.gov/charities-non-profits/annual-electronic-filing-requirement-for-small-exempt-organizations-form-990-n-e-postcard" rel="noopener">Annual electronic filing requirement for small exempt organizations: Form 990-N (e-Postcard)</a>: who can file, due date and the weekend rule, no late penalty, revocation after three missed years.</li>
       <li>IRS, <a href="https://www.irs.gov/charities-non-profits/annual-electronic-notice-form-990-n-for-small-organizations-what-to-report" rel="noopener">Form 990-N: what to report</a> and <a href="https://www.irs.gov/charities-non-profits/annual-electronic-notice-form-990-n-for-small-organizations-faqs-how-to-file" rel="noopener">how to file</a>.</li>
+      <li>IRS, Form 990-N FAQs: <a href="https://www.irs.gov/charities-non-profits/annual-electronic-notice-form-990-n-for-small-organizations-faqs-when-to-file" rel="noopener">when to file</a> (prior years only through an approved e-file provider) and <a href="https://www.irs.gov/charities-non-profits/annual-electronic-notice-form-990-n-for-small-organizations-faqs-after-you-file" rel="noopener">after you file</a> (no confirmation email, no amendments, public search and the four-week delay).</li>
       <li>IRS, <a href="https://www.irs.gov/charities-non-profits/automatic-revocation-of-exemption" rel="noopener">Automatic revocation of exemption</a>: effective on the original due date of the third return (IRC section 6033(j)); effects of revocation.</li>
       <li>IRS, <a href="https://www.irs.gov/charities-non-profits/charitable-organizations/automatic-revocation-how-to-have-your-tax-exempt-status-reinstated" rel="noopener">Automatic revocation: how to have your tax-exempt status reinstated</a> (Rev. Proc. 2014-11).</li>
       <li>IRS, <a href="https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads" rel="noopener">Tax Exempt Organization Search bulk data downloads</a>: the e-Postcard file and the Automatic Revocation List, updated monthly.</li>
@@ -137,7 +150,7 @@
   // Due date to file by: the 15th, or the next business day when the 15th is a weekend or holiday.
   const by = p => p.fileBy === p.due ? long(p.due) : `${long(p.fileBy)} (the 15th is a weekend or holiday)`;
   const cache = {};
-  let meta = { epostcard_file_date: '2026-11-23', revocation_file_date: '2026-11-17' };
+  let meta = { epostcard_file_date: '2026-12-07', revocation_file_date: '2026-12-08' };
   const get = f => cache[f] || (cache[f] = fetch(DATA + f).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }));
 
   $('st').insertAdjacentHTML('beforeend', STATES.map(s => `<option>${s}</option>`).join(''));
@@ -188,6 +201,7 @@
     if (s.justDue) notes.push(`The return for the year ending ${long(s.next.end)} came due on ${long(s.next.due)}; a recent filing may not be in the IRS file yet.`);
     if (s.reinstated) notes.push(`The revocation list shows this EIN was revoked on ${long(s.reinstated.rev)} and reinstated as of ${long(s.reinstated.rein)}.`);
     if (s.oldRevocation) notes.push(`The revocation list shows a revocation on ${long(s.oldRevocation)}, before this group's latest e-Postcard. Check its current status in the IRS Tax Exempt Organization Search.`);
+    notes.push(`To see each e-Postcard this group has filed, search EIN ${einFmt(r.ein)} in the IRS Tax Exempt Organization Search.`);
     notes.push(`Based on IRS files dated ${long(meta.epostcard_file_date)} (e-Postcards) and ${long(meta.revocation_file_date)} (revocations). Groups that file Form 990 or 990-EZ instead won't show those filings here. Not tax advice.`);
     $('note').textContent = notes.join(' ');
   }
