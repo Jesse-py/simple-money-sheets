@@ -37,7 +37,7 @@
         <select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></div>
       <div><label for="profit">Net self-employment profit ($)</label><input id="profit" type="number" step="100" value="50000" inputmode="decimal"></div>
       <div><label for="wages">Your W-2 wages from a job ($)</label><input id="wages" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
-      <div><label for="status">Filing status (for the 0.9% Medicare surtax)</label>
+      <div><label for="status">Filing status</label>
         <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></div>
       <div id="spouseBox" class="hidden"><label for="spouseWages">Spouse's W-2 wages ($)</label><input id="spouseWages" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
     </div>
@@ -48,6 +48,10 @@
     <h2 style="margin-top:0">Your self-employment tax</h2>
     <div class="stats" id="stats"></div>
     <p id="summary"></p>
+    <h3>Add income tax: your total federal tax</h3>
+    <div class="table-scroll"><table id="total"></table></div>
+    <p id="totalNote"></p>
+    <p class="small muted">Federal only. Assumes the standard deduction, the 20% qualified business income deduction, and no other income, adjustments, or credits (a child tax credit, for example, would lower it). For payments already made, withholding, and due dates, use the <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
     <h3>Your Schedule SE, line by line</h3>
     <div class="table-scroll"><table id="breakdown"></table></div>
     <p class="small muted" id="lineNote">Line numbers are from the 2026 Schedule SE. Lines not shown (farm, church employee income, optional methods, Forms 4137 and 8919) are zero here.</p>
@@ -61,20 +65,20 @@
   </aside>
 
   <article>
-    <h2>Self-employment tax rates for 2026 and 2027</h2>
+    <h2>Self-employment tax rates for 2025, 2026 and 2027</h2>
     <p>The rate is <strong>15.3%</strong>: 12.4% for Social Security plus 2.9% for Medicare. It applies to 92.35% of your profit, so the tax works out to about 14.1% of profit until the Social Security part reaches its yearly cap.</p>
     <div class="table-scroll"><table id="rates">
-      <thead><tr><th></th><th class="num">2026</th><th class="num">2027</th></tr></thead>
+      <thead><tr><th></th><th class="num">2025</th><th class="num">2026</th><th class="num">2027</th></tr></thead>
       <tbody>
-        <tr><td>Social Security (12.4%) applies to earnings up to</td><td class="num">$184,500</td><td class="num">$192,300</td></tr>
-        <tr><td>Most Social Security tax you can owe</td><td class="num">$22,878</td><td class="num">$23,845</td></tr>
-        <tr><td>Profit where the Social Security part stops (no W-2 wages)</td><td class="num">$199,783</td><td class="num">$208,230</td></tr>
-        <tr><td>Medicare (2.9%)</td><td class="num">No cap</td><td class="num">No cap</td></tr>
-        <tr><td>Additional Medicare Tax (0.9%) starts above, single / joint</td><td class="num">$200,000 / $250,000</td><td class="num">$200,000 / $250,000</td></tr>
-        <tr><td>Tax starts once profit reaches</td><td class="num">$433.14</td><td class="num">$433.14</td></tr>
+        <tr><td>Social Security (12.4%) applies to earnings up to</td><td class="num">$176,100</td><td class="num">$184,500</td><td class="num">$192,300</td></tr>
+        <tr><td>Most Social Security tax you can owe</td><td class="num">$21,836</td><td class="num">$22,878</td><td class="num">$23,845</td></tr>
+        <tr><td>Profit where the Social Security part stops (no W-2 wages)</td><td class="num">$190,688</td><td class="num">$199,783</td><td class="num">$208,230</td></tr>
+        <tr><td>Medicare (2.9%)</td><td class="num">No cap</td><td class="num">No cap</td><td class="num">No cap</td></tr>
+        <tr><td>Additional Medicare Tax (0.9%) starts above, single / joint</td><td class="num">$200,000 / $250,000</td><td class="num">$200,000 / $250,000</td><td class="num">$200,000 / $250,000</td></tr>
+        <tr><td>Tax starts once profit reaches</td><td class="num">$433.14</td><td class="num">$433.14</td><td class="num">$433.14</td></tr>
       </tbody>
     </table></div>
-    <p class="small muted">The law sets a $400 floor on net earnings (92.35% of profit); $433.14 of profit is where you reach it. The 0.9% thresholds are set by law and aren't adjusted for inflation.</p>
+    <p class="small muted">The law sets a $400 floor on net earnings (92.35% of profit); $433.14 of profit is where you reach it. The 0.9% thresholds are set by law and aren't adjusted for inflation. The 2025 column is for 2025 returns that are late or being amended; the calculator covers 2026 and 2027.</p>
 
     <h2>How self-employment tax works</h2>
     <p>Employees split Social Security and Medicare tax with their employer: 7.65% comes out of the paycheck and the employer pays another 7.65%. When you work for yourself, you pay both halves. The IRS calculates it on Schedule SE in four steps:</p>
@@ -90,6 +94,23 @@
     <p>Your W-2 wages count toward the Social Security wage base first. Once wages plus self-employment earnings pass the base, the 12.4% stops; the 2.9% Medicare part never does. So if you earned $170,000 in wages in 2026, only the first $14,500 of your self-employment earnings would get the 12.4% Social Security tax. If your wages are already over the base, you pay just the 2.9% Medicare part on your business profit.</p>
 
     <p>Rather have the extra tax taken out of your paycheck than pay it quarterly? The <a href="../side-hustle-tax-calculator/">side hustle tax calculator</a> shows how much extra to withhold on a new Form W-4.</p>
+
+    <h2>Which deductions lower self-employment tax?</h2>
+    <p>Only business expenses. Self-employment tax starts from your net profit on Schedule C (line 31), so a deduction has to be a business expense on Schedule C to lower it. Deductions taken later on the return lower your income tax only.</p>
+    <div class="table-scroll"><table id="deductions">
+      <thead><tr><th>Deduction</th><th>Lowers self-employment tax?</th><th>Lowers income tax?</th><th>Where it goes (2026 forms)</th></tr></thead>
+      <tbody>
+        <tr><td>Business expenses: supplies, software, advertising, contract labor, the business share of your phone</td><td>Yes</td><td>Yes</td><td>Schedule C, Part II</td></tr>
+        <tr><td>Business driving (<a href="../mileage-deduction-calculator/">standard mileage rate</a> or actual costs)</td><td>Yes</td><td>Yes</td><td>Schedule C, line 9</td></tr>
+        <tr><td><a href="../home-office-deduction-calculator/">Home office</a></td><td>Yes</td><td>Yes</td><td>Schedule C, line 30</td></tr>
+        <tr><td>Half of your self-employment tax</td><td>No</td><td>Yes</td><td>Schedule 1, line 15</td></tr>
+        <tr><td>SEP, SIMPLE, or solo 401(k) contributions for yourself</td><td>No</td><td>Yes</td><td>Schedule 1, line 16</td></tr>
+        <tr><td>Self-employed health insurance</td><td>No</td><td>Yes</td><td>Schedule 1, line 17</td></tr>
+        <tr><td>Standard or itemized deduction</td><td>No</td><td>Yes</td><td>Form 1040</td></tr>
+        <tr><td>Qualified business income (QBI) deduction</td><td>No</td><td>Yes</td><td>Form 1040</td></tr>
+      </tbody>
+    </table></div>
+    <p>Below the wage base, each $1,000 of business expenses lowers self-employment tax by about <strong>$141</strong> (15.3% of 92.35%), and income tax by your tax bracket on top. With $50,000 of profit in 2026 and no other income, a single filer saves about $231 in total for each $1,000 of expenses. The calculator above works this out for your numbers. An expense only counts if it's ordinary and necessary for the business, and you need records to back it up.</p>
 
     <h2>Self-employment tax at common profit levels (2026)</h2>
     <div class="table-scroll"><table id="levels">
@@ -131,6 +152,8 @@
     <details><summary>When do I pay it?</summary><p>Self-employment tax is part of the total tax on your Form 1040, so you pay it through quarterly estimated tax payments during the year, then settle up when you file. See the <a href="../quarterly-estimated-tax-calculator/">estimated tax calculator</a> for the amounts and due dates.</p></details>
     <details><summary>Does a business loss give me a self-employment tax refund?</summary><p>No. A loss means no self-employment tax for that business, but it doesn't create a credit against it. If you have more than one business, profits and losses are combined first.</p></details>
     <details><summary>What is the self-employment tax rate for 2026?</summary><p>15.3% (12.4% Social Security plus 2.9% Medicare) of 92.35% of your profit. The 12.4% part stops once your wages and self-employment earnings reach $184,500 in 2026 ($192,300 in 2027); the 2.9% part has no cap. An extra 0.9% Medicare tax applies above $200,000 ($250,000 if married filing jointly).</p></details>
+    <details><summary>What was the Social Security wage base for 2025?</summary><p>$176,100. For a 2025 return, the 12.4% Social Security part applied to wages plus self-employment earnings up to $176,100 (2025 Schedule SE, line 7), which is about $190,688 of profit with no W-2 wages. The 2.9% Medicare part had no cap, as in every year.</p></details>
+    <details><summary>How much tax will I pay in total as a self-employed person?</summary><p>Self-employment tax (about 14.1% of profit) plus federal income tax on the same profit, after the standard deduction, half of the self-employment tax, and the 20% qualified business income deduction. A single filer with $50,000 of profit and no other income in 2026 owes about $9,732 in total, 19.5% of profit: $7,065 of self-employment tax and $2,667 of income tax. The calculator above shows your total; state income tax comes on top in most states.</p></details>
     <details><summary>Do I owe self-employment tax on 1099-NEC or 1099-K income?</summary><p>On the profit, yes, if it comes from your own business or freelance work. The tax isn't figured on the 1099 total: subtract your business expenses on Schedule C first, and the 92.35% and $400 rules apply to what's left. Selling your own used things for less than you paid isn't self-employment income, even if it shows up on a 1099-K.</p></details>
     <details><summary>Does this calculator store my data?</summary><p>No. Everything is calculated in your browser, and nothing you type is sent anywhere.</p></details>
 
@@ -138,6 +161,8 @@
     <ul class="small">
       <li>Self-employment tax rates, the 92.35% factor, the $400 threshold, line numbers, and the 2026 Social Security wage base ($184,500): <a href="https://www.irs.gov/pub/irs-pdf/f1040sse.pdf">IRS Schedule SE (Form 1040) 2026</a> and <a href="https://www.irs.gov/pub/irs-pdf/f1040es.pdf">Form 1040-ES (2026)</a>, Self-Employment Tax and Deduction Worksheet.</li>
       <li>More than one business, joint returns, and line 8a: <a href="https://www.irs.gov/instructions/i1040sse">Instructions for Schedule SE (2026)</a>.</li>
+      <li>2025 Social Security wage base ($176,100): <a href="https://www.irs.gov/pub/irs-prior/f1040sse--2025.pdf">IRS Schedule SE (Form 1040) 2025</a>, line 7.</li>
+      <li>Where deductions go (Schedule C lines 9, 30, 31; Schedule 1 lines 15-17): <a href="https://www.irs.gov/pub/irs-pdf/f1040sc.pdf">Schedule C (2026)</a> and <a href="https://www.irs.gov/pub/irs-pdf/f1040s1.pdf">Schedule 1 (2026)</a>. Income tax brackets, standard deduction, and QBI thresholds: <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32</a> (2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Rev. Proc. 2026-35</a> (2027).</li>
       <li>2027 Social Security wage base ($192,300): <a href="https://www.ssa.gov/news/en/cola/factsheets/2027.html">SSA 2027 COLA fact sheet</a>.</li>
       <li>Additional Medicare Tax (0.9% over $200,000 single and head of household, $250,000 joint, $125,000 separate): <a href="https://www.irs.gov/forms-pubs/about-form-8959">IRS Form 8959</a>.</li>
       <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">IRS: Self-Employment Tax (Social Security and Medicare Taxes)</a>.</li>
@@ -187,6 +212,27 @@
       else if (wages + se.earnings > base) summary += ` Only ${money(base - wages)} of your self-employment earnings get the 12.4% Social Security tax, because wages plus earnings pass the ${year} wage base of ${money(base)}.`;
     }
     $('summary').textContent = summary;
+
+    const est = E.estimate({ year, status, profit, wages, spouseWages });
+    const jobs = wages + spouseWages;
+    let t = row('Self-employment tax (above)', money(se.tax)) +
+      row(`Income tax on ${jobs > 0 ? 'profit and wages' : 'profit'}, after the ${money(est.stdDed)} standard deduction, half of self-employment tax, and a ${money(est.qbi)} QBI deduction`, money(est.afterCredits));
+    if (est.addlMedicare > 0.005) t += row('Additional Medicare Tax (Form 8959)', money(est.addlMedicare));
+    t += row('Total federal tax', money(est.totalTax), true);
+    $('total').innerHTML = '<tbody>' + t + '</tbody>';
+    let note;
+    if (profit <= 0) note = 'With no profit, the business adds no federal tax.';
+    else {
+      const biz = est.setAside * profit, pct = (est.setAside * 100).toFixed(1);
+      note = jobs > 0
+        ? `Your business adds about ${money(biz)} to the tax on your wages, ${pct}% of profit; paycheck withholding normally covers the wage part. Set aside about ${money(biz / 4)} a quarter for the business.`
+        : `That's ${pct}% of your profit. Set aside about ${Math.ceil(est.setAside * 100)}% of every payment you receive, or ${money(est.totalTax / 4)} a quarter.`;
+      if (profit > 1000) {
+        const less = E.estimate({ year, status, profit: profit - 1000, wages, spouseWages });
+        note += ` Another $1,000 of business expenses would cut the total by about ${money(est.totalTax - less.totalTax)}, ${money(se.tax - less.se.tax)} of it self-employment tax.`;
+      }
+    }
+    $('totalNote').textContent = note;
 
     const room = Math.max(0, base - wages);
     let lines = row('Line 2: Net profit (Schedule C line 31, K-1 box 14 code A)', money(profit, 2)) +
