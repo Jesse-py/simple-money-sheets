@@ -41,10 +41,15 @@
     </div>
     <h2>W-2 job offer</h2>
     <div class="fields">
-      <div><label for="salary">Annual salary ($)</label><input id="salary" type="number" min="0" step="1000" value="80000" inputmode="decimal"></div>
+      <div><label for="w2unit">Paid by</label>
+        <select id="w2unit"><option value="year">Salary (per year)</option><option value="hour">The hour</option></select></div>
+      <div id="salaryBox"><label for="salary">Annual salary ($)</label><input id="salary" type="number" min="0" step="1000" value="80000" inputmode="decimal"></div>
+      <div id="w2RateBox" class="hidden"><label for="w2rate">Hourly wage ($)</label><input id="w2rate" type="number" min="0" step="0.5" value="40" inputmode="decimal"></div>
+      <div id="w2HoursBox" class="hidden"><label for="w2hours">Paid hours per week</label><input id="w2hours" type="number" min="0" max="100" step="0.5" value="40" inputmode="decimal"></div>
+      <div id="w2WeeksBox" class="hidden"><label for="w2weeks">Paid weeks per year</label><input id="w2weeks" type="number" min="0" max="52" step="1" value="52" inputmode="decimal"></div>
       <div><label for="benefits">Employer benefits you'd give up ($/year)</label><input id="benefits" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
     </div>
-    <p class="small muted">Benefits: what the employer pays toward your health insurance, a 401(k) match, and similar. Leave it at 0 to compare cash only. Paid holidays and vacation are already in the salary, so count them on the contract side as weeks you can't bill.</p>
+    <p class="small muted">Benefits: what the employer pays toward your health insurance, a 401(k) match, and similar. Leave it at 0 to compare cash only. Paid holidays and vacation are already in the salary, so count them on the contract side as weeks you can't bill. Paid hourly? Use 52 paid weeks if holidays and vacation are paid, fewer if they aren't.</p>
     <h2>1099 contract offer</h2>
     <div class="fields">
       <div><label for="unit">Paid per</label>
@@ -106,6 +111,22 @@
     </ul>
     <p>Not modeled here: a solo 401(k) or SEP-IRA, which can shelter much more 1099 income than an employee 401(k); an S corporation; the self-employed health insurance deduction; and state tax in each state you work in. For those, ask a tax professional.</p>
 
+    <h2 id="hourly">W-2 hourly wage to 1099 rate (2026)</h2>
+    <p>The 1099 hourly rate that leaves a single filer with the same federal after-tax pay as a W-2 wage of 40 paid hours a week, all 52 weeks. The first column bills the same 2,080 hours and counts tax only. The second bills 1,920 hours (four weeks a year unbilled, about the holidays and vacation a job would pay for) and pays $3,000 a year of expenses. The third also makes up for $7,000 a year of employer health coverage and retirement match.</p>
+    <div class="table-scroll"><table id="hourlyTable">
+      <thead><tr><th>W-2 wage</th><th class="num">Tax only</th><th class="num">+ 4 unbilled weeks, $3,000 expenses</th><th class="num">+ $7,000 benefits</th></tr></thead>
+      <tbody>
+        <tr><td>$20/hr</td><td class="num">$21.13</td><td class="num">$24.45</td><td class="num">$29.19</td></tr>
+        <tr><td>$25/hr</td><td class="num">$26.35</td><td class="num">$30.10</td><td class="num">$34.84</td></tr>
+        <tr><td>$30/hr</td><td class="num">$31.57</td><td class="num">$35.76</td><td class="num">$40.50</td></tr>
+        <tr><td>$40/hr</td><td class="num">$40.97</td><td class="num">$45.95</td><td class="num">$51.19</td></tr>
+        <tr><td>$50/hr</td><td class="num">$51.09</td><td class="num">$56.91</td><td class="num">$62.16</td></tr>
+        <tr><td>$75/hr</td><td class="num">$75.92</td><td class="num">$83.81</td><td class="num">$89.15</td></tr>
+        <tr><td>$100/hr</td><td class="num">$101.21</td><td class="num">$111.21</td><td class="num">$115.88</td></tr>
+      </tbody>
+    </table></div>
+    <p>So a $30-an-hour W-2 job is matched by about $31.57 on a 1099 for tax alone, but closer to $40.50 once unpaid time off, expenses, and benefits are counted: 35% more. The gap is widest in percent at lower wages, because benefits and expenses are a bigger share of the pay. To convert your own wage, choose "The hour" under the W-2 offer above; the break-even rate is the 1099 rate you'd need.</p>
+
     <h2>Contract pay needed to match a salary (2026)</h2>
     <p>The yearly 1099 pay that leaves you with the same federal after-tax income as each salary, with no business expenses and no benefits counted. Divide by the hours you expect to bill to get an hourly rate.</p>
     <div class="table-scroll"><table id="levels">
@@ -133,6 +154,7 @@
 
     <h2>FAQ</h2>
     <details><summary>How much more should a 1099 contractor charge than a W-2 employee?</summary><p>For federal tax alone, only about 1 to 7% more pay (see the table), because the half-SE-tax and 20% QBI deductions offset much of the extra Social Security and Medicare tax. Once you add unpaid time off, benefits, and expenses, contractors often need 20 to 40% more than the salary's hourly equivalent, but it depends on your numbers. Put them in the calculator.</p></details>
+    <details><summary>How do I convert a W-2 hourly rate to a 1099 rate?</summary><p>Choose "The hour" under the W-2 offer, enter the wage and paid hours, then enter the hours you expect to bill as a contractor. The break-even rate is the 1099 rate that leaves you the same after federal tax. For a single filer in 2026, a $25 W-2 wage needs about $26.35 for tax alone and about $34.84 once four unbilled weeks, $3,000 of expenses, and $7,000 of benefits are counted (see <a href="#hourly">the table</a>).</p></details>
     <details><summary>Is a $50/hour 1099 job the same as $50/hour W-2?</summary><p>No. At the same hourly rate the contractor pays the employer's 7.65% share of Social Security and Medicare on top of their own (less the deductions above), isn't paid for time off, and gets no benefits.</p></details>
     <details><summary>How do I compare a locum tenens rate with a W-2 salary?</summary><p>Choose "Day or shift", enter the shift rate and your average shifts a week, tick the specified-service box, and put the employer's benefits in the benefits box. At a $300,000 salary (single, 2026) and 168 shifts a year, the cash break-even is about $1,911 a shift, and about $2,248 once $35,000 of benefits is counted (see <a href="#locum">the example</a>).</p></details>
     <details><summary>Does the calculator include the 0.9% Additional Medicare Tax?</summary><p>Yes. It applies to wages and self-employment earnings over $200,000 (single and head of household), $250,000 (married filing jointly), or $125,000 (married filing separately), and it's counted in the Social Security and Medicare line.</p></details>
@@ -147,7 +169,7 @@
       <li>Specified service trades (health includes physicians, nurses, and similar professionals) and the QBI phase-out: <a href="https://www.irs.gov/instructions/i8995a">IRS Instructions for Form 8995-A</a>; 2026 thresholds in Rev. Proc. 2025-32.</li>
       <li>Who counts as a contractor: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee">IRS: Independent contractor (self-employed) or employee?</a></li>
     </ul>
-    <p class="small muted">Last checked November 26, 2026. For education and planning only, not tax advice.</p>
+    <p class="small muted">Last checked December 13, 2026. For education and planning only, not tax advice.</p>
 
     <h2>Related calculators</h2>
     <p>Keeping the job and adding contract work on the side? The <a href="../side-hustle-tax-calculator/">side hustle tax calculator</a> shows the extra tax and the W-4 withholding that covers it. See just the Social Security and Medicare part with the <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>. Driving your own car for contract work? The <a href="../mileage-deduction-calculator/">mileage deduction calculator</a> shows what your business miles are worth at the 2026 rates, and the <a href="../home-office-deduction-calculator/">home office deduction calculator</a> compares the simplified and regular methods if you work from a room at home. Income varies month to month as a contractor; the <a href="../budget-calculator/">50/30/20 budget calculator</a> and <a href="../savings-goal-calculator/">savings goal calculator</a> help you plan a buffer.</p>
@@ -172,9 +194,13 @@
   function render() {
     const status = $('status').value;
     $('spouseBox').classList.toggle('hidden', status !== 'mfj');
+    const hourly = $('w2unit').value === 'hour';
+    ['w2RateBox', 'w2HoursBox', 'w2WeeksBox'].forEach(id => $(id).classList.toggle('hidden', !hourly));
+    $('salaryBox').classList.toggle('hidden', hourly);
+    const w2Weeks = Math.min(52, pos('w2weeks'));
     const inp = {
       year: Number($('year').value), status, spouseWages: status === 'mfj' ? pos('spouseWages') : 0,
-      salary: pos('salary'), benefits: pos('benefits'),
+      salary: hourly ? pos('w2rate') * pos('w2hours') * w2Weeks : pos('salary'), benefits: pos('benefits'),
       rate: pos('rate'), hours: pos('hours'), weeks: Math.min(52, pos('weeks')), expenses: pos('expenses'),
       sstb: $('sstb').checked,
     };
@@ -192,11 +218,16 @@
     let s;
     if (inp.hours * inp.weeks === 0) s = `Enter billable ${units} and weeks to compare the contract.`;
     else {
-      s = `The contract pays ${money(c.gross)} a year (${inp.hours} ${units} x ${inp.weeks} weeks x ${money(inp.rate, 2)}). `;
+      s = hourly ? `The W-2 job pays ${money(w.gross)} a year (${pos('w2hours')} hours x ${w2Weeks} weeks x ${money(pos('w2rate'), 2)}). ` : '';
+      s += `The contract pays ${money(c.gross)} a year (${inp.hours} ${units} x ${inp.weeks} weeks x ${money(inp.rate, 2)}). `;
       s += diff >= 0
         ? `After federal tax${inp.expenses ? ' and expenses' : ''}, it leaves you ${money(diff)} more than the salary${inp.benefits ? ' and benefits' : ''}.`
         : `After federal tax${inp.expenses ? ' and expenses' : ''}, it leaves you ${money(-diff)} less than the salary${inp.benefits ? ' and benefits' : ''}.`;
       if (r.breakEvenRate !== null) s += ` To match the W-2 offer at ${+(inp.hours * inp.weeks).toFixed(2)} billable ${units} a year, you'd need ${money(r.breakEvenRate, 2)} ${perWord} (${money(r.breakEvenGross)} a year).`;
+      if (r.breakEvenRate !== null && hourly && !shift && pos('w2rate') > 0) {
+        const pct = Math.round((r.breakEvenRate / pos('w2rate') - 1) * 100);
+        s += ` That's ${Math.abs(pct)}% ${pct >= 0 ? 'more' : 'less'} than the W-2 wage.`;
+      }
     }
     $('summary').textContent = s;
 
@@ -213,7 +244,7 @@
   }
   document.querySelectorAll('input, select').forEach(el => el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', render));
   $('loadLocum').addEventListener('click', () => {
-    const v = { year: '2026', status: 'single', salary: 300000, benefits: 35000, unit: 'shift', rate: 2000, hours: 3.5, weeks: 48, expenses: 6000 };
+    const v = { year: '2026', status: 'single', w2unit: 'year', salary: 300000, benefits: 35000, unit: 'shift', rate: 2000, hours: 3.5, weeks: 48, expenses: 6000 };
     for (const k in v) $(k).value = v[k];
     $('sstb').checked = true;
     render();
