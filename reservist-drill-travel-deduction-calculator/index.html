@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservist Drill Travel Deduction Calculator (2026 Form 2106)</title>
+<meta name="description" content="Guard and Reserve drill travel over 100 miles: mileage at both 2026 rates, lodging and meals up to federal per diem, 50% meals, and the Form 2106 lines.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/reservist-drill-travel-deduction-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Reservist Drill Travel Deduction Calculator (2026 Form 2106)">
+<meta property="og:description" content="Guard and Reserve drill travel over 100 miles: mileage at both 2026 rates, lodging and meals up to federal per diem, 50% meals, and the Form 2106 lines.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/reservist-drill-travel-deduction-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Reservist Drill Travel Deduction Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/reservist-drill-travel-deduction-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Reservist Drill Travel Deduction Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .trip { border: 1px solid #d5dde5; border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; min-width: 0; }
+  .trip legend { font-weight: 600; padding: 0 4px; }
+  .trip .rm { margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Reservist Drill Travel Deduction Calculator (2026 Form 2106)</h1>
+  <p class="lede">If you're in the Guard or Reserve and you travel more than 100 miles from home for drill or annual training, you can deduct the travel you paid for yourself, even if you don't itemize. The deduction is capped at the rates federal employees get: the IRS mileage rate for your car and the federal per diem rate for lodging and meals. Enter each trip to get the amount for Schedule 1 line 12 and the Form 2106 lines behind it.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">Your trips</h2>
+    <p class="small muted">One entry per trip: a drill weekend, annual training, a school. Trips of 100 miles or less from home don't count (see below), so you can leave them out. Dates must be in 2025 or 2026; each trip in one year.</p>
+    <div id="trips"></div>
+    <p><button class="btn ghost" id="add" type="button">Add a trip</button></p>
+    <div class="fields">
+      <div><label for="meals">Meals</label><select id="meals"><option value="standard">Standard meal allowance (federal M&amp;IE rate, no receipts)</option><option value="actual">What I actually spent (receipts)</option></select></div>
+      <div><label for="reimb">Travel pay or reimbursement you got for these trips, not in W-2 box 1 ($)</label><input id="reimb" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <p class="small muted">Leave out lodging and meals the unit gave you for free: you can only deduct what you paid. If the unit fed you, use "what I actually spent".</p>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter your trips, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <div id="per"></div>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Log every trip as it happens</h3>
+    <p>The <strong>Drill Travel Log</strong> for Excel keeps one row per trip through the year: dates, orders, one-way distance, miles, lodging, meals, parking and tolls, and what the unit paid back. It applies the 100-mile test, the right mileage rate for each date and the per diem caps for you, and totals the Form 2106 lines at year end, with a filled-in sample.</p>
+    <p><a class="btn" data-product="drillTravelLog" data-goatcounter-click="buy-drill-travel-log">Get the log (<span data-price>$6</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <article>
+    <h2>Who can take this deduction</h2>
+    <p>Members of a reserve component of the Armed Forces: the Army, Navy, Marine Corps, Air Force or Coast Guard Reserve, the Army National Guard of the United States, the Air National Guard of the United States, and the Reserve Corps of the Public Health Service (Instructions for Form 2106). The law treats you as traveling for work whenever you're away from home for reserve service (26 U.S.C. 162(p)), and lets you subtract the cost from income on Schedule 1 instead of itemizing (26 U.S.C. 62(a)(2)(E)).</p>
+    <p>The catch is the distance. Only travel that takes you <strong>more than 100 miles from home</strong> counts. If drill is 100 miles away or less, the cost isn't deductible on your federal return at all: other employee expenses were itemized deductions, and the 2025 tax law ended those for good. This calculator measures the 100 miles one way, from your home to where you report, as most guides do; the law doesn't say how to measure it, so if you're close to 100, keep a map printout of the route.</p>
+
+    <h2>The caps: federal travel rates</h2>
+    <p>The deduction is limited to the regular federal per diem rate for lodging, meals and incidental expenses, plus the standard mileage rate for your car, plus parking, ferry fees and tolls (Instructions for Form 2106, line 10). This calculator applies each cap the way a federal traveler is paid:</p>
+    <ul>
+      <li><strong>Car:</strong> miles you drove times the IRS rate. For 2026 the rate changed mid-year: 72.5 cents a mile through June 30 and 76 cents from July 1 (Form 2106 line 22). The calculator uses the rate on the day you leave for half the miles and the rate on the day you return for the other half. For 2025 it's 70 cents.</li>
+      <li><strong>Lodging:</strong> what you paid, up to the federal lodging rate for each night. Above it, the extra isn't deductible.</li>
+      <li><strong>Meals:</strong> only on trips with an overnight stay. Either the federal M&amp;IE rate for each day, or what you spent up to that rate. The day you leave and the day you return count at 3/4 of the rate (IRS Pub. 463). Then only <strong>50%</strong> of the meals amount is deductible (Form 2106 line 9).</li>
+      <li><strong>Plane, train, bus or rental car:</strong> what you paid. <strong>Parking, ferry fees and tolls:</strong> what you paid, on top of the mileage rate.</li>
+    </ul>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Federal standard rate (most of the U.S.)</th><th>Lodging, per night</th><th>Meals and incidentals (M&amp;IE), per day</th><th>First and last day (3/4)</th></tr></thead>
+      <tbody>
+        <tr><td>Oct. 1, 2024 - Sept. 30, 2025</td><td>$110</td><td>$68</td><td>$51</td></tr>
+        <tr><td>Oct. 1, 2025 - Sept. 30, 2026</td><td>$110</td><td>$68</td><td>$51</td></tr>
+        <tr><td>From Oct. 1, 2026</td><td>$113</td><td>$68</td><td>$51</td></tr>
+      </tbody>
+    </table></div>
+    <p>Many cities and counties have higher rates. Look up the place where you stayed on <a href="https://www.gsa.gov/travel/plan-a-trip/per-diem-rates" rel="noopener">GSA's per diem page</a> (pick the fiscal year: October to September) and enter its lodging and M&amp;IE rates under "Not the standard rate?" on that trip. Higher-cost areas use M&amp;IE rates of $74, $80, $86 or $92. Outside the lower 48 states the rates come from the Defense Department and State Department instead.</p>
+
+    <h2>Where it goes on your return</h2>
+    <p>Fill out <a href="https://www.irs.gov/forms-pubs/about-form-2106" rel="noopener">Form 2106</a> (the 2026 form is the one for reservists, performing artists, fee-basis officials and employees with impairment-related expenses) and enter its line 10 on <strong>Schedule 1 (Form 1040), line 12</strong>. Attach Form 2106 to your return. The results above follow the form:</p>
+    <ul>
+      <li>Line 1: car expense (Part II, line 22: business miles times the rates).</li>
+      <li>Line 2: parking and tolls on trips with no overnight stay. Line 3: lodging, fares, and parking and tolls on overnight trips. Line 5: meals.</li>
+      <li>Line 7: reimbursements not included in W-2 box 1, split between meals and everything else by the form's worksheet. If what you got back for non-meal costs is more than those costs, the extra is income on Form 1040 line 1a.</li>
+      <li>Line 9: everything except meals, plus 50% of meals. Line 10: the total.</li>
+    </ul>
+    <p>Most tax software asks for these amounts on a "military reservist travel" or Form 2106 screen.</p>
+
+    <h2>Worked example (from IRS Pub. 3)</h2>
+    <p>In the IRS Armed Forces' Tax Guide (2025), a reservist travels to a training site 220 miles from home and pays for the meals and lodging. The reservist drives 440 miles round trip at 70 cents (<strong>$308</strong>), spends $300 on meals (50% = <strong>$150</strong>) and $1,000 on lodging. The deduction is $308 + $150 + $1,000 = <strong>$1,458</strong>, assuming the lodging and meals are within the per diem caps for the stay (for a 14-day stay at the standard rate the caps would be $1,430 for 13 nights and $918 for meals). The automated checks for this page include that example.</p>
+    <p>The "Load the example" button shows a 2026 case: three drill weekends 180 miles from home, in March, August and October, with one motel night each ($95, $120 and $115). The car comes to $261.00 in March at 72.5 cents and $273.60 each in August and October at 76 cents. Lodging counts as $95 + $110 + $113 = $318 (the August and October motels were $10 and $2 over the cap). Meals: two 3/4 days per weekend, $102 each, $306 in all, half of it deductible. Schedule 1 line 12: <strong>$1,279.20</strong>.</p>
+
+    <h2>Records to keep</h2>
+    <p>Keep your orders or drill schedule showing the dates, a record of the miles (start and end odometer, or the route), lodging receipts, and receipts for fares, parking and tolls. With the standard meal allowance you don't need meal receipts, but you still need the dates and place of each trip (Instructions for Form 2106, line 5). Keep any travel voucher or reimbursement statement too.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Does annual training count?</strong> Yes. Any travel in connection with your reserve service counts if it takes you more than 100 miles from home: drill, annual training, schools.</p>
+    <p><strong>My hotel cost more than the per diem rate. Can I deduct all of it?</strong> No. Only up to the federal lodging rate for that place and night counts on Schedule 1, and the extra has nowhere else to go on a federal return.</p>
+    <p><strong>Can I deduct my actual car costs instead of mileage?</strong> The cap for a car is the standard mileage rate, so this calculator uses it.</p>
+    <p><strong>A same-day trip over 100 miles?</strong> The miles, parking and tolls count. Meals don't: meals only count when you stay overnight.</p>
+    <p><strong>What about state taxes?</strong> This is federal only. Some states let you deduct reserve travel your federal return can't take, including trips under 100 miles; check your state's instructions.</p>
+    <p><strong>What doesn't this cover?</strong> Uniform costs, trips outside the lower 48 states (enter the DoD or State Department rates yourself if you want to use it for them), actual car expenses, and active-duty moves. It isn't tax advice.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/62" rel="noopener">62(a)(2)(E)</a> (the deduction, the 100-mile rule and the federal-rate cap) and <a href="https://www.law.cornell.edu/uscode/text/26/162" rel="noopener">162(p)</a> (reservists treated as away from home).</li>
+      <li>IRS <a href="https://www.irs.gov/forms-pubs/about-form-2106" rel="noopener">Form 2106 (2026) and its instructions</a>: who may use it, lines 1-10, the line 10 reservist limit, the reimbursement allocation worksheet, line 22 mileage rates.</li>
+      <li>IRS <a href="https://www.irs.gov/publications/p463" rel="noopener">Publication 463</a> (travel, 3/4 M&amp;IE on travel days, no adjustment under 100 miles) and <a href="https://www.irs.gov/publications/p3" rel="noopener">Publication 3</a> (Armed Forces' Tax Guide, the $1,458 example).</li>
+      <li>IRS <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="noopener">standard mileage rates</a>: 70 cents for 2025; 72.5 cents January 1 - June 30, 2026 (IR-2025-128) and 76 cents July 1 - December 31, 2026 (IR-2026-29).</li>
+      <li>GSA <a href="https://www.gsa.gov/travel/plan-a-trip/per-diem-rates" rel="noopener">per diem rates</a>: standard CONUS lodging and M&amp;IE for fiscal years 2025, 2026 and 2027, and the M&amp;IE tiers.</li>
+    </ul>
+    <p class="small muted">Checked against the law, the 2026 Form 2106 and its instructions, IRS publications and GSA rates on December 12, 2026. Federal rules only; not tax advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../budget-calculator/">budget calculator</a>, <a href="../savings-goal-calculator/">savings goal calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/drill-travel-engine.js"></script>
+<script>
+(function () {
+  const E = window.DrillTravelEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const FIELDS = [
+    ['start', 'First day (you leave home)', 'date'], ['end', 'Last day (you get home)', 'date'],
+    ['oneWay', 'Miles from home to the duty location, one way', 'e.g. 180'], ['miles', 'Miles you drove for the trip (blank = 2 x one way; 0 if you flew)', 'blank = round trip'],
+    ['lodging', 'Lodging you paid ($)', '0'], ['mealsPaid', 'Meals you paid ($)', 'only with receipts'],
+    ['fares', 'Plane, train, bus or rental car ($)', '0'], ['parking', 'Parking, ferry fees and tolls ($)', '0'],
+  ];
+  let count = 0;
+
+  function addTrip(v) {
+    count++;
+    const i = count, f = document.createElement('fieldset');
+    f.className = 'trip';
+    f.dataset.trip = i;
+    f.innerHTML = `<legend>Trip</legend><div class="fields">` +
+      FIELDS.map(([k, label, ph]) => `<div><label for="${k}${i}">${label}</label><input id="${k}${i}" ${ph === 'date' ? 'type="date"' : `inputmode="decimal" autocomplete="off" placeholder="${ph}"`}></div>`).join('') +
+      `</div><details><summary class="small" style="cursor:pointer">Not the standard rate? Enter the GSA rates for where you stayed</summary><div class="fields">` +
+      `<div><label for="lrate${i}">Lodging rate per night ($)</label><input id="lrate${i}" inputmode="decimal" autocomplete="off" placeholder="blank = $110 / $113 standard"></div>` +
+      `<div><label for="mrate${i}">M&amp;IE rate per day ($)</label><input id="mrate${i}" inputmode="decimal" autocomplete="off" placeholder="blank = $68 standard"></div></div></details>` +
+      `<button type="button" class="btn ghost rm" data-rm="${i}">Remove this trip</button>`;
+    $('trips').appendChild(f);
+    f.querySelector('[data-rm]').addEventListener('click', () => { f.remove(); legends(); });
+    f.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+    if (v) for (const [k, val] of Object.entries(v)) $(k + i).value = val;
+    legends();
+  }
+  function legends() {
+    const all = document.querySelectorAll('.trip');
+    all.forEach((f, n) => { f.querySelector('legend').textContent = 'Trip ' + (n + 1); f.querySelector('[data-rm]').hidden = all.length === 1; });
+  }
+  function clear() { for (const id of ['stats', 'lines', 'per', 'tips']) $(id).innerHTML = ''; $('note').textContent = ''; }
+  // Blank = 0 (or null when blank means "default"); NaN = not a number.
+  function amount(id, blankNull) { const raw = $(id).value.trim(); return raw === '' ? (blankNull ? null : 0) : E.num(raw); }
+  function fail(text, el) { clear(); $('msg').textContent = text; if (el) el.focus(); }
+
+  function go() {
+    clear();
+    const method = $('meals').value, trips = [];
+    const sets = [...document.querySelectorAll('.trip')];
+    for (let n = 0; n < sets.length; n++) {
+      const i = sets[n].dataset.trip, label = 'Trip ' + (n + 1);
+      const t = { start: $('start' + i).value, end: $('end' + i).value, meals: method };
+      if (!t.start || !t.end || Number.isNaN(E.parse(t.start)) || Number.isNaN(E.parse(t.end))) return fail(`${label}: enter the first and last day.`, $((t.start ? 'end' : 'start') + i));
+      if (t.end < t.start) return fail(`${label}: the last day is before the first day.`, $('end' + i));
+      const y = Number(t.start.slice(0, 4));
+      if (t.end.slice(0, 4) !== t.start.slice(0, 4)) return fail(`${label}: split a trip that crosses December 31 into two, one for each tax year.`, $('end' + i));
+      if (!E.YEARS.includes(y)) return fail(`${label}: this calculator has rates for ${E.YEARS.join(' and ')} only.`, $('start' + i));
+      const vals = { oneWay: amount('oneWay' + i), miles: amount('miles' + i, true), lodgingPaid: amount('lodging' + i), mealsPaid: amount('mealsPaid' + i), fares: amount('fares' + i), parking: amount('parking' + i), lodgingRate: amount('lrate' + i, true), mieRate: amount('mrate' + i, true) };
+      for (const [k, v] of Object.entries(vals)) if (Number.isNaN(v)) return fail(`${label}: enter each amount as a number, or leave it blank.`, $(({ lodgingPaid: 'lodging', lodgingRate: 'lrate', mieRate: 'mrate' }[k] || k) + i));
+      if (!vals.oneWay) return fail(`${label}: enter how far the duty location is from home, one way.`, $('oneWay' + i));
+      trips.push(Object.assign(t, vals));
+    }
+    if (!trips.length) return fail('Add a trip first.');
+    const years = [...new Set(trips.map(t => t.start.slice(0, 4)))];
+    if (years.length > 1) return fail(`These trips are in ${years.join(' and ')}. Each tax return covers one year: calculate each year separately.`);
+    const R = amount('reimb');
+    if (Number.isNaN(R)) return fail('Enter the reimbursement as a number, or leave it blank.', $('reimb'));
+    const F = E.form(trips, R);
+    const year = years[0];
+
+    $('msg').textContent = F.eligibleTrips === 0
+      ? `None of these trips is more than 100 miles from home, so there's no federal deduction for them.`
+      : `${year} Schedule 1, line 12: ${money(F.l10)} from ${F.eligibleTrips} trip${F.eligibleTrips === 1 ? '' : 's'} more than 100 miles from home.`;
+    $('stats').innerHTML = [
+      stat('Deduction (Form 2106 line 10)', money(F.l10), F.l10 > 0),
+      stat('Car (line 1)', money(F.l1)),
+      stat('Meals counted (50%)', money(F.l9B)),
+    ].join('');
+    const L = [
+      ['1 Vehicle expense (Part II line 22)', money(F.l1), ''],
+      ['2 Parking and tolls, no overnight stay', money(F.l2), ''],
+      ['3 Lodging, fares, overnight parking and tolls', money(F.l3), ''],
+      ['5 Meals', '', money(F.l5)],
+      ['6 Total expenses', money(F.l6A), money(F.l6B)],
+      ['7 Reimbursements (not in W-2 box 1)', money(F.l7A), money(F.l7B)],
+      ['8 Line 6 minus line 7', money(F.l8A), money(F.l8B)],
+      ['9 Column A, and 50% of meals', money(F.l9A), money(F.l9B)],
+      ['10 Total: Schedule 1 line 12', money(F.l10), ''],
+    ];
+    $('lines').innerHTML = '<h3>Form 2106, Part I</h3><div class="table-scroll"><table><thead><tr><th>Line</th><th>A: other than meals</th><th>B: meals</th></tr></thead><tbody>' +
+      L.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('') + '</tbody></table></div>';
+    $('per').innerHTML = '<h3>Each trip</h3><div class="table-scroll"><table><thead><tr><th>Trip</th><th>Dates</th><th>Car</th><th>Lodging counted</th><th>Meals before 50%</th><th>Fares, parking, tolls</th></tr></thead><tbody>' +
+      F.trips.map((t, n) => `<tr><td>${n + 1}</td><td>${trips[n].start} to ${trips[n].end}</td>` + (t.eligible
+        ? `<td>${money(t.vehicle)} (${t.miles.toLocaleString('en-US')} mi${t.rateOut === t.rateBack ? ` at ${t.rateOut} cents` : ` at ${t.rateOut} / ${t.rateBack} cents`})</td><td>${money(t.lodging)}${t.lodgingOver > 0 ? ` (${money(t.lodgingOver)} over the cap)` : ''}</td><td>${money(t.meals)}</td><td>${money(t.fares + t.parking)}</td>`
+        : `<td colspan="4">Not counted: ${t.oneWay} miles is not more than 100 miles from home</td>`) + '</tr>').join('') + '</tbody></table></div>';
+
+    const tips = [];
+    if (F.skipped) tips.push(`${F.skipped} trip${F.skipped === 1 ? ' is' : 's are'} 100 miles or less from home and ${F.skipped === 1 ? 'isn\'t' : 'aren\'t'} deductible federally. Your state may differ.`);
+    if (F.lodgingOver > 0) tips.push(`${money(F.lodgingOver)} of lodging is above the federal lodging rate and isn't deductible. If you stayed in a higher-rate city, enter its GSA rate under "Not the standard rate?".`);
+    if (F.mealsOver > 0) tips.push(`${money(F.mealsOver)} of meals is above the M&IE rate for those days and isn't counted.`);
+    if (F.excessIncome > 0) tips.push(`Your reimbursement for non-meal costs is ${money(F.excessIncome)} more than those costs. Form 2106 says to report that excess as income on Form 1040, line 1a.`);
+    if (F.l10 > 0) tips.push('Attach Form 2106 to your return and keep your orders, mileage record and receipts.');
+    if (F.trips.some(t => t.eligible && t.nights === 0)) tips.push('Same-day trips: miles, parking and tolls count, but meals don\'t (no overnight stay).');
+    if (tips.length) $('tips').innerHTML = '<h3>Next steps</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    $('note').textContent = `Mileage ${year === '2026' ? '72.5 cents to June 30 and 76 cents from July 1, 2026' : '70 cents for 2025'}; lodging and M&IE caps from GSA unless you entered other rates. 26 U.S.C. 62(a)(2)(E), Form 2106 (2026) instructions. Federal rules only; not tax advice.`;
+  }
+
+  function example() {
+    $('trips').innerHTML = '';
+    const w = (start, end, lodging) => ({ start, end, oneWay: '180', lodging });
+    [w('2026-03-07', '2026-03-08', '95'), w('2026-08-08', '2026-08-09', '120'), w('2026-10-10', '2026-10-11', '115')].forEach(addTrip);
+    $('meals').value = 'standard';
+    $('reimb').value = '';
+    go();
+  }
+  $('add').addEventListener('click', () => addTrip());
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  $('reimb').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  addTrip();
+  window.DrillTravelPage = { go, example, addTrip };
+})();
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ window.SITE_PRODUCTS = {
   daycareMealLog: { url: 'https://jamccormick.gumroad.com/l/daycare-meal-log', price: '$12' },
   taxTracker: { url: 'https://jamccormick.gumroad.com/l/freelancer-tax-tracker', price: '$12' },
   guaranteeRecord: { url: 'https://jamccormick.gumroad.com/l/three-fourths-guarantee-record', price: '$19' },
+  drillTravelLog: { url: 'https://jamccormick.gumroad.com/l/drill-travel-log', price: '$6' },
   customCalc: { url: 'https://jamccormick.gumroad.com/l/custom-website-calculator', price: '$90' },
 };
 
