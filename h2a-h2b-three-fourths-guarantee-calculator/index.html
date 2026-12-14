@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H-2A and H-2B Three-Fourths Guarantee Calculator</title>
+<meta name="description" content="Hours an H-2A or H-2B employer must offer under the three-fourths guarantee: each period, holidays and Sabbath, hours that count, and any shortfall pay.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/h2a-h2b-three-fourths-guarantee-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="H-2A and H-2B Three-Fourths Guarantee Calculator">
+<meta property="og:description" content="Hours an H-2A or H-2B employer must offer under the three-fourths guarantee: each period, holidays and Sabbath, hours that count, and any shortfall pay.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/h2a-h2b-three-fourths-guarantee-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "H-2A and H-2B Three-Fourths Guarantee Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/h2a-h2b-three-fourths-guarantee-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"H-2A and H-2B Three-Fourths Guarantee Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .days label { font-size: .85rem; }
+  .days input { width: 100%; }
+  #periods input { width: 6.5em; }
+  #periods td:nth-child(2) { white-space: nowrap; }
+  .only-h2a[hidden], .only-h2b[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>H-2A and H-2B Three-Fourths Guarantee Calculator</h1>
+  <p class="lede">If you employ H-2A farmworkers or H-2B workers, the Labor Department's rules make you offer each worker at least three-fourths of the hours in the job order. Fall short and you owe the worker pay for the missing hours. Enter the job order's dates and daily hours to see how many hours you have to offer, period by period, then enter the hours offered and worked to see whether you met it and what any shortfall costs.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">The job order</h2>
+    <div class="fields">
+      <div><label for="program">Program</label><select id="program"><option value="H-2A">H-2A (agriculture), 20 CFR 655.122(i)</option><option value="H-2B">H-2B (non-agricultural), 20 CFR 655.20(f)</option></select></div>
+      <div><label for="need">First date of need (from the job order)</label><input id="need" type="date"></div>
+      <div><label for="end">End date (with any extensions)</label><input id="end" type="date"></div>
+      <div><label for="arrival">Date the worker arrived at the place of employment (blank = on time)</label><input id="arrival" type="date"></div>
+    </div>
+    <p class="small muted" style="margin-bottom:4px">Hours of work each day of the week, as stated in the job order (0 or blank = not a workday):</p>
+    <div class="days" id="days"></div>
+    <div class="fields">
+      <div class="only-h2a"><label for="sabbath">The worker's Sabbath</label><select id="sabbath"><option value="0">Sunday</option><option value="6">Saturday</option><option value="5">Friday</option><option value="-1">None</option></select></div>
+      <div class="only-h2a"><label for="observed">Federal holidays on a weekend</label><select id="observed"><option value="0">Use the holiday's own date</option><option value="1">Use the weekday federal offices observe</option></select></div>
+      <div class="only-h2b" hidden><label for="payweek">Your pay workweek starts on</label><select id="payweek"></select></div>
+      <div><label for="sep">Did the worker leave before the end date?</label><select id="sep"><option value="none">No</option><option value="abandoned">Abandoned the job or was fired for cause, and I notified within 2 working days</option><option value="impossible">The contract ended early: fire, weather or other Act of God, approved by the CO</option></select></div>
+      <div id="sepbox" hidden><label for="sepdate">Date of the separation or termination</label><input id="sepdate" type="date"></div>
+    </div>
+    <p><button class="btn" id="go" type="button">Show the guarantee</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter the job order, then press Show the guarantee.</p>
+    <div class="stats" id="stats"></div>
+    <div id="periods"></div>
+    <div id="pay" hidden>
+      <div class="fields">
+        <div><label for="rate">Hourly rate for the guarantee ($): the required wage rate (H-2A) or offered wage (H-2B)</label><input id="rate" inputmode="decimal" autocomplete="off" placeholder="e.g. 18.50"></div>
+        <div><label for="piece">Paid by the piece? The worker's average hourly piece earnings ($)</label><input id="piece" inputmode="decimal" autocomplete="off" placeholder="blank if hourly"></div>
+      </div>
+      <p><button class="btn" id="check" type="button">Check the hours</button></p>
+    </div>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Track it day by day for your whole crew</h3>
+    <p>The <strong>Three-Fourths Guarantee Record</strong> for Excel is a daily sheet for up to 30 workers: hours offered and worked each day, each worker's own arrival date and separation, holidays and the Sabbath taken out, refused hours capped at the job-order day, and each guarantee period's hours owed, counted and short, with the pay due. A filled-in sample shows how it works.</p>
+    <p><a class="btn" data-product="guaranteeRecord" data-goatcounter-click="buy-guarantee-record">Get the record (<span data-price>$19</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <article>
+    <h2>What the three-fourths guarantee is</h2>
+    <p>Every H-2A and H-2B job order promises work for a set number of hours a day over a set season. The guarantee makes that promise real: you have to <strong>offer</strong> each worker at least 75% of those hours. If you offer less, you pay the worker what they would have earned for the hours they were short, even though they didn't work them. It covers U.S. workers in the same jobs too, not only the visa workers.</p>
+    <p>The guarantee is about hours, not days. Offering work on three-fourths of the days isn't enough if those days were short ones: a 10-hour job order day counts as 10 hours, and a 4-hour day you offered counts as 4.</p>
+
+    <h2>H-2A: one guarantee for the whole contract</h2>
+    <p>For H-2A, the period runs from the first workday after the worker arrives at the place of employment, or the first date of need if that's later, to the end date in the work contract, including any extensions. A workday is the number of hours the job order lists for that day, and it <strong>leaves out the worker's Sabbath and Federal holidays</strong> (20 CFR 655.122(i)(1)).</p>
+    <p>The regulation's own example: a 10-week contract, 6 days a week, 8 hours a day, is 480 hours. Three-fourths of that is <strong>360 hours</strong>. If a Federal holiday falls on a workday in those 10 weeks, its 8 hours come off first: (480 - 8) x 75% = <strong>354 hours</strong>.</p>
+    <p>The Federal holidays are the 11 in 5 U.S.C. 6103(a): New Year's Day, Martin Luther King Jr. Day, Washington's Birthday, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving and Christmas. When one falls on a Saturday or Sunday, federal offices close on the Friday before or the Monday after. The regulation doesn't say which day it means for farm work, so the calculator lets you pick; ask your agent or attorney which one your job order uses.</p>
+
+    <h2>H-2B: a guarantee for each 12-week period</h2>
+    <p>For H-2B the guarantee is checked separately in each <strong>12-week period</strong>, or each <strong>6-week period</strong> if the job order's period of employment is less than 120 days (20 CFR 655.20(f)). Extra hours in one period don't make up for a shortfall in another. The periods follow your pay workweek:</p>
+    <ul>
+      <li>If the first workday isn't the first day of your pay week, the first period also takes that partial week, so it can run up to 12 weeks and 6 days (or 6 weeks and 6 days), with the hours owed raised to match.</li>
+      <li>The last period is whatever is left after the last full period, as short as one day, with the hours owed cut to match.</li>
+      <li>There is no Sabbath or holiday exclusion in the H-2B rule: a holiday on a job-order workday counts like any other day.</li>
+    </ul>
+    <p>The regulation's examples: a 32-week job order, 5 days a week, 7 hours a day, owes at least <strong>315</strong> hours in the first 12 weeks, 315 in the second and <strong>210</strong> in the last 8 weeks. A 16-week job order (under 120 days) owes <strong>157.5</strong>, 157.5 and <strong>105</strong> hours in 6-week periods.</p>
+    <p>For a partial week the calculator counts the job-order hours of the actual days in it, and it counts the 120 days from the first date of need through the end date, both days included. The regulation doesn't spell out either detail.</p>
+
+    <h2>Which hours count toward it</h2>
+    <ul>
+      <li><strong>Every hour the worker actually worked</strong>, including overtime, work on the Sabbath and work on holidays.</li>
+      <li><strong>Hours you offered that the worker didn't work</strong>, up to the job order's hours for that day. If the job order says 8 hours and you offered 10 but the worker went home after 6, you can count 8: the 6 worked and 2 refused. The worker isn't required to work past the job-order day.</li>
+      <li>For H-2A, offered hours the worker turned down on the Sabbath or a Federal holiday don't count, because the worker doesn't have to work those days. This calculator treats other days with no job-order hours the same way: only hours actually worked count there.</li>
+    </ul>
+    <p>To count refused hours you need the records to prove the offer: hours offered each day, hours worked, and the start and end times (20 CFR 655.122(j) for H-2A, 655.20(i) for H-2B).</p>
+
+    <h2>What you owe if you come up short</h2>
+    <p>The shortfall is the guaranteed hours minus the hours that count. You pay it at the worker's rate: for H-2A the required hourly wage rate, for H-2B the offered wage. If the worker is paid by the piece, use the higher of their average hourly piece earnings and that hourly rate (655.122(i)(2), 655.20(f)(6)). For H-2A it's settled at the end of the contract; for H-2B, period by period.</p>
+
+    <h2>Workers who leave early</h2>
+    <ul>
+      <li><strong>Abandonment or firing for cause.</strong> If you notify the Labor Department (and DHS for an H-2A or H-2B worker) within 2 working days, an H-2A worker isn't owed the guarantee at all (655.122(n)). For H-2B the guarantee ends with the last full period before the separation (655.20(y)); an H-2B worker has abandoned the job after 5 consecutive working days of not reporting without your consent. Without the notice, these exceptions don't apply.</li>
+      <li><strong>Contract impossibility.</strong> If fire, weather or another Act of God ends the work and the Certifying Officer agrees, you owe the guarantee for the time from the start to the termination (655.122(o), 655.20(g)). The calculator treats the termination date as the last day.</li>
+      <li>In 2024 the Labor Department rewrote the H-2A conditions for firing a worker for cause. On June 20, 2025 it stopped enforcing the 2024 rule and went back to the rules in effect before it, and it has proposed rescinding it. The guarantee itself, paragraph (i), reads the same in both versions; only the for-cause conditions differ, so this calculator leaves that judgment to you.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>Does the guarantee change if we pay overtime?</strong> No. Hours over the job-order day all count as worked hours toward the guarantee; overtime pay is a separate question.</p>
+    <p><strong>A worker arrived late. When does their guarantee start?</strong> On the first workday after they arrived, if that's after the first date of need. Enter the arrival date and the calculator moves the start.</p>
+    <p><strong>We extended the contract.</strong> Use the new end date. The guarantee runs through all extensions.</p>
+    <p><strong>Can we stop housing and meals when the work runs out?</strong> Not for H-2A: housing and meals are owed for each day of the contract period whatever happens with the guarantee, until the worker leaves for other H-2A work or home, or abandons the job or is fired for cause (655.122(i)(5)).</p>
+    <p><strong>Is this legal advice?</strong> No. It's arithmetic from the regulations cited below, with the choices above written out. Your agent, association or attorney has the final word on your job order.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li><a href="https://www.law.cornell.edu/cfr/text/20/655.122" rel="noopener">20 CFR 655.122</a>: (i) three-fourths guarantee (with the 360 and 354 hour examples), (j) earnings records, (n) abandonment and termination for cause, (o) contract impossibility.</li>
+      <li><a href="https://www.law.cornell.edu/cfr/text/20/655.20" rel="noopener">20 CFR 655.20</a> (also 29 CFR 503.16): (f) three-fourths guarantee (with the 315/210 and 157.5/105 examples), (g) impossibility, (y) abandonment.</li>
+      <li><a href="https://www.law.cornell.edu/uscode/text/5/6103" rel="noopener">5 U.S.C. 6103</a>: Federal legal public holidays.</li>
+      <li>DOL Wage and Hour Division fact sheets <a href="https://www.dol.gov/agencies/whd/fact-sheets/26e-job-hours-three-fourths-guarantee-H-2A" rel="noopener">#26E (H-2A)</a> and <a href="https://www.dol.gov/agencies/whd/fact-sheets/78e-h2b-job-hours" rel="noopener">#78E (H-2B)</a>.</li>
+      <li>DOL news release, <a href="https://www.dol.gov/newsroom/releases/whd/whd20250620" rel="noopener">June 20, 2025</a>: enforcement of the 2024 H-2A rule suspended (Field Assistance Bulletin 2025-2).</li>
+    </ul>
+    <p class="small muted">Checked against the regulations on December 12, 2026. Not legal advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../nanny-tax-w2-schedule-h-calculator/">nanny tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../budget-calculator/">budget calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/three-fourths-engine.js"></script>
+<script>
+(function () {
+  const E = window.ThreeFourthsEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const hrs = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const fmt = s => { const d = new Date(s + 'T00:00:00Z'); return d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }); };
+  const SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  $('days').innerHTML = SHORT.map((d, i) => `<div><label for="h${i}">${d}</label><input id="h${i}" inputmode="decimal" autocomplete="off" placeholder="0"></div>`).join('');
+  $('payweek').innerHTML = E.WEEKDAYS.map((d, i) => `<option value="${i}"${i === 1 ? ' selected' : ''}>${d}</option>`).join('');
+  let S = null, opts = null;
+
+  function programUI() {
+    const a = $('program').value === 'H-2A';
+    document.querySelectorAll('.only-h2a').forEach(el => { el.hidden = !a; });
+    document.querySelectorAll('.only-h2b').forEach(el => { el.hidden = a; });
+  }
+  function sepUI() { $('sepbox').hidden = $('sep').value === 'none'; }
+  function clear() { for (const id of ['stats', 'periods', 'tips']) $(id).innerHTML = ''; $('note').textContent = ''; $('pay').hidden = true; S = null; }
+  function fail(text, el) { clear(); $('msg').textContent = text; if (el) el.focus(); }
+  const val = id => $(id).value.trim();
+
+  function go() {
+    const keep = S ? [...document.querySelectorAll('#periods input')].map(i => [i.id, i.value]) : [];
+    clear();
+    const o = { program: $('program').value, needDate: $('need').value, endDate: $('end').value, arrival: $('arrival').value || null,
+      sabbath: Number($('sabbath').value), observed: $('observed').value === '1', payWeekStart: Number($('payweek').value),
+      separation: $('sep').value, separationDate: $('sepdate').value, hours: [] };
+    if (Number.isNaN(E.parse(o.needDate))) return fail('Enter the first date of need.', $('need'));
+    if (Number.isNaN(E.parse(o.endDate))) return fail('Enter the end date.', $('end'));
+    if (o.endDate < o.needDate) return fail('The end date is before the first date of need.', $('end'));
+    if (E.parse(o.endDate) - E.parse(o.needDate) + 1 > E.MAX_DAYS) return fail('That is more than 3 years. Check the dates.', $('end'));
+    if (Number(o.needDate.slice(0, 4)) < 2021) return fail('This calculator covers job orders from 2021 on.', $('need'));
+    for (let i = 0; i < 7; i++) {
+      const raw = val('h' + i), h = raw === '' ? 0 : E.num(raw);
+      if (Number.isNaN(h) || h < 0 || h > 24) return fail(`${E.WEEKDAYS[i]}: enter the hours as a number from 0 to 24, or leave it blank.`, $('h' + i));
+      o.hours.push(h);
+    }
+    if (!o.hours.some(h => h > 0)) return fail('Enter the job order\'s hours for at least one day of the week.', $('h1'));
+    if (o.separation !== 'none' && Number.isNaN(E.parse(o.separationDate))) return fail('Enter the date of the separation or termination.', $('sepdate'));
+    S = E.schedule(o); opts = o;
+    const a = o.program === 'H-2A';
+    if (S.warnings.includes('startAfterEnd')) return fail(`The guarantee would start ${fmt(S.start)}, after the contract ends ${fmt(S.end)}, so there are no guaranteed hours. Check the dates.`);
+
+    if (S.noGuarantee) $('msg').textContent = `No guarantee is owed: an H-2A worker who abandons the job or is fired for cause, with notice within 2 working days, isn't entitled to it (20 CFR 655.122(n)).`;
+    else if (a) $('msg').textContent = `Offer at least ${hrs(S.guaranteed)} hours from ${fmt(S.start)} through ${fmt(S.end)}.`;
+    else $('msg').textContent = `Offer at least ${hrs(S.guaranteed)} hours in all, checked separately in ${S.periods.length} period${S.periods.length === 1 ? '' : 's'} of ${S.periodWeeks} weeks (the job order is ${S.periodWeeks === 6 ? 'less than' : 'at least'} 120 days).`;
+    const jobTotal = S.periods.reduce((x, p) => x + p.jobHours, 0);
+    $('stats').innerHTML = [stat('Hours guaranteed (75%)', hrs(S.guaranteed), true), stat('Job-order hours in the period', hrs(jobTotal)), stat(a ? 'Guarantee period' : 'Periods', a ? `${fmt(S.start)} - ${fmt(S.end)}` : String(S.periods.length))].join('');
+    $('periods').innerHTML = '<h3>' + (a ? 'The guarantee' : 'Each period') + '</h3><div class="table-scroll"><table><thead><tr><th>Period</th><th>Dates</th><th>Workdays</th><th>Job-order hours</th><th>Guaranteed (75%)</th><th>Hours worked</th><th>Offered, not worked (up to the job-order day)</th><th>Short</th><th>Owed</th></tr></thead><tbody>' +
+      S.periods.map((p, i) => `<tr><td>${p.n}</td><td>${fmt(p.from)} - ${fmt(p.to)}</td><td>${p.days}</td><td>${hrs(p.jobHours)}</td><td>${p.counts ? hrs(p.guaranteed) : 'none'}</td>` +
+        `<td><input id="w${i}" inputmode="decimal" autocomplete="off" aria-label="Hours worked in period ${p.n}"></td><td><input id="r${i}" inputmode="decimal" autocomplete="off" aria-label="Hours offered but not worked in period ${p.n}"></td><td id="s${i}"></td><td id="o${i}"></td></tr>`).join('') +
+      '</tbody></table></div>';
+    for (const [id, v] of keep) if ($(id)) $(id).value = v;
+    $('pay').hidden = false;
+    document.querySelectorAll('#periods input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
+
+    const tips = [];
+    const ex = S.periods.flatMap(p => p.excluded);
+    const hol = ex.filter(x => x.why !== 'Sabbath'), sab = ex.filter(x => x.why === 'Sabbath');
+    if (hol.length) tips.push(`Federal holidays on job-order workdays, left out: ${hol.map(x => `${x.why} (${fmt(x.date)}, ${hrs(x.hours)} h)`).join(', ')}.`);
+    if (sab.length) tips.push(`${sab.length} Sabbath day${sab.length === 1 ? '' : 's'} with job-order hours left out (${hrs(sab.reduce((x, y) => x + y.hours, 0))} hours).`);
+    if (!a && S.periods.length && S.periods[0].calendarDays > 7 * S.periodWeeks) tips.push(`The first period includes a partial pay week, so it runs ${S.periods[0].calendarDays} days instead of ${7 * S.periodWeeks}.`);
+    if (S.start !== o.needDate) tips.push(`The guarantee starts ${fmt(S.start)}, the first workday after the worker arrived, not the first date of need.`);
+    if (S.dropped) tips.push(`${S.dropped} period${S.dropped === 1 ? '' : 's'} at or after the separation ${S.dropped === 1 ? 'has' : 'have'} no guarantee: for H-2B it ends with the last full period before the worker left (655.20(y)).`);
+    if (o.separation === 'impossible') tips.push(`The contract is treated as ending ${fmt(S.end)}; the guarantee covers the time up to then (${a ? '655.122(o)' : '655.20(g)'}).`);
+    if (S.warnings.includes('separationOutside')) tips.push('The separation date is outside the guarantee period. Check it.');
+    if (tips.length) $('tips').innerHTML = '<h3>Notes</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    $('note').textContent = a
+      ? '20 CFR 655.122(i): 3/4 of the job-order hours from the first workday after arrival (or the first date of need) to the end date, without the Sabbath and Federal holidays. Not legal advice.'
+      : '20 CFR 655.20(f): 3/4 of the job-order hours in each 12-week period (6-week if the job order is under 120 days), on your pay workweek. Not legal advice.';
+  }
+
+  function check() {
+    if (!S) return;
+    const counted = [];
+    for (let i = 0; i < S.periods.length; i++) {
+      const w = val('w' + i) === '' ? 0 : E.num(val('w' + i)), r = val('r' + i) === '' ? 0 : E.num(val('r' + i));
+      if (Number.isNaN(w) || w < 0) { $('msg').textContent = `Period ${i + 1}: enter the hours worked as a number.`; $('w' + i).focus(); return; }
+      if (Number.isNaN(r) || r < 0) { $('msg').textContent = `Period ${i + 1}: enter the hours offered but not worked as a number.`; $('r' + i).focus(); return; }
+      counted.push(w + r);
+    }
+    const rate = val('rate') === '' ? NaN : E.num(val('rate')), piece = val('piece') === '' ? 0 : E.num(val('piece'));
+    if (Number.isNaN(rate) || rate <= 0) { $('msg').textContent = 'Enter the hourly rate the guarantee is paid at.'; $('rate').focus(); return; }
+    if (Number.isNaN(piece) || piece < 0) { $('msg').textContent = 'Enter the average hourly piece earnings as a number, or leave it blank.'; $('piece').focus(); return; }
+    const R = E.shortfall(S, counted, rate, piece);
+    R.rows.forEach((row, i) => { $('s' + i).textContent = S.periods[i].counts ? (row.met ? 'met' : hrs(row.short)) : '-'; $('o' + i).textContent = row.owed ? money(row.owed) : '-'; });
+    const counts = R.rows.filter((r, i) => S.periods[i].counts);
+    if (S.noGuarantee) $('msg').textContent = 'No guarantee is owed for this worker (20 CFR 655.122(n)).';
+    else if (R.short === 0) $('msg').textContent = `The guarantee is met: ${hrs(counts.reduce((x, r) => x + r.counted, 0))} hours count against ${hrs(S.guaranteed)} guaranteed.`;
+    else $('msg').textContent = `Short ${hrs(R.short)} hours: you owe ${money(R.owed)} at ${money(R.pay)} an hour${R.pay === piece && piece > (rate || 0) ? ' (the average piece earnings, higher than the hourly rate)' : ''}.`;
+    $('stats').innerHTML = [stat('Hours guaranteed (75%)', hrs(S.guaranteed)), stat('Hours that count', hrs(counts.reduce((x, r) => x + r.counted, 0))), stat('Owed for the shortfall', money(R.owed), R.owed === 0)].join('');
+    if (opts.program === 'H-2B' && R.short > 0 && counts.some(r => r.counted > r.guaranteed)) {
+      const t = $('tips').querySelector('ul') || (($('tips').innerHTML = '<h3>Notes</h3><ul></ul>'), $('tips').querySelector('ul'));
+      t.insertAdjacentHTML('beforeend', '<li>Extra hours in one H-2B period don\'t make up for a shortfall in another: each period is checked on its own.</li>');
+    }
+  }
+
+  function example() {
+    $('program').value = 'H-2B'; programUI();
+    $('need').value = '2027-04-05'; $('end').value = '2027-11-14'; $('arrival').value = '';
+    [0, 7, 7, 7, 7, 7, 0].forEach((h, i) => { $('h' + i).value = h ? String(h) : ''; });
+    $('payweek').value = '1'; $('sep').value = 'none'; sepUI(); $('sepdate').value = '';
+    S = null; go();
+    [['300', '10'], ['330', ''], ['180', '']].forEach(([w, r], i) => { $('w' + i).value = w; $('r' + i).value = r; });
+    $('rate').value = '18.50'; $('piece').value = '';
+    check();
+  }
+  $('program').addEventListener('change', programUI);
+  $('sep').addEventListener('change', sepUI);
+  $('go').addEventListener('click', go);
+  $('check').addEventListener('click', check);
+  $('example').addEventListener('click', example);
+  programUI(); sepUI();
+  window.ThreeFourthsPage = { go, check, example };
+})();
+</script>
+</body>
+</html>
