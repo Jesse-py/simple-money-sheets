@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FICA Tip Credit Calculator for Salons and Restaurants (Form 8846)</title>
+<meta name="description" content="Figure the Form 8846 tip credit: $5.15 an hour for restaurants, $7.25 for salons, barbers, nail and spa businesses since 2025. Lines 1-4, free.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/fica-tip-credit-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="FICA Tip Credit Calculator for Salons and Restaurants (Form 8846)">
+<meta property="og:description" content="Figure the Form 8846 tip credit: $5.15 an hour for restaurants, $7.25 for salons, barbers, nail and spa businesses since 2025. Lines 1-4, free.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/fica-tip-credit-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "FICA Tip Credit Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/fica-tip-credit-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"FICA Tip Credit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .emp { border: 1px solid #d5dde5; border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; min-width: 0; }
+  .emp legend { font-weight: 600; padding: 0 4px; }
+  .emp .rm { margin-top: 10px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>FICA Tip Credit Calculator for Salons and Restaurants (Form 8846)</h1>
+  <p class="lede">If your employees get tips, you pay the employer's 7.65% Social Security and Medicare tax on those tips, and the FICA tip credit gives most of it back as an income tax credit. Restaurants and bars have had it for decades. Since 2025 it also covers <strong>salons, barbershops, nail, esthetics and spa businesses</strong>. Enter each tipped employee to get the credit and the Form 8846 lines.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">Your tipped employees</h2>
+    <div class="fields">
+      <div><label for="year">Tax year</label><select id="year"><option value="2026">2026</option><option value="2025">2025</option><option value="2027">2027 (planning)</option></select></div>
+      <div><label for="kind">Type of work</label><select id="kind"><option value="beauty">Salon, barber, nail, esthetics or spa ($7.25 an hour)</option><option value="food">Food or drinks: restaurant, bar, delivery ($5.15 an hour)</option></select></div>
+    </div>
+    <p class="small muted">Enter each employee's totals for the year from payroll: hours worked, wages paid not counting tips, and the tips they reported to you. Leave out booth renters and contractors: they aren't your employees. If someone's hourly pay changed during the year and was ever under the rate above, enter them month by month (one entry per month) for an exact answer.</p>
+    <div id="emps"></div>
+    <p><button class="btn ghost" id="add" type="button">Add an employee</button></p>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the salon example</button> <button class="btn ghost" id="example2" type="button">Load the IRS restaurant example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Enter your tipped employees, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <div id="per"></div>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Track it month by month</h3>
+    <p>The <strong>FICA Tip Credit Record</strong> for Excel has a sheet for each month: hours, wages and reported tips for up to 25 employees. It applies the $5.15 or $7.25 rule to every employee every month, the way Form 8846 asks, watches the Social Security wage base, and totals lines 1 to 4 at year end, with a filled-in sample.</p>
+    <p><a class="btn" data-product="tipCreditRecord" data-goatcounter-click="buy-tip-credit-record">Get the record (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <article>
+    <h2>Who can claim it</h2>
+    <p>An employer whose employees get tips from customers for:</p>
+    <ul>
+      <li><strong>Food or drinks:</strong> providing, delivering or serving food or beverages, where tipping is customary (restaurants, bars, coffee shops, delivery).</li>
+      <li><strong>Beauty services, from tax years starting in 2025:</strong> barbering and hair care, nail care, esthetics, and body and spa treatments, where tipping is customary. The One Big Beautiful Bill Act (Pub. L. 119-21, section 70201(e)) added these to 26 U.S.C. 45B.</li>
+    </ul>
+    <p>You must have paid or owed the employer share of Social Security and Medicare tax on those tips. That means the tips were reported to you by the employee and ran through payroll. Booth renters and independent contractors don't count: they pay their own self-employment tax, so there is no employer tax to credit. Service charges you add to the bill aren't tips (Rev. Rul. 2012-18); they're wages.</p>
+
+    <h2>How the credit is figured</h2>
+    <p>The credit is 7.65% of the employee's tips, except the tips needed to bring their pay up to a federal minimum wage. Which minimum wage depends on the business (Instructions for Form 8846):</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Business</th><th>Hourly rate used</th><th>If you pay at least this per hour, before tips</th></tr></thead>
+      <tbody>
+        <tr><td>Food or beverage</td><td>$5.15 (the federal minimum wage on January 1, 2007)</td><td>every reported tip counts</td></tr>
+        <tr><td>Beauty services</td><td>$7.25 (the current federal minimum wage)</td><td>every reported tip counts</td></tr>
+      </tbody>
+    </table></div>
+    <p>Your state's minimum wage doesn't matter here: the law uses the federal rate. For each employee and each month, multiply hours by the rate. If the wages you paid (not counting tips) are less than that, the difference comes out of their tips first; only the rest of the tips count. Most salon employees are paid at least $7.25 an hour before tips, so for them the credit is simply <strong>7.65% of every reported tip</strong>.</p>
+    <p><strong>IRS example (Form 8846 instructions):</strong> a food or beverage employee worked 100 hours in October 2026 at $3.75 an hour ($375) and got $450 in tips. At $5.15 an hour they'd have earned $515, so $140 of tips is used to make up the difference and $310 counts. The credit for that month is $310 &times; 7.65% = <strong>$23.72</strong>. The "IRS restaurant example" button loads it.</p>
+    <p><strong>Salon example:</strong> a stylist (1,800 hours, $27,000 in pay, $12,000 in tips), a nail tech (1,500 hours, $18,000, $9,000 in tips) and an assistant (1,000 hours at $7.25 = $7,250, $3,000 in tips). Everyone is paid at least $7.25 an hour, so all $24,000 of tips counts: the credit is <strong>$1,836.00</strong> for 2026.</p>
+
+    <h2>Employees above the Social Security wage base</h2>
+    <p>Social Security tax stops once an employee's wages and tips for the year pass the wage base: <strong>$176,100 for 2025, $184,500 for 2026 and $192,300 for 2027</strong>. Tips above it carry only the 1.45% Medicare share, so the credit on them is 1.45%. If that happens, check the box on Form 8846 line 4 and attach your computation; this calculator shows it for each employee. The 0.9% Additional Medicare Tax is the employee's alone and doesn't change the credit.</p>
+
+    <h2>Where it goes on your return</h2>
+    <ul>
+      <li><strong>Form 8846</strong> line 1: all the tips; line 2: tips used to reach the $5.15 or $7.25 rate; line 3: line 1 minus line 2; line 4: the credit.</li>
+      <li>Partnerships and S corporations file Form 8846 and pass the credit to owners on Schedule K and K-1. Owners and everyone else carry line 6 to <strong>Form 3800, Part III, line 4f</strong>.</li>
+      <li>Your deduction for employer payroll taxes goes down by the credit (26 U.S.C. 45B(c)), so the after-tax gain is a bit less than the credit itself.</li>
+      <li>It's part of the general business credit: it reduces income tax but isn't refunded. Credit you can't use carries back 1 year and forward up to 20 years (26 U.S.C. 39).</li>
+      <li>You can claim it, or choose not to, within 3 years of your return's due date, on the original or an amended return. A salon that didn't claim it for 2025 can still amend.</li>
+    </ul>
+
+    <h2>Records to keep</h2>
+    <p>Keep the payroll records behind each number: hours, wages and reported tips for every employee for every month (employees report tips to you by the 10th of the next month, on Form 4070 or your own form), your Forms 941, and W-2s. Line 2 is figured month by month, so the monthly figures are what support it.</p>
+
+    <h2>Questions</h2>
+    <p><strong>We're a salon that also sells coffee. Which rate?</strong> The rate follows the service the tips are for: $5.15 for food or drink tips and $7.25 for beauty service tips. Set each employee's type of work in the calculator (an employee who earns both kinds should be split by the tips for each).</p>
+    <p><strong>Are tips paid by card included?</strong> Yes, cash and card tips both count, as long as the employee reported them and you paid the employer tax on them.</p>
+    <p><strong>Is this the same as "no tax on tips"?</strong> No. That 2025 change is a deduction for the employee on their own return. This credit is for the employer, and the employer still pays the tax first.</p>
+    <p><strong>What doesn't this cover?</strong> State tip credits, pay rates that change mid-year (enter those employees month by month), and tips paid by customers in a business where tipping isn't customary. It isn't tax advice.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/45B" rel="noopener">45B</a> (the credit, the minimum wage rule, the beauty services added by Pub. L. 119-21 section 70201(e) for tax years beginning after December 31, 2024, no double deduction) and <a href="https://www.law.cornell.edu/uscode/text/26/39" rel="noopener">39</a> (carryback and carryforward).</li>
+      <li>IRS <a href="https://www.irs.gov/forms-pubs/about-form-8846" rel="noopener">Form 8846 and its instructions</a> (Rev. December 2026): who should file, $5.15 and $7.25, the October 2026 example, lines 1-6, the wage base ($184,500 for 2026, $192,300 for 2027).</li>
+      <li>Social Security Administration <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">contribution and benefit base</a>: $176,100 for 2025.</li>
+      <li>IRS Rev. Rul. 2012-18 (tips vs. service charges) and <a href="https://www.irs.gov/publications/p531" rel="noopener">Publication 531</a> (reporting tip income).</li>
+    </ul>
+    <p class="small muted">Checked against the law and the Form 8846 instructions (Rev. December 2026) on December 14, 2026. Federal rules only; not tax advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../nanny-tax-w2-schedule-h-calculator/">nanny tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../budget-calculator/">budget calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/tip-credit-engine.js"></script>
+<script>
+(function () {
+  const E = window.TipCreditEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const FIELDS = [
+    ['name', 'Name or role (optional)', 'e.g. Stylist'], ['hours', 'Hours worked', 'e.g. 1,800'],
+    ['wages', 'Wages paid, not counting tips ($)', 'e.g. 27,000'], ['tips', 'Tips reported to you ($)', 'e.g. 12,000'],
+  ];
+  let count = 0;
+
+  function addEmp(v) {
+    count++;
+    const i = count, f = document.createElement('fieldset');
+    f.className = 'emp';
+    f.dataset.emp = i;
+    f.innerHTML = `<legend>Employee</legend><div class="fields">` +
+      FIELDS.map(([k, label, ph]) => `<div><label for="${k}${i}">${label}</label><input id="${k}${i}" ${k === 'name' ? '' : 'inputmode="decimal" '}autocomplete="off" placeholder="${ph}"></div>`).join('') +
+      `<div><label for="kind${i}">Tips are for</label><select id="kind${i}"><option value="">Same as above</option><option value="beauty">Beauty services ($7.25)</option><option value="food">Food or drinks ($5.15)</option></select></div>` +
+      `<div><label for="other${i}">Other wages this year, for the wage base ($, optional)</label><input id="other${i}" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>` +
+      `<button type="button" class="btn ghost rm" data-rm="${i}">Remove this employee</button>`;
+    $('emps').appendChild(f);
+    f.querySelector('[data-rm]').addEventListener('click', () => { f.remove(); legends(); });
+    f.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+    if (v) for (const [k, val] of Object.entries(v)) $(k + i).value = val;
+    legends();
+  }
+  function legends() {
+    const all = document.querySelectorAll('.emp');
+    all.forEach((f, n) => { f.querySelector('legend').textContent = 'Employee ' + (n + 1); f.querySelector('[data-rm]').hidden = all.length === 1; });
+  }
+  function clear() { for (const id of ['stats', 'lines', 'per', 'tips']) $(id).innerHTML = ''; $('note').textContent = ''; }
+  function fail(text, el) { clear(); $('msg').textContent = text; if (el) el.focus(); }
+
+  function go() {
+    clear();
+    const year = Number($('year').value), list = [], names = [];
+    const sets = [...document.querySelectorAll('.emp')];
+    for (let n = 0; n < sets.length; n++) {
+      const i = sets[n].dataset.emp, label = 'Employee ' + (n + 1);
+      const vals = { hours: E.num($('hours' + i).value), wages: E.num($('wages' + i).value), tips: E.num($('tips' + i).value), otherWages: E.num($('other' + i).value) };
+      for (const [k, v] of Object.entries(vals)) if (Number.isNaN(v)) return fail(`${label}: enter each amount as a number, or leave it blank.`, $((k === 'otherWages' ? 'other' : k) + i));
+      if (!vals.tips) {
+        if ($('hours' + i).value.trim() || $('wages' + i).value.trim()) return fail(`${label}: enter the tips they reported to you.`, $('tips' + i));
+        continue;
+      }
+      if (!vals.hours) return fail(`${label}: enter the hours they worked.`, $('hours' + i));
+      list.push(Object.assign({ kind: $('kind' + i).value || $('kind').value }, vals));
+      names.push($('name' + i).value.trim() || label);
+    }
+    if (!list.length) return fail('Enter at least one employee with tips.', $('tips' + document.querySelector('.emp').dataset.emp));
+    const F = E.form(list, year);
+
+    $('msg').textContent = `${year} FICA tip credit: ${money(F.l4)} (Form 8846 line 4) on ${money(F.l1)} of reported tips.`;
+    $('stats').innerHTML = [
+      stat('Credit (line 4)', money(F.l4), F.l4 > 0),
+      stat('Employer FICA on all tips', money(F.fullFica)),
+      stat('Tips that count (line 3)', money(F.l3)),
+    ].join('');
+    const L = [
+      ['1 Tips received by employees', money(F.l1)],
+      ['2 Tips not subject to the credit (used to reach $5.15 / $7.25 an hour)', money(F.l2)],
+      ['3 Creditable tips (line 1 minus line 2)', money(F.l3)],
+      ['4 Credit: line 3 &times; 7.65%' + (F.l4box ? ' (box checked: ' + money(F.medicareOnly) + ' of tips above the wage base at 1.45%)' : ''), money(F.l4)],
+    ];
+    $('lines').innerHTML = '<h3>Form 8846</h3><div class="table-scroll"><table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody>' +
+      L.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody></table></div>' +
+      '<p class="small">Line 6 (with no credit from a partnership or S corporation on line 5) is the same as line 4. Partnerships and S corporations report it on Schedule K; everyone else on Form 3800, Part III, line 4f.</p>';
+    $('per').innerHTML = '<h3>Each employee</h3><div class="table-scroll"><table><thead><tr><th>Employee</th><th>Pay per hour before tips</th><th>Tips</th><th>Not counted (line 2)</th><th>Credit</th></tr></thead><tbody>' +
+      F.rows.map((r, n) => `<tr><td>${esc(names[n])}</td><td>${money(r.cashRate)} (rate ${money(r.rate)})</td><td>${money(r.tips)}</td><td>${money(r.notCreditable)}</td><td>${money(r.credit)}${r.medicareOnly > 0 ? ` (${money(r.medicareOnly)} above the wage base at 1.45%)` : ''}</td></tr>`).join('') + '</tbody></table></div>';
+
+    const tips = [];
+    const low = F.rows.filter(r => !r.coversMinimum).length;
+    if (low) tips.push(`${low} employee${low === 1 ? ' is' : 's are'} paid less than the rate before tips, so part of their tips makes up the difference and isn't counted. That's figured by month: if their pay rate changed during the year, enter them month by month.`);
+    else tips.push('Everyone is paid at least the rate before tips, so every reported tip counts: the credit is 7.65% of all of them.');
+    if (F.l4box) tips.push(`Some tips are above the ${year} Social Security wage base (${money(E.WAGE_BASE[year])}). Check the box on line 4 and attach a computation showing the ${money(F.medicareOnly)} of tips subject only to the 1.45% Medicare tax.`);
+    if (F.rows.some(r => r.kind === 'beauty')) tips.push('Beauty service tips count from tax years starting in 2025. If you didn\'t claim the credit for 2025, you can still claim it on an amended return within 3 years of the due date.');
+    tips.push(`Reduce your deduction for employer payroll taxes by ${money(F.l4)} (26 U.S.C. 45B(c)).`);
+    $('tips').innerHTML = '<h3>Next steps</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    $('note').textContent = `Rates: $5.15 an hour for food or beverage tips, $7.25 for beauty service tips; 7.65% employer FICA; ${year} wage base ${money(E.WAGE_BASE[year])}. 26 U.S.C. 45B, Instructions for Form 8846 (Rev. December 2026). Federal rules only; not tax advice.`;
+  }
+
+  function load(kind, rows) {
+    $('emps').innerHTML = '';
+    $('kind').value = kind;
+    $('year').value = '2026';
+    rows.forEach(addEmp);
+    go();
+  }
+  function example() {
+    load('beauty', [{ name: 'Stylist', hours: '1800', wages: '27000', tips: '12000' }, { name: 'Nail tech', hours: '1500', wages: '18000', tips: '9000' }, { name: 'Assistant', hours: '1000', wages: '7250', tips: '3000' }]);
+  }
+  function example2() {
+    load('food', [{ name: 'Server, October 2026', hours: '100', wages: '375', tips: '450' }]);
+  }
+  $('add').addEventListener('click', () => addEmp());
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  $('example2').addEventListener('click', example2);
+  addEmp();
+  window.TipCreditPage = { go, example, example2, addEmp };
+})();
+</script>
+</body>
+</html>
