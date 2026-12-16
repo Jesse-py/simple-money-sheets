@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSA Share Price Calculator for Farms: Full and Half Shares</title>
+<meta name="description" content="Free CSA pricing calculator for farms: turn your season budget and your own pay into full and half share prices, a break-even count and a box value check.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/csa-share-price-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="CSA Share Price Calculator for Farms: Full and Half Shares">
+<meta property="og:description" content="Free CSA pricing calculator for farms: turn your season budget and your own pay into full and half share prices, a break-even count and a box value check.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/csa-share-price-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "CSA share price calculator", "item": "https://simpletoolshop.com/simple-money-sheets/csa-share-price-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSA Share Price Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  #calc .fields { align-items: end; }
+  table.market input { width: 100%; min-width: 80px; }
+  tr.sub td, tr.sub th { border-top: 1px solid var(--border); }
+  tr.grand td, tr.grand th { border-top: 2px solid var(--border); font-weight: 700; }
+  #lines th[scope="row"], #season th[scope="row"] { font-weight: 400; text-align: left; }
+  @media print {
+    header.site, footer.site, .cta, .no-print, details, .card.info { display: none !important; }
+    .card { border: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>CSA share price calculator for farms</h1>
+  <p class="lede">Set your CSA share prices from what the season really costs, including your own pay. Enter your budget, your share plan and your per-box costs; you get a full and a half share price, the number of shares you need to sell to break even, and a check against the retail value of the produce and against nearby CSAs. It runs in your browser and saves your numbers on this device only; nothing is sent anywhere, and there's no sign-up.</p>
+
+  <div id="calc">
+  <section class="card">
+    <h2 style="margin-top:0">Your share plan</h2>
+    <div class="fields">
+      <div><label for="weeks">Season length (weeks)</label><input id="weeks" type="number" min="1" max="52" step="1" inputmode="numeric"></div>
+      <div><label for="fullShares">Full shares you plan to sell</label><input id="fullShares" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div><label for="halfShares">Half shares you plan to sell</label><input id="halfShares" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div><label for="halfType">A half share is</label><select id="halfType"><option value="small">A smaller box every week</option><option value="biweekly">A full box every other week</option></select></div>
+      <div id="halfSizeBox"><label for="halfSizePct">Half box size (% of a full box)</label><input id="halfSizePct" type="number" min="1" max="99" step="1" inputmode="decimal"></div>
+      <div><label for="unsoldPct">Shares that may not sell (%)</label><input id="unsoldPct" type="number" min="0" max="99" step="1" inputmode="decimal"></div>
+    </div>
+    <p class="small muted">The unsold allowance spreads your costs over the shares you're fairly sure to sell, so a slow sign-up season doesn't leave you short. Use 0 if you have a waiting list.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Season costs (the CSA's part)</h2>
+    <div class="fields">
+      <div><label for="growing">Growing costs ($)</label><input id="growing" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="ownerHours">Your own hours on the CSA</label><input id="ownerHours" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="ownerRate">Pay for your hours ($ per hour)</label><input id="ownerRate" type="number" min="0" step="0.5" inputmode="decimal"></div>
+      <div><label for="overhead">Overhead ($)</label><input id="overhead" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="perBox">Box, packing and delivery ($ per pickup)</label><input id="perBox" type="number" min="0" step="0.05" inputmode="decimal"></div>
+      <div><label for="marginPct">Profit and risk margin (%)</label><input id="marginPct" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="feePct">Card or platform fee (%)</label><input id="feePct" type="number" min="0" step="0.1" inputmode="decimal"></div>
+      <div><label for="roundTo">Round prices up to</label><select id="roundTo"><option value="0">The cent</option><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option></select></div>
+    </div>
+    <p class="small muted"><strong>Growing costs</strong>: seed, transplants, soil amendments, irrigation, hired field labor, fuel and a share of equipment and land, for the part of the farm that grows the CSA. <strong>Overhead</strong>: insurance, marketing, sign-up software, market or pickup-site fees, admin. <strong>Per pickup</strong>: what one box costs to pack and get to the member (box or bag, packing time, delivery), the same for a small box as a full one. The numbers filled in are an example, not a recommendation.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Value checks (optional)</h2>
+    <div class="fields">
+      <div><label for="boxValue">Retail value of a typical full box ($)</label><input id="boxValue" type="number" min="0" step="0.5" inputmode="decimal"></div>
+      <div><label for="discountPct">Member discount off retail (%)</label><input id="discountPct" type="number" min="0" max="99" step="1" inputmode="decimal"></div>
+    </div>
+    <p class="small muted">Price a typical full box at your own farmers' market or farm stand prices. Nearby CSAs: the season price of their full share and its number of weeks.</p>
+    <div class="table-scroll"><table class="market" id="market">
+      <thead><tr><th scope="col">Nearby CSA</th><th scope="col">Full share price ($)</th><th scope="col">Weeks</th></tr></thead>
+      <tbody>
+        <tr><td><input data-f="name" aria-label="Nearby CSA 1 name"></td><td><input data-f="price" type="number" min="0" step="1" inputmode="decimal" aria-label="Nearby CSA 1 price"></td><td><input data-f="weeks" type="number" min="0" step="1" inputmode="numeric" aria-label="Nearby CSA 1 weeks"></td></tr>
+        <tr><td><input data-f="name" aria-label="Nearby CSA 2 name"></td><td><input data-f="price" type="number" min="0" step="1" inputmode="decimal" aria-label="Nearby CSA 2 price"></td><td><input data-f="weeks" type="number" min="0" step="1" inputmode="numeric" aria-label="Nearby CSA 2 weeks"></td></tr>
+        <tr><td><input data-f="name" aria-label="Nearby CSA 3 name"></td><td><input data-f="price" type="number" min="0" step="1" inputmode="decimal" aria-label="Nearby CSA 3 price"></td><td><input data-f="weeks" type="number" min="0" step="1" inputmode="numeric" aria-label="Nearby CSA 3 weeks"></td></tr>
+      </tbody>
+    </table></div>
+    <p class="no-print"><button type="button" class="btn ghost" id="reset">Load the example</button></p>
+  </section>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Your share prices</h2>
+    <p id="warning" class="hidden small" style="color:#b42318"></p>
+    <div class="stats" id="stats"></div>
+    <div class="table-scroll" id="lines"></div>
+    <p id="valueNote" class="small"></p>
+    <p id="marketOut" class="small"></p>
+    <h3>The season</h3>
+    <div class="table-scroll" id="season"></div>
+    <p class="no-print"><button type="button" class="btn ghost" id="printIt">Print</button></p>
+  </section>
+
+  <aside class="cta embed-offer">
+    <h3>Want a share picker on your farm's website?</h3>
+    <p>Members often ask "full or half?" before they sign up. We can build a small calculator for your site with your share sizes, prices, pickup weeks and a typical box, so a family can see what each share costs per week and what comes in it, with a button to your sign-up page. It's one block of code you paste into WordPress, Squarespace or most site builders. No monthly fee, and nothing loads from our servers.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-csa-share-price-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=CSA%20share%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-csa-share-price-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+
+  <section class="card info">
+    <h2 style="margin-top:0">How the numbers work</h2>
+    <ul>
+      <li><strong>Sold shares</strong> = planned shares x (1 - the unsold allowance). Costs are spread over these.</li>
+      <li><strong>Produce</strong> is counted in full-box weeks. A full share is one full box a week. A smaller weekly half box at 50% is half a full box each week; a full box every other week is one full box per pickup.</li>
+      <li><strong>Growing cost per full box</strong> = (growing costs + your hours x your pay) / all the full-box weeks you'll hand out. Each share carries its own produce.</li>
+      <li><strong>Per-pickup costs</strong> (box, packing, delivery) are charged per box handed out, and <strong>overhead</strong> is split evenly per member, because a small box takes about as long to pack and a half-share member costs as much to sign up. That's why a half share comes out above half price.</li>
+      <li><strong>Price</strong> = cost per share x (1 + margin) / (1 - fee), rounded up. The fee is grossed up so you keep the cost and margin after the card or platform takes its cut.</li>
+      <li><strong>Break-even</strong> = the fewest shares (in your full/half mix) whose sales, after fees, cover every cost including your pay.</li>
+      <li><strong>Value price</strong> = the retail value of the produce in the share x (1 - member discount).</li>
+    </ul>
+    <p class="small muted">Example (the numbers filled in): 20 weeks, 40 full and 30 half shares (half = 50% box weekly), 10% may not sell, so costs spread over 36 full and 27 half. Growing $11,000 + 700 hours x $18 = $23,600 over 990 full-box weeks = $23.84 a box. Full share: $476.77 of produce + 20 x $3 boxes + $2,500 / 63 members ($39.68) = $576.45; x 1.10 / 0.97 = $653.71, rounded up to <strong>$655</strong> ($32.75 a week). Half share: $238.38 + $60 + $39.68 = $338.07, so <strong>$385</strong> (59% of the full price). If 63 shares sell, you're left with $3,075.75 on top of your $12,600 pay (about $22.39 an hour); you break even at 57 of the 70 planned shares.</p>
+  </section>
+
+  <section class="card info">
+    <h2 style="margin-top:0">Where the method comes from</h2>
+    <p>Farm extension guides describe the same three ways to price a share, and this calculator puts them side by side:</p>
+    <ul>
+      <li><strong>Cost-plus.</strong> NC State Extension's <a href="https://growingsmallfarms.ces.ncsu.edu/growingsmallfarms-csaguide" rel="noopener">CSA Resource Guide for Farmers</a>: "Divide the farm budget by the number of shares and you have the share price." It also notes that "Half shares usually cost more than half the cost of a full share," that most local CSAs there charge $400-$700 for a full share, and that "The biggest contributing factor to CSA burnout and failure is setting the share price too low."</li>
+      <li><strong>Competition.</strong> Utah State University Extension's <a href="https://extension.usu.edu/sustainability/research/community-supported-agriculture-pricing" rel="noopener">Community Supported Agriculture: Pricing</a> describes cost-plus pricing and competition-based pricing, "a pricing strategy that looks at what the price of shares are for other CSAs."</li>
+      <li><strong>Retail value.</strong> Local Line, which makes farm sales software, suggests starting "with the retail value of what you'd put in a typical box," then a 10 to 20% discount for members (<a href="https://www.localline.co/blog/how-to-price-your-farm-products" rel="noopener">How to Price Your Farm Products</a>).</li>
+    </ul>
+    <p class="small muted">We aren't affiliated with any of these. This is a free pricing aid, not business or tax advice.</p>
+  </section>
+
+  <h2>FAQ</h2>
+  <details><summary>Should a half share be half the price?</summary><p>Usually not. Packing a small box takes nearly as long as a full one, the box and delivery cost the same, and each member costs about the same to sign up and look after. The calculator charges those per box and per member, so the half share lands above half price; in the example it's 59%. If your half share is a full box every other week, it has half the pickups too, so it lands closer to half.</p></details>
+  <details><summary>Why put my own pay in the costs?</summary><p>If your hours aren't in the budget, the price only covers what you spend, and the season pays you whatever is left, often very little. Put in the hours you'll really spend on the CSA (planning, growing, harvest, packing, member emails) and a wage you'd accept. The "your pay per hour" figure shows what the season pays you if the expected shares sell.</p></details>
+  <details><summary>What if my cost price is well above the value price?</summary><p>Members compare a share with what the same produce costs at market. A big gap is a sign to look at costs (is a big piece of the farm's overhead landing on the CSA?), box size, season length or yields, or to explain what else the share gives members, such as farm events or u-pick. A price well under the value price can mean room to charge more.</p></details>
+  <details><summary>How do I use the nearby CSA prices?</summary><p>Enter the full-share season price and number of weeks for a few CSAs near you. The calculator compares them per week, since seasons differ in length. Their shares may be bigger or smaller than yours, so treat it as a check, not a target.</p></details>
+  <details><summary>Is my data saved?</summary><p>Your numbers are saved in this browser on this device (local storage), so they're there next time. Nothing is uploaded. Clearing your browser data removes them.</p></details>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../timber-sale-tax-calculator/">timber sale tax calculator</a>, <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../self-employment-tax-calculator/">Self-employment tax</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/csa-pricing-engine.js"></script>
+<script src="../assets/csa-pricing-page.js"></script>
+</body>
+</html>

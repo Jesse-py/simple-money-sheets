@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employer Childcare Tax Credit Calculator (45F, Form 8882)</title>
+<meta name="description" content="Figure the 2026 employer-provided childcare credit on Form 8882: 40% (50% for small businesses) of childcare costs, up to $500,000 or $600,000 a year.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/employer-childcare-tax-credit-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Employer Childcare Tax Credit Calculator (45F, Form 8882)">
+<meta property="og:description" content="Figure the 2026 employer-provided childcare credit on Form 8882: 40% (50% for small businesses) of childcare costs, up to $500,000 or $600,000 a year.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/employer-childcare-tax-credit-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Employer Childcare Tax Credit Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/employer-childcare-tax-credit-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Employer Childcare Tax Credit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .checks label { display: block; font-weight: normal; margin: 6px 0; }
+  .rec { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Employer Childcare Tax Credit Calculator (Section 45F, Form 8882)</h1>
+  <p class="lede">If your business pays for childcare for its employees (its own center, reserved seats at a licensed provider, or a referral service), the federal credit under section 45F gives back part of the cost. From 2026 it's much bigger: <strong>40% of qualified costs (50% for a small business)</strong>, up to <strong>$500,000 a year ($600,000 for a small business)</strong>, against 25% and $150,000 before. Enter what you spend and get the Form 8882 lines.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">1. Your business</h2>
+    <div class="fields">
+      <div><label for="year">Tax year</label><select id="year"><option value="2026">2026</option><option value="2027">2027 (planning)</option><option value="2025">2025 or earlier (old rules, amended return)</option></select></div>
+    </div>
+    <p class="small muted" id="sbhelp">Small business test: your average annual gross receipts for the 5 tax years before this one, at most $32,000,000 for 2026 ($33,000,000 for 2027). Enter the years you have (a younger business uses the years it existed).</p>
+    <div class="fields" id="sbrow">
+      <div><label for="g1">Gross receipts, last year ($)</label><input id="g1" inputmode="decimal" autocomplete="off" placeholder="e.g. 4,200,000"></div>
+      <div><label for="g2">2 years ago ($)</label><input id="g2" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="g3">3 years ago ($)</label><input id="g3" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="g4">4 years ago ($)</label><input id="g4" inputmode="decimal" autocomplete="off"></div>
+      <div><label for="g5">5 years ago ($)</label><input id="g5" inputmode="decimal" autocomplete="off"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">2. The childcare facility</h2>
+    <p class="small muted">Your own center, or the licensed provider you contract with. The facility has to qualify either way.</p>
+    <div class="checks">
+      <label><input type="checkbox" id="licensed"> It meets state and local rules, including a childcare license.</label>
+      <label><input type="checkbox" id="principal"> Its main use is childcare (a licensed family child care home in the operator's own residence also counts).</label>
+      <label><input type="checkbox" id="open"> Enrollment is open to our employees this year.</label>
+      <label><input type="checkbox" id="hce"> Use of it (or eligibility to use it) doesn't favor highly compensated employees.</label>
+      <label><input type="checkbox" id="mainbiz"> Childcare is our own main business (for example, we run the center ourselves as our trade).</label>
+    </div>
+    <div class="fields" id="pctrow" hidden>
+      <div><label for="epct">Share of enrollees who are our employees' dependents (%)</label><input id="epct" inputmode="decimal" autocomplete="off" placeholder="e.g. 35"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">3. What you paid or incurred this year</h2>
+    <div class="fields">
+      <div><label for="cap">Building, buying, rehabilitating or expanding your own facility ($)</label><input id="cap" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="op">Running your own facility: staff, training, scholarships, supplies ($)</label><input id="op" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="con">Contracts with a licensed provider for care of your employees' children ($)</label><input id="con" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="mid">Contracts through an intermediary that places employees with licensed providers ($, from 2026)</label><input id="mid" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="rr">Childcare resource and referral services for employees ($)</label><input id="rr" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="pt">Childcare credit from a partnership, S corporation, estate or trust (K-1) ($)</label><input id="pt" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <p class="small muted">Count care at no more than its fair market value. Cash stipends or reimbursements paid to employees aren't on the list: the law counts amounts paid under a contract with a qualified facility (or an intermediary).</p>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load a small-business example</button> <button class="btn ghost" id="example2" type="button">Load a new-center example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Fill in your costs, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <div id="per"></div>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>What changed for 2026</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>2025 and earlier</th><th>2026</th><th>2027</th></tr></thead>
+      <tbody>
+        <tr><td>Credit rate on childcare costs</td><td>25%</td><td>40% (50% small business)</td><td>40% (50% small business)</td></tr>
+        <tr><td>Resource and referral costs</td><td>10%</td><td>10%</td><td>10%</td></tr>
+        <tr><td>Most credit a year</td><td>$150,000</td><td>$500,000 ($600,000 small business)</td><td>$515,943.67 ($619,132.40 small business)</td></tr>
+        <tr><td>Small business: 5-year average gross receipts at most</td><td>-</td><td>$32,000,000</td><td>$33,000,000</td></tr>
+        <tr><td>Contracts through an intermediary</td><td>don't count</td><td>count</td><td>count</td></tr>
+      </tbody>
+    </table></div>
+    <p>The new rules apply to amounts paid or incurred after December 31, 2025. The law also confirms that a facility you own or run jointly with other employers can qualify, so several small businesses can share one center or a block of reserved seats.</p>
+
+    <h2>What counts</h2>
+    <ul>
+      <li><strong>Your own facility:</strong> the cost to acquire, build, rehabilitate or expand depreciable property used as part of it (not anyone's home), and its operating costs, including staff training, scholarships, and higher pay for staff with more childcare training.</li>
+      <li><strong>Contracts with a qualified (licensed) facility</strong> to care for your employees' children, for example reserved seats or a subsidy paid to the center.</li>
+      <li><strong>From 2026, contracts with an intermediary</strong> that contracts with one or more qualified facilities for your employees.</li>
+      <li><strong>Resource and referral services</strong> (helping employees find care) under a contract, at 10%. These, like the facility, can't favor highly compensated employees.</li>
+    </ul>
+    <p><strong>Example (small business, 2026):</strong> a manufacturer with average gross receipts of $4.4 million pays a licensed center $60,000 for 10 reserved seats and $3,000 for a referral service. Credit: 50% &times; $60,000 + 10% &times; $3,000 = <strong>$30,300</strong> on Form 8882 line 8. Under the 2025 rules the same spending earned $15,300.</p>
+
+    <h2>If you build a center: basis and recapture</h2>
+    <p>The credit on construction or purchase costs reduces the facility's basis, so you depreciate less. And if the facility stops operating as a qualified childcare facility, or you sell your interest, within 10 years of the year it's placed in service, part of that credit is paid back as extra tax:</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Event happens in year</th><th>1-3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9-10</th><th>11+</th></tr></thead>
+      <tbody><tr><td>Share of the credit paid back</td><td>100%</td><td>85%</td><td>70%</td><td>55%</td><td>40%</td><td>25%</td><td>10%</td><td>0%</td></tr></tbody>
+    </table></div>
+    <p>A buyer who agrees in writing to take over the recapture liability avoids recapture on a sale, and a casualty loss that's rebuilt in a reasonable time doesn't trigger it. Recapture applies only to credit that actually reduced your tax. The calculator shows the amount for each year based on this year's credit; add the schedules if you claim construction costs in more than one year.</p>
+
+    <h2>Where it goes on your return</h2>
+    <ul>
+      <li><strong>Form 8882</strong> (Rev. December 2026): item A asks if you're an eligible small business; line 1 qualified childcare costs; line 2 the 40% or 50% rate; line 4 resource and referral costs; line 6 credit from pass-throughs; line 8 the credit, after the dollar limit.</li>
+      <li>Partnerships and S corporations stop at line 8 and pass the credit to owners on Schedule K. Everyone else carries line 8 to <strong>Form 3800, Part III, line 1k</strong>. Owners whose only childcare credit comes from a K-1 report it straight on Form 3800.</li>
+      <li>No double benefit: reduce the facility's basis by the credit on capital costs, and your deductions for the other costs by the credit on them (26 U.S.C. 45F(f)).</li>
+      <li>It's part of the general business credit: it reduces income tax, isn't refunded, and unused credit carries back 1 year and forward 20 (26 U.S.C. 39). You can claim it within 3 years of the return's due date, on an original or amended return.</li>
+      <li>Controlled groups and businesses under common control are one taxpayer for the limit; each member claims its share and attaches a statement.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>Does a dependent care FSA count?</strong> No. Salary reductions into a dependent care assistance plan aren't a contract with a childcare facility. The two can sit side by side; just don't count the same dollars twice.</p>
+    <p><strong>We're a childcare center. Can we claim it for our own staff's children?</strong> Yes, if at least 30% of your enrollees are your employees' dependents and the other tests are met. Most centers fall short of 30%, which is why the calculator asks.</p>
+    <p><strong>Is the 50% rate automatic for a small business?</strong> It depends on the gross receipts test: the average of your annual gross receipts for the 5 tax years before this one, at most $32 million for 2026 (448(c), with 5 years in place of 3). Related businesses that count as one employer add their receipts together.</p>
+    <p><strong>What doesn't this cover?</strong> Short or fiscal tax years, how a partnership splits the credit, the tax-liability limit on general business credits (Form 3800), and state childcare credits (several states have their own). It isn't tax advice.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/45F" rel="noopener">45F</a> (as amended by Pub. L. 119-21 section 70401) and <a href="https://www.law.cornell.edu/uscode/text/26/39" rel="noopener">39</a>.</li>
+      <li>IRS <a href="https://www.irs.gov/businesses/small-businesses-self-employed/employer-provided-child-care-credit-tax-year-2026-and-later" rel="noopener">Employer-provided child care credit: tax year 2026 and later</a> and <a href="https://www.irs.gov/businesses/small-businesses-self-employed/employer-provided-child-care-credit-tax-year-2025-and-earlier" rel="noopener">tax year 2025 and earlier</a>.</li>
+      <li>IRS <a href="https://www.irs.gov/forms-pubs/about-form-8882" rel="noopener">Form 8882 and its instructions</a> (Rev. December 2026): items A-B, lines 1-10, Form 3800 line 1k, recapture.</li>
+      <li>IRS <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">Rev. Proc. 2025-32</a> section 4.30 ($32,000,000 for 2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">Rev. Proc. 2026-35</a> sections 3.09 and 3.32 (2027 limits, $33,000,000).</li>
+    </ul>
+    <p class="small muted">Checked against the law, the IRS pages, the Form 8882 instructions (Rev. December 2026) and both revenue procedures on December 14, 2026. Federal rules only; not tax advice.</p>
+  </article>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Are you a childcare center, a resource and referral agency, or a benefits broker showing employers what childcare benefits really cost? We can set up this calculator for your site with your organization's name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The rules are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-employer-childcare-tax-credit-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Childcare%20credit%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-employer-childcare-tax-credit-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../cacfp-home-daycare-reimbursement-calculator/">CACFP home daycare reimbursement calculator</a>, <a href="../daycare-time-space-percentage-calculator/">daycare time-space percentage calculator</a>, <a href="../nanny-tax-w2-schedule-h-calculator/">nanny tax calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/childcare-credit-engine.js"></script>
+<script>
+(function () {
+  const E = window.ChildcareCreditEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const COSTS = [['cap', 'capital'], ['op', 'operating'], ['con', 'contract'], ['mid', 'intermediate'], ['rr', 'rr'], ['pt', 'passThrough']];
+
+  function clear() { for (const id of ['stats', 'lines', 'per', 'tips']) $(id).innerHTML = ''; $('note').textContent = ''; }
+  function fail(text, el) { clear(); $('msg').textContent = text; if (el) el.focus(); }
+  function showRows() {
+    const old = $('year').value === '2025';
+    $('sbrow').hidden = old; $('sbhelp').hidden = old;
+    $('pctrow').hidden = !$('mainbiz').checked;
+  }
+
+  function go() {
+    clear();
+    const year = Number($('year').value);
+    const x = {};
+    for (const [id, k] of COSTS) {
+      const v = E.num($(id).value);
+      if (Number.isNaN(v)) return fail('Enter each amount as a number, or leave it blank.', $(id));
+      x[k] = v;
+    }
+    const spent = x.capital + x.operating + x.contract + x.intermediate + x.rr;
+    if (!spent && !x.passThrough) return fail('Enter at least one childcare cost you paid or incurred this year.', $('con'));
+
+    let sb = { applies: false, ok: false };
+    if (year !== 2025) {
+      const g = [];
+      for (let i = 1; i <= 5; i++) {
+        const raw = $('g' + i).value.trim();
+        if (raw === '') continue;
+        const v = E.num(raw);
+        if (Number.isNaN(v)) return fail('Enter gross receipts as numbers, or leave a year blank.', $('g' + i));
+        g.push(v);
+      }
+      sb = E.smallBusiness(g, year);
+    }
+
+    const problems = [];
+    if (spent - x.rr > 0) {
+      const fac = E.facility({ licensed: $('licensed').checked, principalUse: $('principal').checked, openToEmployees: $('open').checked, noHcePreference: $('hce').checked,
+        principalBusiness: $('mainbiz').checked, employeeEnrolleePct: E.num($('epct').value) });
+      if (fac.problems.includes('licensed')) problems.push('The facility has to meet state and local rules, including a childcare license.');
+      if (fac.problems.includes('principalUse')) problems.push('The facility\'s main use has to be childcare (unless it\'s the operator\'s own home).');
+      if (fac.problems.includes('open')) problems.push('Enrollment has to be open to your employees during the year.');
+      if (fac.problems.includes('hce')) problems.push('The facility and any referral service can\'t favor highly compensated employees.');
+      if (fac.problems.includes('thirty')) problems.push('When childcare is your own main business, at least 30% of enrollees have to be your employees\' dependents.');
+    } else if (x.rr && !$('hce').checked) problems.push('Resource and referral services can\'t favor highly compensated employees.');
+    if (problems.length) {
+      $('msg').textContent = 'Based on your answers, these costs don\'t qualify yet, so they earn no credit.';
+      $('tips').innerHTML = '<h3>What to fix</h3><ul>' + problems.map(t => `<li>${t}</li>`).join('') + '</ul>';
+      return;
+    }
+
+    const F = E.form(x, year, sb.ok);
+    $('msg').textContent = `${year === 2025 ? '2025 (or earlier)' : year} employer-provided childcare credit: ${money(F.l8)} (Form 8882 line 8).`;
+    $('stats').innerHTML = [
+      stat('Credit (line 8)', money(F.l8), F.l8 > 0),
+      stat('Credit rate', F.rate + '%'),
+      stat('Most credit this year', money(F.limit)),
+    ].join('');
+    const L = [
+      ['A Eligible small business?', year === 2025 ? 'not on the form before 2026' : sb.ok ? 'Yes' : 'No'],
+      ['1 Qualified childcare expenditures', money(F.l1)],
+      ['2 Rate', F.l2 + '%'],
+      ['3 Line 1 x line 2', money(F.l3)],
+      ['4 Resource and referral expenditures', money(F.l4)],
+      ['5 Line 4 x 10%', money(F.l5)],
+      ['6 Credit from partnerships, S corporations, estates and trusts', money(F.l6)],
+      ['7 Lines 3 + 5 + 6', money(F.l7)],
+      ['8 Credit (smaller of line 7 or ' + money(F.limit) + ')', money(F.l8)],
+    ];
+    $('lines').innerHTML = '<h3>Form 8882</h3><div class="table-scroll"><table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody>' +
+      L.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody></table></div>';
+
+    let per = '';
+    if (F.capitalCredit > 0) {
+      per += `<h3>Construction or purchase costs</h3><p>${money(F.capitalCredit)} of the credit comes from capital costs: reduce the facility's basis by that amount. If the facility stops qualifying or you sell your interest, you pay back:</p><div class="table-scroll"><table><thead><tr><th>Year</th>` +
+        F.recapture.map(r => `<th>${r.year}</th>`).join('') + '<th>11+</th></tr></thead><tbody><tr><td>Recapture</td>' + F.recapture.map(r => `<td>${money(r.amount)}</td>`).join('') + '<td>$0.00</td></tr></tbody></table></div>' +
+        '<p class="small muted">Year 1 is the tax year the facility is placed in service.</p>';
+    }
+    $('per').innerHTML = per;
+
+    const tips = [];
+    if (sb.applies && sb.years) tips.push(sb.ok ? `Average gross receipts ${money(sb.average)} over ${sb.years} year${sb.years === 1 ? '' : 's'}: at most ${money(sb.threshold)}, so the 50% rate and higher limit apply (check yes on item A). Related businesses add their receipts together.`
+      : `Average gross receipts ${money(sb.average)} is over ${money(sb.threshold)}, so the 40% rate and ${money(E.YEARS[year].limit)} limit apply.`);
+    if (sb.applies && !sb.years) tips.push('No gross receipts entered, so this uses the 40% rate. Enter them to see if the 50% small-business rate applies.');
+    if (F.capped) tips.push(`Line 7 is over the ${money(F.limit)} limit, so ${money(F.l7 - F.l8)} of credit is lost for this year (it doesn't carry over).`);
+    if (F.intermediateIgnored) tips.push(`${money(F.intermediateIgnored)} paid through an intermediary isn't counted: intermediary contracts count only for amounts paid or incurred after 2025.`);
+    if (F.otherCredit > 0) tips.push(`Reduce your deductions for the operating, contract and referral costs by the credit on them (${money(F.otherCredit)}).`);
+    tips.push('File Form 8882 with your return (partnerships and S corporations pass line 8 to owners on Schedule K); line 8 goes to Form 3800, Part III, line 1k.');
+    tips.push('Keep the provider contracts, invoices, license, and enrollment records with your tax records.');
+    $('tips').innerHTML = '<h3>Next steps</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    const R = E.YEARS[year];
+    $('note').textContent = `${year === 2025 ? '2025 and earlier' : year} rules: ${R.rate}%${R.receipts ? ' (' + R.small + '% small business)' : ''} of qualified childcare costs + 10% of resource and referral costs, up to ${money(R.limit)}${R.receipts ? ' (' + money(R.smallLimit) + ' small business)' : ''}. 26 U.S.C. 45F, Form 8882 instructions (Rev. December 2026). Federal rules only; not tax advice.`;
+  }
+
+  function fill(v) {
+    for (const id of ['g1', 'g2', 'g3', 'g4', 'g5', 'cap', 'op', 'con', 'mid', 'rr', 'pt', 'epct']) $(id).value = v[id] || '';
+    for (const id of ['licensed', 'principal', 'open', 'hce']) $(id).checked = true;
+    $('mainbiz').checked = false;
+    $('year').value = '2026';
+    showRows();
+    go();
+  }
+  function example() { fill({ g1: '4800000', g2: '4600000', g3: '4400000', g4: '4200000', g5: '4000000', con: '60000', rr: '3000' }); }
+  function example2() { fill({ g1: '95000000', g2: '90000000', g3: '88000000', cap: '900000', op: '400000' }); }
+  $('year').addEventListener('change', showRows);
+  $('mainbiz').addEventListener('change', showRows);
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  $('example2').addEventListener('click', example2);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  showRows();
+  window.ChildcareCreditPage = { go, example, example2, fill };
+})();
+</script>
+</body>
+</html>

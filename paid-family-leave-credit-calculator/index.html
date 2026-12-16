@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid Family Leave Tax Credit Calculator (45S, Form 8994)</title>
+<meta name="description" content="Figure the employer credit for paid family and medical leave on Form 8994: 12.5% to 25% of leave pay or of paid leave insurance premiums, 2026 rules.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/paid-family-leave-credit-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Paid Family Leave Tax Credit Calculator (45S, Form 8994)">
+<meta property="og:description" content="Figure the employer credit for paid family and medical leave on Form 8994: 12.5% to 25% of leave pay or of paid leave insurance premiums, 2026 rules.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/paid-family-leave-credit-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Paid Family Leave Tax Credit Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/paid-family-leave-credit-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Paid Family Leave Tax Credit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  .emp { border: 1px solid #d5dde5; border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; min-width: 0; }
+  .emp legend { font-weight: 600; padding: 0 4px; }
+  .emp .rm { margin-top: 10px; }
+  .checks label { display: block; font-weight: normal; margin: 6px 0; }
+  .bad { color: #a12a2a; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Paid Family Leave Tax Credit Calculator (Section 45S, Form 8994)</h1>
+  <p class="lede">If your business pays employees during family or medical leave, the federal credit under section 45S gives back <strong>12.5% to 25%</strong> of that leave pay. From 2026 the credit is permanent, it also covers <strong>premiums for paid leave insurance</strong>, and the employee rules changed. Check your policy, enter each employee who took leave or your insurance premium, and get the Form 8994 lines.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">1. Your written leave policy</h2>
+    <div class="fields">
+      <div><label for="year">Tax year</label><select id="year"><option value="2026">2026</option><option value="2027">2027 (planning)</option></select></div>
+      <div><label for="pweeks">Weeks of paid family and medical leave a year for full-time employees</label><input id="pweeks" inputmode="decimal" autocomplete="off" placeholder="e.g. 4"></div>
+      <div><label for="prate">Your policy pays (% of normal wages)</label><input id="prate" inputmode="decimal" autocomplete="off" placeholder="e.g. 75"></div>
+      <div><label for="pstate">A state program also pays (% of wages, optional)</label><input id="pstate" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="fmlaOnly"> The leave is set aside for family and medical leave reasons only (birth or adoption, a serious health condition, caring for a seriously ill spouse, child or parent, military family reasons), not general PTO, vacation or sick time.</label>
+      <label><input type="checkbox" id="written"> The policy is in writing and was in place before the leave was taken.</label>
+      <label><input type="checkbox" id="sixMonth"> We count employees after 6 months on the job (the 2026 election), not 12.</label>
+      <label for="nonint">Do any qualifying employees fall outside the federal FMLA (for example, you have under 50 employees, or they work under 1,250 hours a year)?</label>
+      <select id="nonint"><option value="na">No, the FMLA covers all of them</option><option value="yes">Yes, and the policy has the "non-interference" wording</option><option value="no">Yes, and the policy doesn't have that wording</option></select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">2. Employees who took paid leave (wage method)</h2>
+    <p class="small muted">One entry per employee who was paid for family or medical leave this year. Normal weekly pay leaves out overtime that isn't regularly scheduled and discretionary bonuses. Count only what your business paid: leave paid by a state program, or by an insurance policy whose premium you claim below, doesn't count here.</p>
+    <div id="emps"></div>
+    <p><button class="btn ghost" id="add" type="button">Add an employee</button></p>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">3. Paid leave insurance premiums (premium method, new for 2026)</h2>
+    <div class="fields">
+      <div><label for="prem">Premiums paid or incurred this year ($)</label><input id="prem" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="share">Share of the premium for qualifying leave and qualifying employees (%)</label><input id="share" inputmode="decimal" autocomplete="off" placeholder="100"></div>
+      <div><label for="irate">The insurance pays (% of normal wages)</label><input id="irate" inputmode="decimal" autocomplete="off" placeholder="e.g. 60"></div>
+    </div>
+    <p class="small muted">If the policy also covers other leave (for example short-term disability for non-FMLA reasons) or employees who don't qualify, enter only the qualifying share (a "blended premium" has to be split by a reasonable, written method: Notice 2026-28).</p>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the IRS example</button> <button class="btn ghost" id="example2" type="button">Load an insurance example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Fill in your policy and the leave you paid, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <div id="per"></div>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Keep the records the IRS asks for</h3>
+    <p>The <strong>Paid Leave Credit Record</strong> for Excel logs each employee's leave (dates, reason, hours, pay), checks the 6- or 12-month, 20-hour and prior-year pay tests, caps each employee at 12 weeks, splits a blended insurance premium, and fills in the Form 8994 worksheet (Parts 1 and 2), with a filled-in sample.</p>
+    <p><a class="btn" data-product="paidLeaveRecord" data-goatcounter-click="buy-paid-leave-record">Get the record (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <article>
+    <h2>Who can claim it</h2>
+    <p>Any employer (of any size) with a <strong>written policy</strong> that, for every qualifying employee:</p>
+    <ul>
+      <li>gives at least <strong>2 weeks a year</strong> of paid family and medical leave (a part-time employee gets at least a proportional amount: 20 hours a week against 40 means at least 1 week);</li>
+      <li>pays at least <strong>50% of normal wages</strong> during that leave; from 2026, pay from a state program (such as a state paid family leave fund) counts toward the 50% and the 2 weeks;</li>
+      <li>sets the leave aside for FMLA reasons only. General PTO, vacation or sick time that can also be used for family leave doesn't count, even when someone uses it for a new baby;</li>
+      <li>includes "non-interference" wording if any qualifying employee isn't covered by the federal FMLA (common for small employers). The Form 8994 instructions give sample wording.</li>
+    </ul>
+    <p>The policy can't leave out a group of qualifying employees (for example union employees), and it must be in place (adopted and effective) before the leave is taken.</p>
+
+    <h2>Qualifying employees (2026 rules)</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Test</th><th>2026 and later</th></tr></thead>
+      <tbody>
+        <tr><td>Time on the job</td><td>1 year, or 6 months if you choose (new)</td></tr>
+        <tr><td>Hours</td><td>customarily 20 hours a week or more (new)</td></tr>
+        <tr><td>Last year's pay (annualized; pro rata for part-time)</td><td>at most $96,000 for a 2026 credit (2025 pay), $102,000 for 2027 (2026 pay)</td></tr>
+      </tbody>
+    </table></div>
+    <p>Leave paid before someone becomes a qualifying employee doesn't count, even if the policy pays it.</p>
+
+    <h2>How much the credit is</h2>
+    <p>The percentage depends on how much of normal pay the policy pays: 12.5% at 50%, plus 0.25 point for each point above 50%, up to 25% at 100%.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Policy pays</th><th>50%</th><th>60%</th><th>67%</th><th>75%</th><th>90%</th><th>100%</th></tr></thead>
+      <tbody><tr><td>Credit rate</td><td>12.5%</td><td>15%</td><td>16.75%</td><td>18.75%</td><td>22.5%</td><td>25%</td></tr></tbody>
+    </table></div>
+    <p><strong>Wage method:</strong> the rate times the leave pay you gave each qualifying employee, for at most 12 weeks per employee per year, and never more than their normal pay for the hours of leave. <strong>IRS example (Form 8994 instructions, Examples 16 and 17):</strong> a policy pays 75% of normal pay, and 100% after 10 years of service. Employee A (12 years, $1,000 a week) takes 4 weeks and gets $4,000: 25% = $1,000. Employee B (5 years, $1,000 a week) takes 2 weeks and gets $1,500: 18.75% = $281.25. Total credit <strong>$1,281.25</strong>. The "IRS example" button loads it.</p>
+    <p><strong>Premium method (new for 2026):</strong> if you buy paid leave insurance, the rate times the premiums you paid or incurred for qualifying coverage during the year, whether or not anyone took leave. A $10,000 premium for a policy paying 75% of wages gives 18.75% = <strong>$1,875</strong>. Leave that a state requires or pays, coverage for employees who don't qualify, and non-FMLA leave have to be split out first. You can use both methods, but never for the same leave: if the insurance pays a benefit whose premium you claimed, that benefit can't also go in the wage method.</p>
+
+    <h2>State paid leave programs</h2>
+    <p>In states with a paid family leave program (for example California, New York, New Jersey, Washington, Massachusetts and others), the state benefit itself never earns the credit, and neither does a premium for state-required coverage. What changed for 2026 is eligibility: the state benefit now counts toward your policy meeting the 2-week and 50% tests, so a policy that tops up a 50% state benefit with another 30% qualifies. Which rate sets the percentage for that top-up isn't settled yet: the IRS says proposed regulations are coming. This calculator shows the cautious figure (12.5% when your own share is under 50%) and, beside it, the figure using the combined rate.</p>
+
+    <h2>Where it goes on your return</h2>
+    <ul>
+      <li><strong>Form 8994</strong> (Rev. December 2026): questions A-D about your policy, line 1a for the wage method, line 1b for premiums, line 2 for credit from a partnership or S corporation, line 3 the total.</li>
+      <li>Partnerships and S corporations file Form 8994 and pass the credit to owners on Schedule K and K-1. Everyone else carries line 3 to <strong>Form 3800, Part III, line 4j</strong>.</li>
+      <li>Reduce your deduction for wages (or for the premiums) by the credit (26 U.S.C. 280C(a)), so the after-tax gain is a bit less than the credit.</li>
+      <li>It's part of the general business credit: it reduces income tax, isn't refunded, and unused credit carries back 1 year and forward 20 (26 U.S.C. 39). You can claim it, or choose not to, within 3 years of the return's due date.</li>
+    </ul>
+
+    <h2>Records to keep</h2>
+    <p>The IRS asks you to keep, for each claim: each qualifying employee's name and Social Security number, the leave wages paid, the applicable percentage, the employer's name and EIN, and the leave policy itself; for the premium method, the insurance policy, the premiums, and how you split any blended premium.</p>
+
+    <h2>Questions</h2>
+    <p><strong>Does a short-term disability plan count?</strong> It can, for leave for the employee's own serious health condition, if the plan (with any other employer-paid leave) meets the 2-week and 50% tests for every qualifying employee. A waiting period or a pre-existing condition exclusion can mean it doesn't cover all of them; the Form 8994 instructions (Examples 2 and 3) show how a self-paid backup fixes that.</p>
+    <p><strong>We pay 100% for parental leave and 60% for everything else.</strong> Each part of the policy is tested on its own, and each employee's leave gets the rate for that kind of leave: enter the rate per employee.</p>
+    <p><strong>Is this the same as the 2020-2021 COVID leave credits?</strong> No. Those were payroll tax credits on Form 941 and they're over. This is an income tax credit.</p>
+    <p><strong>What doesn't this cover?</strong> Fiscal-year details, controlled groups (they're one employer for these tests), 501(c)(3) organizations (their wages aren't FUTA wages, so no credit), and wages already used for another business credit. It isn't tax advice.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/45S" rel="noopener">45S</a> (as amended by Pub. L. 119-21 section 70304, for tax years beginning after December 31, 2025), <a href="https://www.law.cornell.edu/uscode/text/26/280C" rel="noopener">280C(a)</a> and <a href="https://www.law.cornell.edu/uscode/text/26/39" rel="noopener">39</a>.</li>
+      <li>IRS <a href="https://www.irs.gov/forms-pubs/about-form-8994" rel="noopener">Form 8994 and its instructions</a> (Rev. December 2026): the qualifying employee tests and pay limits ($96,000 for 2026, $102,000 for 2027), the policy rules, Examples 14-17, the worksheet, Form 3800 line 4j.</li>
+      <li>IRS <a href="https://www.irs.gov/pub/irs-drop/n-26-28.pdf" rel="noopener">Notice 2026-28</a> (premium method, blended premiums, using both methods) and Notice 2018-71.</li>
+    </ul>
+    <p class="small muted">Checked against the law, Notice 2026-28 and the Form 8994 instructions (Rev. December 2026) on December 14, 2026. Federal rules only; not tax advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../nanny-tax-w2-schedule-h-calculator/">nanny tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../budget-calculator/">budget calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/paid-leave-credit-engine.js"></script>
+<script>
+(function () {
+  const E = window.PaidLeaveCreditEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = n => (Math.round(n * 100) / 100) + '%';
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const FIELDS = [
+    ['name', 'Name or role (optional)', 'e.g. Office manager'], ['weekly', 'Normal pay per week ($)', 'e.g. 1,000'],
+    ['hours', 'Hours a week they usually work', 'e.g. 40'], ['weeks', 'Weeks of paid family or medical leave this year', 'e.g. 4'],
+    ['rate', 'Your pay on leave (% of normal; blank = policy rate)', 'policy rate'], ['paid', 'Leave pay you actually paid ($, optional)', 'figured from the rate'],
+    ['months', 'Months on the job when the leave started', 'e.g. 30'], ['prior', 'Their pay last year, annualized ($)', 'e.g. 52,000'],
+  ];
+  const KEYS = { weekly: 'weeklyPay', hours: 'hoursPerWeek', weeks: 'weeksLeave', rate: 'rate', paid: 'leavePaid', months: 'monthsEmployed', prior: 'priorComp' };
+  const WHY = { tenure: 'not on the job long enough when the leave started', hours: 'usually works under 20 hours a week', pay: 'last year\'s pay is over the limit' };
+  let count = 0;
+
+  function addEmp(v) {
+    count++;
+    const i = count, f = document.createElement('fieldset');
+    f.className = 'emp';
+    f.dataset.emp = i;
+    f.innerHTML = `<legend>Employee</legend><div class="fields">` +
+      FIELDS.map(([k, label, ph]) => `<div><label for="${k}${i}">${label}</label><input id="${k}${i}" ${k === 'name' ? '' : 'inputmode="decimal" '}autocomplete="off" placeholder="${ph}"></div>`).join('') +
+      `</div><button type="button" class="btn ghost rm" data-rm="${i}">Remove this employee</button>`;
+    $('emps').appendChild(f);
+    f.querySelector('[data-rm]').addEventListener('click', () => { f.remove(); legends(); });
+    f.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+    if (v) for (const [k, val] of Object.entries(v)) $(k + i).value = val;
+    legends();
+  }
+  function legends() {
+    const all = document.querySelectorAll('.emp');
+    all.forEach((f, n) => { f.querySelector('legend').textContent = 'Employee ' + (n + 1); f.querySelector('[data-rm]').hidden = all.length === 1; });
+  }
+  function clear() { for (const id of ['stats', 'lines', 'per', 'tips']) $(id).innerHTML = ''; $('note').textContent = ''; }
+  function fail(text, el) { clear(); $('msg').textContent = text; if (el) el.focus(); }
+
+  function go() {
+    clear();
+    const year = Number($('year').value), sixMonth = $('sixMonth').checked;
+    const P = { weeks: E.num($('pweeks').value), rate: E.num($('prate').value), statePct: E.num($('pstate').value) };
+    for (const [k, id] of [['weeks', 'pweeks'], ['rate', 'prate'], ['statePct', 'pstate']]) if (Number.isNaN(P[k])) return fail('Enter your policy\'s weeks and rates as numbers.', $(id));
+    if (!P.rate) return fail('Enter the % of normal wages your policy pays on leave.', $('prate'));
+    const ni = $('nonint').value;
+    const pol = E.policy({ weeks: P.weeks, rate: P.rate, statePct: P.statePct, fmlaOnly: $('fmlaOnly').checked, nonInterference: ni === 'na' ? null : ni === 'yes' });
+    const problems = [];
+    if (!$('written').checked) problems.push('The policy has to be in writing and in place (adopted and effective) before the leave is taken.');
+    if (pol.problems.includes('fmla')) problems.push('The leave has to be set aside for FMLA reasons only. General PTO, vacation or sick leave doesn\'t qualify, even when it\'s used for family leave.');
+    if (pol.problems.includes('weeks')) problems.push('The policy has to give full-time qualifying employees at least 2 weeks of paid family and medical leave a year (part-time: at least a proportional amount).');
+    if (pol.problems.includes('rate')) problems.push('The policy (plus any state program paying at the same time) has to pay at least 50% of normal wages.');
+    if (pol.problems.includes('noninterference')) problems.push('Because some qualifying employees aren\'t covered by the FMLA, the written policy needs the "non-interference" wording (sample wording is in the Form 8994 instructions). Add it before the next leave.');
+    if (problems.length) {
+      $('msg').textContent = 'Based on your answers, the policy doesn\'t meet the rules yet, so there is no credit (Form 8994 says to stop at questions A, B or D).';
+      $('tips').innerHTML = '<h3>What to fix</h3><ul>' + problems.map(t => `<li>${t}</li>`).join('') + '</ul><p class="small">Fix the policy and the credit applies to leave taken after the new policy is in place.</p>';
+      return;
+    }
+
+    const list = [], names = [];
+    const sets = [...document.querySelectorAll('.emp')];
+    for (let n = 0; n < sets.length; n++) {
+      const i = sets[n].dataset.emp, label = 'Employee ' + (n + 1);
+      const e = {};
+      for (const [k, key] of Object.entries(KEYS)) {
+        const v = E.num($(k + i).value);
+        if (Number.isNaN(v)) return fail(`${label}: enter each amount as a number, or leave it blank.`, $(k + i));
+        e[key] = v;
+      }
+      if (!e.weeksLeave && !e.weeklyPay) continue;
+      if (!e.weeklyPay) return fail(`${label}: enter their normal pay per week.`, $('weekly' + i));
+      if (!e.weeksLeave) return fail(`${label}: enter the weeks of leave they took.`, $('weeks' + i));
+      if (!e.hoursPerWeek) return fail(`${label}: enter the hours a week they usually work.`, $('hours' + i));
+      if (!e.monthsEmployed) return fail(`${label}: enter how many months they had worked for you when the leave started.`, $('months' + i));
+      if (!e.rate) e.rate = P.rate;
+      if (e.rate + P.statePct < 50) return fail(`${label}: leave paid at under 50% of normal wages doesn't meet the policy rules.`, $('rate' + i));
+      if (!e.leavePaid) delete e.leavePaid;
+      e.statePct = P.statePct;
+      list.push(e);
+      names.push($('name' + i).value.trim() || label);
+    }
+    const prem = { premium: E.num($('prem').value), creditablePct: $('share').value.trim() === '' ? 100 : E.num($('share').value), rate: E.num($('irate').value) };
+    for (const [k, id] of [['premium', 'prem'], ['creditablePct', 'share'], ['rate', 'irate']]) if (Number.isNaN(prem[k])) return fail('Enter the insurance amounts as numbers, or leave them blank.', $(id));
+    if (prem.creditablePct > 100) return fail('The qualifying share of the premium is at most 100%.', $('share'));
+    const prems = [];
+    if (prem.premium) {
+      if (!prem.rate) return fail('Enter the % of normal wages the insurance pays.', $('irate'));
+      if (prem.rate < 50) return fail('Insurance paying under 50% of normal wages doesn\'t meet the policy rules by itself.', $('irate'));
+      prems.push(prem);
+    }
+    if (!list.length && !prems.length) return fail('Enter at least one employee who took paid leave, or your paid leave insurance premium.', $('weekly' + document.querySelector('.emp').dataset.emp));
+
+    const F = E.form(list, prems, year, sixMonth);
+    const range = F.l3High > F.l3;
+    $('msg').textContent = `${year} paid family and medical leave credit: ${money(F.l3)}${range ? ' to ' + money(F.l3High) : ''} (Form 8994 line 3).`;
+    $('stats').innerHTML = [
+      stat('Credit (line 3)', money(F.l3) + (range ? ' to ' + money(F.l3High) : ''), F.l3 > 0),
+      stat('Wage method (line 1a)', money(F.l1a)),
+      stat('Premium method (line 1b)', money(F.l1b)),
+    ].join('');
+    const L = [
+      ['A-D Policy questions', 'Yes to all four'],
+      ['1a Credit for wages paid during leave', money(F.l1a) + (F.l1aHigh > F.l1a ? ' (' + money(F.l1aHigh) + ' using the combined state + employer rate)' : '')],
+      ['1b Credit for paid leave insurance premiums', money(F.l1b)],
+      ['2 Credit from partnerships and S corporations', money(F.l2)],
+      ['3 Total (to Form 3800, Part III, line 4j)', money(F.l3)],
+    ];
+    $('lines').innerHTML = '<h3>Form 8994</h3><div class="table-scroll"><table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody>' +
+      L.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody></table></div>';
+    let per = '';
+    if (F.rows.length) {
+      per += '<h3>Each employee (worksheet Part 1)</h3><div class="table-scroll"><table><thead><tr><th>Employee</th><th>Qualifies?</th><th>Leave pay counted</th><th>Credit rate</th><th>Credit</th></tr></thead><tbody>' +
+        F.rows.map((r, n) => {
+          const why = r.q.reasons.map(k => WHY[k]).join('; ');
+          const rate = r.pctHigh > r.pctLow ? `${pct(r.pctLow)} to ${pct(r.pctHigh)}` : pct(r.pctLow);
+          const cr = r.creditHigh > r.creditLow ? `${money(r.creditLow)} to ${money(r.creditHigh)}` : money(r.creditLow);
+          const notes = [r.overTwelve ? `only 12 of ${r.weeks} weeks count` : '', r.capped ? 'capped at normal pay' : ''].filter(Boolean).join('; ');
+          return `<tr><td>${esc(names[n])}</td><td>${r.q.ok ? 'Yes' : '<span class="bad">No: ' + why + '</span>'}</td><td>${money(r.counted)}${notes ? ' (' + notes + ')' : ''}</td><td>${r.q.ok ? rate : '-'}</td><td>${cr}</td></tr>`;
+        }).join('') + '</tbody></table></div>';
+    }
+    if (F.pols.length) {
+      const p = F.pols[0];
+      per += `<h3>Insurance (worksheet Part 2)</h3><p>${money(p.amount)} premium &times; ${pct(p.share)} qualifying share = ${money(p.counted)} &times; ${pct(p.pct)} = <strong>${money(p.credit)}</strong></p>`;
+    }
+    $('per').innerHTML = per;
+
+    const tips = [];
+    const out = F.rows.filter(r => !r.q.ok).length;
+    if (out) tips.push(`${out} employee${out === 1 ? ' doesn\'t' : 's don\'t'} qualify, so their leave pay earns no credit (your policy still has to cover everyone who does qualify).`);
+    if (F.rows.some(r => r.q.ok && r.q.partTime)) tips.push('Part-time employees (under 30 hours a week) qualify at 20 hours or more, and the policy must give them at least a proportional amount of leave.');
+    if (range) tips.push('A state program pays part of the leave. The cautious figure uses 12.5% for your top-up; the higher one uses the combined rate. The IRS hasn\'t said which applies yet (proposed regulations are pending), so ask your preparer before claiming the higher one.');
+    if (F.rows.length && F.pols.length) tips.push('You used both methods. Don\'t count leave pay that the insurance funded: that leave belongs to the premium credit only.');
+    tips.push(`Reduce your deduction for wages${F.pols.length ? ' and premiums' : ''} by the credit (26 U.S.C. 280C(a)).`);
+    tips.push('Keep each employee\'s name and SSN, leave wages, the percentage, your EIN and the written policy with your records.');
+    $('tips').innerHTML = '<h3>Next steps</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    $('note').textContent = `${year} rules: qualifying employees worked for you ${sixMonth ? '6 months' : '1 year'} or more, usually 20+ hours a week, with last year's pay at most ${money(E.COMP_LIMIT[year])}; 12.5% to 25% credit rate; 12 weeks per employee. 26 U.S.C. 45S, Notice 2026-28, Instructions for Form 8994 (Rev. December 2026). Federal rules only; not tax advice.`;
+  }
+
+  function policy(weeks, rate, state) {
+    $('year').value = '2026';
+    $('pweeks').value = weeks; $('prate').value = rate; $('pstate').value = state || '';
+    $('fmlaOnly').checked = true; $('written').checked = true; $('sixMonth').checked = false; $('nonint').value = 'na';
+    $('prem').value = ''; $('share').value = ''; $('irate').value = '';
+    $('emps').innerHTML = '';
+  }
+  function example() {
+    policy('4', '75');
+    addEmp({ name: 'Employee A (12 years)', weekly: '1000', hours: '40', weeks: '4', rate: '100', months: '144', prior: '52000' });
+    addEmp({ name: 'Employee B (5 years)', weekly: '1000', hours: '40', weeks: '2', rate: '75', months: '60', prior: '52000' });
+    go();
+  }
+  function example2() {
+    policy('6', '75');
+    addEmp();
+    $('prem').value = '10000'; $('share').value = '100'; $('irate').value = '75';
+    go();
+  }
+  $('add').addEventListener('click', () => addEmp());
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  $('example2').addEventListener('click', example2);
+  addEmp();
+  window.PaidLeavePage = { go, example, example2, addEmp, policy };
+})();
+</script>
+</body>
+</html>

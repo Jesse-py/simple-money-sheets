@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing Crew Share Calculator: Trip Settlement and 1099 Box 5</title>
+<meta name="description" content="Free crew share calculator for fishing boats: settle a trip from the catch, expenses, boat share and crew shares, with each member's 1099-MISC box 5 amount.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/fishing-crew-share-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Fishing Crew Share Calculator: Trip Settlement and 1099 Box 5">
+<meta property="og:description" content="Free crew share calculator for fishing boats: settle a trip from the catch, expenses, boat share and crew shares, with each member's 1099-MISC box 5 amount.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/fishing-crew-share-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Fishing crew share calculator", "item": "https://simpletoolshop.com/simple-money-sheets/fishing-crew-share-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Fishing Crew Share Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  #calc .fields { align-items: end; }
+  table.crew input { width: 100%; min-width: 70px; }
+  tr.sub td, tr.sub th { border-top: 1px solid var(--border); }
+  tr.grand td, tr.grand th { border-top: 2px solid var(--border); font-weight: 700; }
+  #split th[scope="row"] { font-weight: 400; text-align: left; }
+  @media print {
+    header.site, footer.site, .cta, .no-print, details, .card.info { display: none !important; }
+    .card { border: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Fishing crew share calculator</h1>
+  <p class="lede">Settle a fishing trip on the share (lay) system. Enter what the catch sold for, the trip expenses, the boat's share and each crew member's shares; you get the net stock, the value of one share, every member's pay after advances, and the amount that goes in box 5 of their Form 1099-MISC. Print it as the trip's settlement sheet. It runs in your browser and saves your numbers on this device only; nothing is sent anywhere, and there's no sign-up.</p>
+
+  <div id="calc">
+  <section class="card">
+    <h2 style="margin-top:0">The trip</h2>
+    <div class="fields">
+      <div><label for="tripName">Trip (date or name)</label><input id="tripName" type="text"></div>
+      <div><label for="gross">Catch sold for ($, gross stock)</label><input id="gross" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="fuel">Fuel and oil ($)</label><input id="fuel" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="ice">Ice ($)</label><input id="ice" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="bait">Bait ($)</label><input id="bait" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="groceries">Groceries ($)</label><input id="groceries" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="otherExp">Other trip expenses ($)</label><input id="otherExp" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label for="expenseMode">Trip expenses are paid</label><select id="expenseMode"><option value="top">Off the top, before the split</option><option value="crew">Out of the crew's part</option><option value="boat">Out of the boat's part</option></select></div>
+      <div><label for="boatPct">Boat share (% of net stock)</label><input id="boatPct" type="number" min="0" max="99" step="0.5" inputmode="decimal"></div>
+      <div><label for="skipperPct">Skipper's bonus off the top (%)</label><input id="skipperPct" type="number" min="0" max="99" step="0.5" inputmode="decimal"></div>
+    </div>
+    <p class="small muted">Use the terms in your crew agreement. "Off the top" is the classic lay: expenses come out of the catch first and the rest is split. If your crew gets a set percentage of the gross and the boat pays the fuel, choose "out of the boat's part". The skipper's bonus, if any, goes to the first row (the captain). The numbers filled in are an example, not a recommendation.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">The crew</h2>
+    <div class="table-scroll"><table class="crew" id="crew">
+      <thead><tr><th scope="col">Name (row 1 is the captain)</th><th scope="col">Shares</th><th scope="col">Extra-duty cash ($)</th><th scope="col">Advances and charges ($)</th></tr></thead>
+      <tbody>
+        <tr><td><input data-f="name" aria-label="Captain name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Captain shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Captain extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Captain advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 2 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 2 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 2 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 2 advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 3 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 3 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 3 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 3 advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 4 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 4 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 4 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 4 advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 5 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 5 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 5 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 5 advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 6 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 6 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 6 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 6 advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 7 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 7 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 7 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 7 advances and charges"></td></tr>
+        <tr><td><input data-f="name" aria-label="Crew 8 name"></td><td><input data-f="shares" type="number" min="0" step="0.05" inputmode="decimal" aria-label="Crew 8 shares"></td><td><input data-f="duty" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 8 extra-duty cash"></td><td><input data-f="advance" type="number" min="0" step="1" inputmode="decimal" aria-label="Crew 8 advances and charges"></td></tr>
+      </tbody>
+    </table></div>
+    <div class="fields">
+      <div><label for="avgCrew">Average crew size, last 4 calendar quarters (optional)</label><input id="avgCrew" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    </div>
+    <p class="small muted"><strong>Shares</strong>: a full share is 1; a greenhorn on a half share is 0.5, a captain on a share and a half is 1.5. <strong>Extra-duty cash</strong>: cash the boat pays for extra duties such as mate, engineer or cook, on top of the share (the boat pays it from its part). <strong>Advances and charges</strong>: money already paid to the member, or gear and fines charged to them; it comes off their check, not their share. Count the captain in the crew size. Leave the average blank to use this trip's crew.</p>
+    <p class="no-print"><button type="button" class="btn ghost" id="reset">Load the example</button></p>
+  </section>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <h2 style="margin-top:0">Settlement sheet<span id="tripOut"></span></h2>
+    <p id="warning" class="hidden small" style="color:#b42318"></p>
+    <div class="stats" id="stats"></div>
+    <div class="table-scroll" id="split"></div>
+    <div class="table-scroll" id="members"></div>
+    <p id="taxNote" class="small"></p>
+    <p class="no-print"><button type="button" class="btn ghost" id="printIt">Print the settlement</button></p>
+  </section>
+
+  <aside class="cta">
+    <h3>Keep the whole season in one file</h3>
+    <p>The Crew Settlement Record is an Excel workbook for boats on shares: up to 100 trips a season with the catch, expenses, boat share and up to 12 crew names, a printable settlement sheet for each trip, each trip's settlement worked out the same way as this page, and a year-end sheet that totals every crew member's box 5 amount for their Form 1099-MISC, due to them by January 31.</p>
+    <p><a class="btn" data-product="crewShareRecord" data-goatcounter-click="buy-crew-share-record">Get the record (<span data-price>$12</span>)</a> <span class="small muted">&nbsp;Instant download &middot; Excel (.xlsx) &middot; no macros</span></p>
+  </aside>
+
+  <section class="card info">
+    <h2 style="margin-top:0">How the settlement works</h2>
+    <ul>
+      <li><strong>Net stock</strong> = what the catch sold for, less the trip expenses when they come off the top. If the crew or the boat pays them instead, net stock is the full catch.</li>
+      <li><strong>Skipper's bonus</strong> = net stock x the bonus %, paid to the captain on top of the captain's shares.</li>
+      <li><strong>Boat share</strong> = net stock x the boat %. The boat then pays any extra-duty cash, and the trip expenses too if they're on the boat's part.</li>
+      <li><strong>Crew pool</strong> = net stock less the skipper's bonus and the boat share (and less the expenses if they're on the crew's part).</li>
+      <li><strong>One share</strong> = crew pool / all the crew's shares. Each member gets their shares x one share, cut to the cent; leftover cents stay with the boat so the sheet adds up exactly.</li>
+      <li><strong>Check</strong> = share + skipper's bonus + extra-duty cash, less advances and charges.</li>
+    </ul>
+    <p class="small muted">Example (the numbers filled in): the catch sold for $18,400. Fuel $2,150, ice $380, bait $1,240 and groceries $460 come off the top ($4,230), leaving a net stock of $14,170. The boat takes 40% ($5,668) and the crew pool is $8,502. The crew holds 4 shares (captain 1.5, two deckhands 1 each, a greenhorn 0.5), so one share is <strong>$2,125.50</strong>: the captain gets $3,188.25, each deckhand $2,125.50 and the greenhorn $1,062.75. Deckhand B also cooked for $75, paid by the boat, so B's box 5 amount is $2,200.50. The greenhorn had a $200 advance, so the greenhorn's check is $862.75. The boat keeps $5,668 - $75 = $5,593.</p>
+  </section>
+
+  <section class="card info">
+    <h2 style="margin-top:0">Taxes and paperwork (federal)</h2>
+    <ul>
+      <li><strong>Crew on shares are usually self-employed.</strong> Under <a href="https://www.law.cornell.edu/uscode/text/26/3121" rel="noopener">26 U.S.C. 3121(b)(20)</a>, work on a fishing boat isn't "employment" for Social Security and Medicare tax when the member's pay is a share of the catch (or of its proceeds) that depends on the size of the catch, the member gets no other cash except up to <strong>$100 a trip</strong> that is "contingent on a minimum catch" and "paid solely for additional duties (such as mate, engineer, or cook)", and the boat's operating crew "is normally made up of fewer than 10 individuals". Normally means the average crew on trips "during the preceding 4 calendar quarters".</li>
+      <li><strong>Form 1099-MISC, box 5.</strong> The <a href="https://www.irs.gov/instructions/i1099mec" rel="noopener">IRS instructions</a> (Rev. 12/2026) tell the boat's operator to "enter the individual's share of all proceeds from the sale of a catch" for each crew member of a boat with normally fewer than 10 crew, and to also report the extra-duty cash payments of up to $100 a trip. Wages reported on a W-2 don't go on the 1099-MISC. Box 5 has no $600 or $2,000 minimum.</li>
+      <li><strong>Statement by January 31.</strong> <a href="https://www.law.cornell.edu/uscode/text/26/6050A" rel="noopener">26 U.S.C. 6050A</a> has the operator report each member's share and cash, and give each member a written statement "on or before January 31" of the next year.</li>
+      <li><strong>Written crew agreement.</strong> On a fishing vessel of at least 20 gross tons leaving a U.S. port, <a href="https://www.law.cornell.edu/uscode/text/46/10601" rel="noopener">46 U.S.C. 10601</a> requires a written fishing agreement with each crew member before the voyage, including "the terms of any wage, share, or other compensation arrangement". The law doesn't set the split; your agreement does, and this page follows whatever it says.</li>
+    </ul>
+    <p>The share system itself is old and varies by fishery. In one common form of the lay, food, fuel, ice and similar trip costs are taken from the gross ("net stock"), the boat gets its share, and the rest is divided among the crew, with the skipper usually counted as one of them. In other fleets the crew gets a set percentage of the gross and pays or splits the costs differently, which is why the page lets you pick who pays the expenses.</p>
+    <p class="small muted">This is a free settlement aid, not tax or legal advice. State rules (unemployment insurance, workers' comp, crew licenses) differ; check your state's.</p>
+  </section>
+
+  <h2>FAQ</h2>
+  <details><summary>What is a "broken trip"?</summary><p>When the catch doesn't cover the expenses that come out of the crew's part, the crew pool goes below zero and each share is a debt, not a payment. The calculator shows it in red. Many crew agreements say the boat absorbs a broken trip, or carries the loss to the next trip; follow yours.</p></details>
+  <details><summary>Does the captain count as crew?</summary><p>Usually yes: the skipper draws a crew share (often more than one) and is counted in the crew size for the under-10 test. If the captain owns the boat, the owner also keeps the boat share.</p></details>
+  <details><summary>What if a deckhand gets more than $100 a trip for cooking?</summary><p>Cash above $100 a trip for extra duties, or cash that isn't tied to the catch, falls outside the 3121(b)(20) exception, so that member's pay may count as wages (with withholding and a W-2) rather than box 5 proceeds. The page flags any amount over $100. Ask a tax professional about your arrangement.</p></details>
+  <details><summary>My boat normally carries 10 or more crew. Can I still use this?</summary><p>Yes, for the split. But the self-employment exception doesn't apply, so the crew's shares are generally wages, and the page says so instead of showing box 5 amounts.</p></details>
+  <details><summary>Fishing income can swing a lot. Is there any tax relief?</summary><p>Fishermen can average income over the three prior years with Schedule J, the same as farmers. Our <a href="../schedule-j-farm-income-averaging-calculator/">Schedule J income averaging calculator</a> estimates the saving.</p></details>
+  <details><summary>Is my data saved?</summary><p>Your numbers are saved in this browser on this device (local storage), so they're there next trip. Nothing is uploaded. Clearing your browser data removes them.</p></details>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../self-employment-tax-calculator/">self-employment tax calculator</a>, <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>, <a href="../schedule-j-farm-income-averaging-calculator/">Schedule J income averaging</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../self-employment-tax-calculator/">Self-employment tax</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/crew-share-engine.js"></script>
+<script src="../assets/crew-share-page.js"></script>
+</body>
+</html>

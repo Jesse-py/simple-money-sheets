@@ -15,6 +15,8 @@ window.SITE_PRODUCTS = {
   taxTracker: { url: 'https://jamccormick.gumroad.com/l/freelancer-tax-tracker', price: '$12' },
   guaranteeRecord: { url: 'https://jamccormick.gumroad.com/l/three-fourths-guarantee-record', price: '$19' },
   tipCreditRecord: { url: 'https://jamccormick.gumroad.com/l/fica-tip-credit-record', price: '$12' },
+  paidLeaveRecord: { url: 'https://jamccormick.gumroad.com/l/paid-leave-credit-record', price: '$12' },
+  crewShareRecord: { url: 'https://jamccormick.gumroad.com/l/crew-settlement-record', price: '$12' },
   drillTravelLog: { url: 'https://jamccormick.gumroad.com/l/drill-travel-log', price: '$6' },
   customCalc: { url: 'https://jamccormick.gumroad.com/l/custom-website-calculator', price: '$90' },
 };
