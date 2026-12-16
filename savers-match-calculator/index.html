@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saver's Match Calculator 2027: Estimate Your Federal Match</title>
+<meta name="description" content="Free 2027 Saver's Match calculator: the federal match of up to $1,000 a person on retirement savings, with the rounding rule, withdrawals and both spouses.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/savers-match-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="Saver's Match Calculator 2027: Estimate Your Federal Match">
+<meta property="og:description" content="Free 2027 Saver's Match calculator: the federal match of up to $1,000 a person on retirement savings, with the rounding rule, withdrawals and both spouses.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/savers-match-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Saver's Match Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/savers-match-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Saver's Match Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Saver's Match Calculator (2027)</h1>
+  <p class="lede">Starting with money you put into a 401(k), 403(b), governmental 457(b) or IRA in 2027, the federal government adds a match of up to 50% of the first $2,000 you save: up to $1,000 a person, paid into your retirement account after you file your 2027 return. Enter your expected income and savings to see your match rate, your match in dollars, and how much more you'd need to save to get the most.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">Your 2027 return</h2>
+    <div class="fields">
+      <div><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option><option value="qss">Qualifying surviving spouse</option></select></div>
+      <div><label for="agi">Expected adjusted gross income, AGI ($)</label><input id="agi" inputmode="decimal" autocomplete="off" placeholder="e.g. 30,000"></div>
+      <div><label for="foreign">Foreign or territory income you exclude (Form 2555, sections 931/933), if any ($)</label><input id="foreign" inputmode="decimal" autocomplete="off" placeholder="usually blank"></div>
+    </div>
+    <p class="small muted">AGI is line 11 of Form 1040: your income after pre-tax 401(k) savings and the IRA deduction come out. The calculator adds those savings back, because the Saver's Match measures income before them.</p>
+
+    <div id="p0">
+      <h2 style="font-size:1.05rem">Your 2027 retirement savings</h2>
+      <div class="fields">
+        <div><label for="pretax0">Pre-tax 401(k), 403(b), governmental 457(b) or SIMPLE IRA ($)</label><input id="pretax0" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="roth0">Roth 401(k), 403(b) or 457(b) ($)</label><input id="roth0" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="trad0">Traditional IRA ($)</label><input id="trad0" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="rothira0">Roth IRA ($)</label><input id="rothira0" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="after0">After-tax (not Roth) plan contributions ($)</label><input id="after0" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="dist0">Withdrawals, Jan. 2025 to your 2027 return's due date ($)</label><input id="dist0" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <fieldset class="small" style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600;margin-bottom:6px">Check any that apply to you</legend>
+        <label><input type="checkbox" id="u18_0"> Under 18 on Dec. 31, 2027</label>
+        <label><input type="checkbox" id="dep0"> Someone can claim me as a dependent for 2027</label>
+        <label><input type="checkbox" id="stu0"> Full-time student in 5 or more months of 2027</label>
+        <label><input type="checkbox" id="nra0"> Nonresident alien for any part of 2027</label>
+      </fieldset>
+    </div>
+
+    <div id="p1" hidden>
+      <h2 style="font-size:1.05rem">Your spouse's 2027 retirement savings</h2>
+      <div class="fields">
+        <div><label for="pretax1">Pre-tax 401(k), 403(b), governmental 457(b) or SIMPLE IRA ($)</label><input id="pretax1" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="roth1">Roth 401(k), 403(b) or 457(b) ($)</label><input id="roth1" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="trad1">Traditional IRA ($)</label><input id="trad1" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="rothira1">Roth IRA ($)</label><input id="rothira1" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="after1">After-tax (not Roth) plan contributions ($)</label><input id="after1" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="dist1">Withdrawals, Jan. 2025 to your 2027 return's due date ($)</label><input id="dist1" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      </div>
+      <fieldset class="small" style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600;margin-bottom:6px">Check any that apply to your spouse</legend>
+        <label><input type="checkbox" id="u18_1"> Under 18 on Dec. 31, 2027</label>
+        <label><input type="checkbox" id="dep1"> Someone can claim them as a dependent for 2027</label>
+        <label><input type="checkbox" id="stu1"> Full-time student in 5 or more months of 2027</label>
+        <label><input type="checkbox" id="nra1"> Nonresident alien for any part of 2027</label>
+      </fieldset>
+    </div>
+    <p class="small muted">Withdrawals: leave out rollovers, Roth conversions, plan loans, and excess contributions handed back to you. Employer matching money doesn't count as your savings.</p>
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Choose your filing status, enter your expected AGI and your 2027 savings, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>How the Saver's Match works</h2>
+    <p>The Saver's Match comes from the SECURE 2.0 Act of 2022 (26 U.S.C. 6433). It replaces the Saver's Credit for retirement savings starting with the 2027 tax year. Instead of lowering your tax bill, the government deposits the match into a retirement account you choose, so it works even if you owe no income tax.</p>
+    <ul>
+      <li><strong>The match:</strong> 50% of your 2027 retirement savings, counting at most $2,000 a person. That's up to $1,000 each, or $2,000 for a married couple filing jointly when both spouses save $2,000.</li>
+      <li><strong>The income test:</strong> the 50% shrinks as your modified AGI rises above a starting amount, and reaches zero at the end of a phaseout range.</li>
+      <li><strong>How to get it:</strong> file Form 8880-A with your 2027 federal return in 2028 and name the account that should receive the money. There's no minimum contribution.</li>
+    </ul>
+
+    <h2>2027 income limits</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Filing status</th><th>Full 50% match</th><th>Each 1-point cut</th><th>No match from</th></tr></thead>
+      <tbody>
+        <tr><td>Married filing jointly, qualifying surviving spouse</td><td>MAGI up to $41,599.99</td><td>every $600 over $41,000</td><td>$71,000</td></tr>
+        <tr><td>Head of household</td><td>up to $31,199.99</td><td>every $450 over $30,750</td><td>$53,250</td></tr>
+        <tr><td>Single, married filing separately</td><td>up to $20,799.99</td><td>every $300 over $20,500</td><td>$35,500</td></tr>
+      </tbody>
+    </table></div>
+    <p>The IRS publishes the starting amounts ($41,000, $30,750, $20,500) and the cutoffs ($71,000, $53,250, $35,500). The law rounds each cut down to a whole percentage point, so the rate first drops to 49% when MAGI is a full $600 (joint), $450 (head of household) or $300 (single) over the starting amount, and the last 1% lasts until just under the cutoff. After 2027 the starting amounts rise with inflation, but the law keeps the phaseout ranges at $30,000, $22,500 and $15,000.</p>
+
+    <h2>Modified AGI includes your pre-tax savings</h2>
+    <p>For the Saver's Match, modified AGI is your AGI with that year's pre-tax retirement savings added back: pre-tax 401(k), 403(b) and 457(b) deferrals and deductible traditional IRA contributions. Excluded foreign earned income (Form 2555) and excluded U.S. territory or Puerto Rico income are added back too.</p>
+    <p>That's different from the old Saver's Credit, where a pre-tax 401(k) contribution lowered AGI and could raise the credit. For the match, saving pre-tax or Roth gives the same match rate, so choose between them for other reasons.</p>
+
+    <h2>What counts as savings</h2>
+    <ul>
+      <li>Your own contributions to a 401(k), 403(b), governmental 457(b), SIMPLE IRA or SARSEP plan, pre-tax or Roth.</li>
+      <li>Traditional and Roth IRA contributions made for 2027.</li>
+      <li>Voluntary after-tax employee contributions to a qualified plan.</li>
+      <li><strong>Not</strong> employer matching or profit-sharing money, 457(b) plans of non-government employers, rollovers, or ABLE accounts (an ABLE contribution may still get the Saver's Credit).</li>
+    </ul>
+
+    <h2>Withdrawals reduce your savings</h2>
+    <p>Money you took out of a retirement plan or IRA during the testing period is subtracted from your 2027 savings before the match is figured. For 2027 the testing period runs from January 1, 2025 through the due date of your 2027 return, including an extension. Plan loans, rollovers, Roth conversions, and excess or corrective contributions that come back to you don't count.</p>
+    <p>On a joint return, each spouse's withdrawals count against both spouses' savings (when you file jointly both for 2027 and for the year of the withdrawal).</p>
+
+    <h2>Where the money goes</h2>
+    <p>The match is paid into a retirement account in your name that accepts it and isn't a Roth account: a traditional IRA, or the pre-tax part of a 401(k), 403(b) or governmental 457(b) plan. Roth savings still count toward the match, but if Roth accounts are all you have, you'll need to open or name a non-Roth account to receive it. The IRS says TrumpIRA.gov will list IRA providers that accept Saver's Match contributions starting in 2027.</p>
+    <p>The match itself doesn't count toward your contribution limits. If it's more than $0 but less than $100, you can elect to take it as a refundable tax credit on your return instead of a deposit.</p>
+
+    <h2>Worked example</h2>
+    <p>A married couple filing jointly expects $52,000 of AGI in 2027. One spouse saves $1,500 in a pre-tax 401(k). The other puts $1,000 in a Roth IRA. Neither has taken a withdrawal since 2025.</p>
+    <ul>
+      <li>Modified AGI: $52,000 + the $1,500 pre-tax 401(k) = <strong>$53,500</strong>.</li>
+      <li>Cut: ($53,500 - $41,000) / $30,000 x 50 = 20.83 points, rounded down to 20. Match rate: 50% - 20 = <strong>30%</strong>.</li>
+      <li>Match: 30% x $1,500 = <strong>$450</strong> and 30% x $1,000 = <strong>$300</strong>, $750 together, deposited into their retirement accounts.</li>
+      <li>The Roth IRA saver also needs a traditional IRA (or the pre-tax side of a workplace plan) to receive the $300.</li>
+      <li>Saving $2,000 each would raise the match to $600 each.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <p><strong>Do I do anything in 2026?</strong> No. Only contributions for 2027 and later count. The IRS suggests keeping records of your 2027 contributions.</p>
+    <p><strong>Who can't get it?</strong> Anyone under 18 at the end of the year, anyone another taxpayer can claim as a dependent, full-time students (enrolled full time in 5 or more months of the year), and nonresident aliens (unless they elect to be treated as U.S. residents). Bona fide residents of U.S. territories claim it through their territory's tax agency, not the IRS.</p>
+    <p><strong>Can I get both the Saver's Credit and the Saver's Match?</strong> Not for the same retirement contributions. For 2027 the match replaces the credit for retirement plans and IRAs.</p>
+    <p><strong>What if I withdraw the match early?</strong> Withdrawals before 59½ may be taxed and penalized, and the law can claw back match money in some early withdrawals. Treat it as long-term savings.</p>
+    <p><strong>What doesn't this cover?</strong> Final regulations and Form 8880-A aren't out yet (in Notice 2026-48 the IRS said it plans to propose regulations), so details may change. The calculator assumes traditional IRA contributions are deductible (almost everyone at these incomes) and that a married couple filed jointly in each year a withdrawal was taken. It doesn't check whether your plan accepts match deposits.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/6433" rel="noopener">6433</a>, Saver's Match: (a) the $2,000 cap and the under-$100 credit election; (b) 50%, the phaseout and the round-down rule, the $41,000 / $30,000 joint amounts with 3/4 for head of household and 1/2 for others; (c) who is eligible; (d) what counts, the withdrawal testing period and exceptions, spouses' withdrawals; (e) non-Roth accounts; (f)(1) modified AGI; (h) inflation indexing after 2027.</li>
+      <li>IRS <a href="https://www.irs.gov/retirement-plans/savers-match" rel="noopener">Saver's Match</a> (reviewed November 10, 2026): the 2027 income table, up to $1,000 per person, Form 8880-A with the 2027 return, ABLE accounts, TrumpIRA.gov, and Notice 2026-48.</li>
+      <li>IRS news release IR-2026-148 (December 3, 2026): the Saver's Match begins with 2027 contributions.</li>
+    </ul>
+    <p class="small muted">Checked against 26 U.S.C. 6433 and the IRS Saver's Match page on December 11, 2026. Federal rules only; not tax or financial advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../savings-goal-calculator/">savings goal calculator</a>, <a href="../budget-calculator/">budget calculator</a>, <a href="../compound-interest-calculator/">compound interest calculator</a>, <a href="../emergency-fund-calculator/">emergency fund calculator</a>.</p>
+
+  <aside class="cta embed-offer">
+    <h3>Want this calculator on your own website?</h3>
+    <p>Run a credit union, a VITA tax site, or a retirement plan practice? We can set up this Saver's Match calculator for your site with your name, colors, and a contact button. It's one block of code you paste into WordPress or most site builders, with the same tested math as this page. No monthly fee, and nothing loads from our servers. The rules are current on the day we deliver it.</p>
+    <p><a class="btn" data-product="customCalc" data-goatcounter-click="embed-savers-match-calculator">See the service (<span data-price>$90</span>)</a> <span class="small muted">&nbsp;or <a href="mailto:jssmccormick@gmail.com?subject=Saver%27s%20Match%20calculator%20for%20our%20site" data-goatcounter-click="embed-mail-savers-match-calculator">email jssmccormick@gmail.com</a> to ask first</span></p>
+  </aside>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/savers-match-engine.js"></script>
+<script>
+(function () {
+  const E = window.SaversMatchEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const FIELDS = ['pretax', 'roth', 'trad', 'rothira', 'after', 'dist'];
+  const WHY = { under18: 'under 18 at the end of 2027', dependent: 'can be claimed as a dependent', student: 'a full-time student', nonresident: 'a nonresident alien' };
+
+  function clear() { ['stats', 'lines', 'tips'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+  function showSpouse() { $('p1').hidden = $('status').value !== 'mfj'; }
+
+  function person(i) {
+    const p = {};
+    for (const f of FIELDS) {
+      const raw = $(f + i).value.trim();
+      p[f] = raw === '' ? 0 : E.num(raw);
+      if (Number.isNaN(p[f])) return { bad: f + i };
+    }
+    return {
+      pretax: p.pretax, roth: p.roth, tradIra: p.trad, rothIra: p.rothira, afterTax: p.after, distributions: p.dist,
+      under18: $('u18_' + i).checked, dependent: $('dep' + i).checked, student: $('stu' + i).checked, nonresident: $('nra' + i).checked,
+    };
+  }
+
+  function go() {
+    clear();
+    const status = $('status').value, joint = status === 'mfj';
+    const agiRaw = $('agi').value.trim();
+    const agi = E.num(agiRaw);
+    if (agiRaw === '' || Number.isNaN(agi)) { $('msg').textContent = 'Enter your expected 2027 AGI as a number (0 if you have no income).'; return; }
+    const foreign = $('foreign').value.trim() === '' ? 0 : E.num($('foreign').value);
+    if (Number.isNaN(foreign)) { $('msg').textContent = 'Enter the excluded foreign or territory income as a number, or leave it blank.'; return; }
+    const people = [person(0)];
+    if (joint) people.push(person(1));
+    const bad = people.find(p => p.bad);
+    if (bad) { $('msg').textContent = 'Enter each savings and withdrawal amount as a number, or leave it blank.'; $(bad.bad).focus(); return; }
+
+    const r = E.compute({ year: 2027, status, agi, foreignExcluded: foreign, people });
+    const who = i => (joint ? (i === 0 ? 'You' : 'Your spouse') : 'You');
+    $('msg').textContent = `Modified AGI ${money(r.magi)}: a ${r.pct}% match rate for ${$('status').selectedOptions[0].textContent.toLowerCase()} in 2027.`;
+    $('stats').innerHTML = [
+      stat(joint ? 'Your match together' : 'Your match', money(r.total), r.total > 0),
+      stat('Match rate', r.pct + '%', r.pct > 0),
+      stat('Modified AGI', money(r.magi)),
+    ].join('');
+
+    const head = joint ? '<th></th><th>You</th><th>Your spouse</th>' : '<th></th><th>You</th>';
+    const row = (label, f) => `<tr><td>${label}</td>${r.people.map(f).map(x => `<td>${x}</td>`).join('')}</tr>`;
+    $('lines').innerHTML = `<div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>` + [
+      row('2027 retirement savings', p => money(p.contributions)),
+      row(joint ? 'Withdrawals (both spouses count)' : 'Withdrawals since 2025', p => money(p.distributions)),
+      row('Savings that count (up to $2,000)', p => money(p.counted)),
+      row('Eligible?', p => (p.eligible ? 'Yes' : 'No: ' + p.why.map(w => WHY[w]).join(', '))),
+      row(`Match at ${r.pct}%`, p => money(p.match)),
+    ].join('') + '</tbody></table></div>';
+
+    let text;
+    if (r.pct === 0) text = `No match: modified AGI of ${money(r.magi)} is at or above the ${money(r.zeroAt)} cutoff for your filing status.`;
+    else if (r.total === 0) text = r.people.every(p => !p.eligible) ? 'No match: nobody on this return is eligible (see the table).' : `No match yet: you get ${r.pct}% of whatever you save in 2027, after withdrawals.`;
+    else text = `About ${money(r.total)} from the government, deposited into ${joint ? 'your retirement accounts' : 'your retirement account'} after you file your 2027 return with Form 8880-A in 2028.`;
+    if (r.pct > 0 && r.pct < 50) text += ` Each ${money(r.perPoint)} of modified AGI above ${money(r.base)} cuts the rate by 1 point, rounded in your favor.`;
+    $('summary').textContent = text;
+
+    const tips = [];
+    r.people.forEach((p, i) => {
+      if (!p.eligible || r.pct === 0) return;
+      if (p.toMax > 0) tips.push(`${who(i)}: save ${money(p.toMax)} more in 2027 to reach the ${money(E.CAP)} that counts, for a match of ${money(p.maxMatch)}.`);
+      if (p.needsNonRoth) tips.push(`${who(i)}: all ${i === 0 ? 'your' : 'their'} savings are Roth. The match only goes into a non-Roth account, so open or name a traditional IRA (or the pre-tax part of a workplace plan) to receive it.`);
+      if (p.smallElection) tips.push(`${who(i)}: a match under $100 can be taken as a refundable tax credit on the return instead of a deposit.`);
+    });
+    if (people.some(p => p.pretax > 0 || p.tradIra > 0)) tips.push('Pre-tax savings are added back into modified AGI, so switching between pre-tax and Roth won\'t change this match rate.');
+    if (tips.length) $('tips').innerHTML = '<h3>Next steps</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    $('note').textContent = `2027 amounts from 26 U.S.C. 6433 and the IRS Saver's Match page. Assumes traditional IRA contributions are deducted${joint ? ' and joint returns in each year a withdrawal was taken' : ''}. Final regulations and Form 8880-A aren't out yet. Not tax advice.`;
+  }
+
+  function example() {
+    const vals = { status: 'mfj', agi: '52,000', foreign: '', pretax0: '1,500', roth0: '', trad0: '', rothira0: '', after0: '', dist0: '', pretax1: '', roth1: '', trad1: '', rothira1: '1,000', after1: '', dist1: '' };
+    for (const [id, val] of Object.entries(vals)) $(id).value = val;
+    document.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = false; });
+    showSpouse();
+    go();
+  }
+  $('status').addEventListener('change', showSpouse);
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  showSpouse();
+  window.SaversMatchPage = { go, example };
+})();
+</script>
+</body>
+</html>
