@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABLE Account Contribution Limit Calculator (2026 and 2027)</title>
+<meta name="description" content="ABLE contribution limit calculator: the $20,000 limit, extra ABLE-to-Work room for workers (Alaska and Hawaii too), excess checks and the Saver's Credit.">
+<link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/able-contribution-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Tool Shop">
+<meta property="og:title" content="ABLE Account Contribution Limit Calculator (2026 and 2027)">
+<meta property="og:description" content="ABLE contribution limit calculator: the $20,000 limit, extra ABLE-to-Work room for workers (Alaska and Hawaii too), excess checks and the Saver's Credit.">
+<meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/able-contribution-calculator/">
+<meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "ABLE Account Contribution Limit Calculator", "item": "https://simpletoolshop.com/simple-money-sheets/able-contribution-calculator/"}]}</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ABLE Account Contribution Limit Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Simple <span>Money</span> Sheets</a>
+  <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>ABLE Account Contribution Limit Calculator (2026 and 2027)</h1>
+  <p class="lede">Everyone together can put up to $20,000 into one person's ABLE account in 2026 (and again in 2027). A beneficiary who works can add more of their own money on top, up to their pay or the poverty line, unless anyone puts money into a 401(k), 403(b) or 457(b) plan for them that year. Enter what's gone in so far to see how much room is left for family and for the beneficiary, whether anything is over the limit, and what the Saver's Credit could be worth.</p>
+
+  <section class="card">
+    <h2 style="font-size:1.05rem;margin-top:0">The account and the year</h2>
+    <div class="fields">
+      <div><label for="year">Contribution year</label><select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></div>
+      <div><label for="region">Where the beneficiary lives</label><select id="region"><option value="c48">48 states or DC</option><option value="ak">Alaska</option><option value="hi">Hawaii</option></select></div>
+      <div><label for="onset">Did the disability or blindness begin before age 46?</label><select id="onset"><option value="yes">Yes</option><option value="no">No</option></select></div>
+      <div><label for="others">Contributions from everyone else this year, incl. 529 rollovers ($)</label><input id="others" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <div><label for="own">The beneficiary's own contributions this year ($)</label><input id="own" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <p class="small muted">Count contributions made or planned for the whole year. Paychecks deposited by the beneficiary's employer count as the beneficiary's own. Rollovers between ABLE accounts don't count.</p>
+    <p><label class="small"><input type="checkbox" id="works"> The beneficiary works for pay this year (as an employee or self-employed)</label></p>
+    <div id="workbox" hidden>
+      <div class="fields">
+        <div><label for="comp">Beneficiary's pay for the year: wages or net self-employment earnings ($)</label><input id="comp" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,000"></div>
+      </div>
+      <p><label class="small"><input type="checkbox" id="plan"> Anyone (the beneficiary or the employer) puts money into a 401(k), 403(b), 457(b) or other defined contribution plan for the beneficiary this year</label></p>
+    </div>
+
+    <details id="credit" style="margin-top:14px">
+      <summary style="font-weight:600;cursor:pointer">Saver's Credit on the beneficiary's own contributions (optional)</summary>
+      <div class="fields">
+        <div><label for="status">Beneficiary's filing status</label><select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option><option value="qss">Qualifying surviving spouse</option></select></div>
+        <div><label for="agi">Adjusted gross income, AGI (Form 1040 line 11) ($)</label><input id="agi" inputmode="decimal" autocomplete="off" placeholder="e.g. 12,000"></div>
+        <div><label for="foreign">Foreign or territory income excluded, if any ($)</label><input id="foreign" inputmode="decimal" autocomplete="off" placeholder="usually blank"></div>
+        <div id="retbox"><label for="ret">2026 only: the beneficiary's own IRA or 401(k)-type contributions ($)</label><input id="ret" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="dist">Withdrawals from ABLE accounts<span id="distmore"> and retirement accounts</span> since <span id="distfrom">Jan. 1, 2024</span> ($)</label><input id="dist" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        <div><label for="tax">Federal income tax before this credit, if you know it ($)</label><input id="tax" inputmode="decimal" autocomplete="off" placeholder="blank = not limited"></div>
+      </div>
+      <fieldset class="small" style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600;margin-bottom:6px">Check any that apply to the beneficiary</legend>
+        <label><input type="checkbox" id="u18"> Under 18 at the end of the year</label>
+        <label><input type="checkbox" id="dep"> Someone else claims them as a dependent</label>
+        <label><input type="checkbox" id="stu"> Full-time student in 5 or more months of the year</label>
+      </fieldset>
+      <p class="small muted">Withdrawals count even when they paid for qualified disability expenses; leave out rollovers and trustee-to-trustee transfers. On a joint return, include the spouse's withdrawals too.</p>
+    </details>
+
+    <p><button class="btn" id="go" type="button">Calculate</button> <button class="btn ghost" id="example" type="button">Load the example</button></p>
+    <p class="small muted">Everything is worked out in your browser. This page doesn't send or keep what you type.</p>
+  </section>
+
+  <section class="card" aria-live="polite" id="out">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="msg">Pick the year and where the beneficiary lives, enter the contributions so far, then press Calculate.</p>
+    <div class="stats" id="stats"></div>
+    <div id="lines"></div>
+    <p id="summary"></p>
+    <div id="tips"></div>
+    <p id="note" class="small muted"></p>
+  </section>
+
+  <article>
+    <h2>The 2026 and 2027 ABLE limits</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th></th><th>2026 contributions</th><th>2027 contributions</th></tr></thead>
+      <tbody>
+        <tr><td>Annual limit, all contributors together</td><td>$20,000</td><td>$20,000</td></tr>
+        <tr><td>ABLE-to-Work extra, 48 states and DC (up to pay)</td><td>$15,650</td><td>$15,960</td></tr>
+        <tr><td>ABLE-to-Work extra, Alaska</td><td>$19,550</td><td>$19,950</td></tr>
+        <tr><td>ABLE-to-Work extra, Hawaii</td><td>$17,990</td><td>$18,360</td></tr>
+        <tr><td>Most in one year (48 states, enough pay)</td><td>$35,650</td><td>$35,960</td></tr>
+        <tr><td>Saver's Credit, contributions counted</td><td>up to $2,000</td><td>up to $2,100</td></tr>
+      </tbody>
+    </table></div>
+    <p>The ABLE-to-Work amounts are the federal poverty guideline for one person from the year before (the 2025 guideline for 2026 contributions, the 2026 guideline for 2027). Since 2026 the annual limit no longer equals the gift tax exclusion: the 2025 tax law (Public Law 119-21) changed its inflation base, so 2026 is $20,000 while the gift exclusion is $19,000. Sites that still say "the limit equals the gift exclusion" show $19,000 for 2026, which is out of date.</p>
+
+    <h2>Who can have an ABLE account</h2>
+    <p>Starting in 2026, someone whose blindness or disability began <strong>before age 46</strong> can be an ABLE beneficiary (it was before 26 until 2025). They qualify if they get Social Security disability or SSI benefits based on that disability, or if a disability certification is made for them. Each person can have one ABLE account.</p>
+
+    <h2>ABLE-to-Work: the extra room for a beneficiary who works</h2>
+    <p>A beneficiary who works, as an employee or self-employed, can contribute more than $20,000 a year, using their own money. The extra is the smaller of their pay for the year (wages or net self-employment earnings) and the one-person poverty guideline for the state they live in.</p>
+    <ul>
+      <li><strong>It's all or nothing.</strong> If any contribution is made for the beneficiary that year to a 401(k) or other defined contribution plan, a 403(b) or a 457(b), whether by them or their employer, there's no ABLE-to-Work room that year. A smaller 401(k) contribution doesn't shrink it; any amount removes it.</li>
+      <li><strong>Only the beneficiary's money.</strong> Family members can't use the extra room. Their gifts count only against the $20,000.</li>
+      <li><strong>Which state's guideline.</strong> The final IRS regulation uses the state the beneficiary lives in (the state they lived in longest that year if they moved), not the state whose ABLE plan holds the account. Alaska and Hawaii have their own, higher guidelines.</li>
+      <li><strong>Order.</strong> The beneficiary's own contributions count against the ABLE-to-Work amount first. Once it's used up, more of their contributions use the shared $20,000.</li>
+      <li><strong>Records are yours.</strong> The law puts the job of keeping within the ABLE-to-Work limit, and keeping records of it, on the beneficiary (or the person acting for them). Many ABLE plans ask you to certify it when you contribute.</li>
+    </ul>
+
+    <h2>If too much goes in</h2>
+    <p>ABLE programs are supposed to refuse contributions over the limit, but the extra-room rules rely on what you tell them. An excess that's returned (with its earnings) by the due date of the beneficiary's return for that year, including extensions, avoids the tax. An excess left in the account is charged a 6% excise tax each year it stays. Rollovers from a 529 college plan count toward the $20,000.</p>
+
+    <h2>The Saver's Credit for ABLE contributions</h2>
+    <p>A beneficiary who puts their own money into their ABLE account may get the Saver's Credit (Form 8880): 50%, 20% or 10% of up to $2,000 of their contributions in 2026, or up to $2,100 from 2027. From 2027 the Saver's Credit only covers ABLE contributions, because the new Saver's Match replaces it for retirement savings (ABLE contributions don't get the match).</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Credit rate</th><th>2026 AGI: joint</th><th>head of household</th><th>everyone else</th><th>2027 AGI: joint</th><th>head of household</th><th>everyone else</th></tr></thead>
+      <tbody>
+        <tr><td>50%</td><td>up to $48,500</td><td>up to $36,375</td><td>up to $24,250</td><td>up to $50,000</td><td>up to $37,500</td><td>up to $25,000</td></tr>
+        <tr><td>20%</td><td>up to $52,500</td><td>up to $39,375</td><td>up to $26,250</td><td>up to $54,000</td><td>up to $40,500</td><td>up to $27,000</td></tr>
+        <tr><td>10%</td><td>up to $80,500</td><td>up to $60,375</td><td>up to $40,250</td><td>up to $83,000</td><td>up to $62,250</td><td>up to $41,500</td></tr>
+      </tbody>
+    </table></div>
+    <p>"Everyone else" includes single, married filing separately and qualifying surviving spouse. Three catches matter more for ABLE beneficiaries than for most savers:</p>
+    <ul>
+      <li><strong>It only lowers tax you owe.</strong> The credit isn't refundable. If the beneficiary owes no federal income tax, as is common with modest pay, the credit is $0.</li>
+      <li><strong>Dependents can't claim it.</strong> A beneficiary claimed as a dependent on a parent's return, or who is under 18 or a full-time student, doesn't qualify.</li>
+      <li><strong>Withdrawals cancel it out.</strong> ABLE withdrawals in the testing period (the tax year, the 2 years before, and up to the return's due date) are subtracted from the contributions first, even withdrawals spent on qualified disability expenses. For 2026, withdrawals from IRAs and retirement plans count too. (The 2027 Form 8880 isn't out yet; from 2027 the law counts withdrawals only from the kinds of accounts whose contributions earn the credit, which leaves ABLE accounts.)</li>
+    </ul>
+
+    <h2>SSI and Medicaid</h2>
+    <p>Social Security's rules for SSI (from its operations manual, POMS SI 01130.740):</p>
+    <ul>
+      <li>Up to $100,000 of an ABLE balance is excluded from the beneficiary's resources. Above $100,000, SSI payments are suspended (not ended), and Medicaid generally continues during the suspension.</li>
+      <li>Contributions from other people aren't income to the beneficiary, and ABLE withdrawals aren't counted as income.</li>
+      <li>A withdrawal for housing, or for something that isn't a qualified disability expense, counts as a resource if it's still held in the month after it's received. Spend it within the month of the withdrawal.</li>
+    </ul>
+    <p>This calculator doesn't decide SSI or Medicaid eligibility. Your state's Medicaid program may have its own rules; ask Social Security or a benefits counselor about your situation.</p>
+
+    <h2>Worked example</h2>
+    <p>In 2026 a 30-year-old who lives in Ohio works part time and earns $12,000. Their employer offers a 401(k), but they don't use it and the employer puts nothing in. Their parents put $15,000 into the ABLE account during the year.</p>
+    <ul>
+      <li>ABLE-to-Work extra: the smaller of $12,000 of pay and the $15,650 guideline = <strong>$12,000</strong>. Nobody contributed to a 401(k) for them, so they qualify.</li>
+      <li>Room left in the shared $20,000: $20,000 - $15,000 = <strong>$5,000</strong>, which the parents or the beneficiary can use.</li>
+      <li>The beneficiary can add <strong>$17,000</strong> of their own money: $12,000 of ABLE-to-Work room plus the $5,000. The year's total would be $32,000.</li>
+      <li>Saver's Credit: with $12,000 of AGI the rate is 50%, so $2,000 of their own contributions would be worth up to $1,000. But only if they owe that much federal income tax, and only if nobody claims them as a dependent and they took no ABLE withdrawals from 2024 on.</li>
+    </ul>
+    <p>If they had put even 1% of their pay into the 401(k), the ABLE-to-Work room would be $0, and only the $5,000 would be left for anyone. (The "Load the example" button adds $2,000 the beneficiary has already put in, so it shows $15,000 of their room left.)</p>
+
+    <h2>Questions</h2>
+    <p><strong>Is the limit per account or per contributor?</strong> Per beneficiary: $20,000 from everyone together, not $20,000 from each person.</p>
+    <p><strong>Is the year the calendar year?</strong> It's the beneficiary's tax year, which is the calendar year for almost everyone.</p>
+    <p><strong>Does an IRA contribution remove the ABLE-to-Work room?</strong> No. The law lists 401(a) and 403(a) defined contribution plans, 403(b) plans and 457(b) plans. An IRA isn't on the list.</p>
+    <p><strong>What does this calculator not cover?</strong> State tax deductions for ABLE contributions, state program balance caps (each plan sets a lifetime maximum), Medicaid payback, the gift tax side for contributors, and whether a particular withdrawal is a qualified disability expense.</p>
+
+    <h2>Sources</h2>
+    <ul class="small">
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/529A" rel="noopener">529A</a>: (b)(2)(B) the annual limit and the ABLE-to-Work amount, (b)(7) who qualifies for it, (e)(1) onset before 46. 26 CFR <a href="https://www.law.cornell.edu/cfr/text/26/1.529A-2" rel="noopener">1.529A-2(g)(2)</a>: order of the beneficiary's contributions, state-of-residence poverty line, records.</li>
+      <li>IRS <a href="https://www.irs.gov/government-entities/federal-state-local-governments/able-accounts-tax-benefit-for-people-with-disabilities" rel="noopener">ABLE accounts: tax benefit for people with disabilities</a> (reviewed November 17, 2026): $20,000 for 2026, age 46, Saver's Credit $2,100 from 2027. Rev. Proc. 2026-35 sec. 3.36: $20,000 for 2027.</li>
+      <li>HHS poverty guidelines: <a href="https://www.federalregister.gov/documents/2025/01/17/2025-01377/annual-update-of-the-hhs-poverty-guidelines" rel="noopener">2025</a> and <a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines" rel="noopener">2026</a>.</li>
+      <li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/25B" rel="noopener">25B</a> (Saver's Credit) and <a href="https://www.irs.gov/forms-pubs/about-form-8880" rel="noopener">Form 8880</a> (2026); AGI limits from IRS Notice 2025-67 (2026) and Notice 2026-66 (2027). 26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/4973" rel="noopener">4973(h)</a>: excess contributions. 26 U.S.C. 529(c)(3)(C): 529 rollovers count toward the limit.</li>
+      <li>Social Security <a href="https://secure.ssa.gov/poms.nsf/lnx/0501130740" rel="noopener">POMS SI 01130.740</a> (effective February 26, 2026): ABLE accounts and SSI.</li>
+    </ul>
+    <p class="small muted">Checked against the law, the final regulation and the IRS, HHS and SSA pages above on December 11, 2026. Federal rules only; not tax, legal or benefits advice.</p>
+  </article>
+
+  <p class="small"><a href="../">More free tools</a>: <a href="../savings-goal-calculator/">savings goal calculator</a>, <a href="../budget-calculator/">budget calculator</a>, <a href="../emergency-fund-calculator/">emergency fund calculator</a>, <a href="../compound-interest-calculator/">compound interest calculator</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <a href="../">Home</a><a href="../budget-calculator/">Budget calculator</a><a href="../savings-goal-calculator/">Savings goal calculator</a><a href="../quarterly-estimated-tax-calculator/">Quarterly tax calculator</a><a href="../about/">About &amp; privacy</a>
+  <p>&copy; <span data-year></span> Simple Money Sheets</p>
+</div></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/able-engine.js"></script>
+<script>
+(function () {
+  const E = window.AbleEngine;
+  const $ = id => document.getElementById(id);
+  const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const REGION = { c48: 'the 48 contiguous states and DC', ak: 'Alaska', hi: 'Hawaii' };
+  const WHY = { under18: 'under 18 at year end', dependent: 'claimed as a dependent', student: 'a full-time student' };
+  const NO_WORK = {
+    notWorking: 'None: only a beneficiary who works for pay gets ABLE-to-Work room.',
+    planContribution: 'None: a contribution to a 401(k), 403(b), 457(b) or other defined contribution plan for the beneficiary this year rules it out.',
+    noCompensation: 'None: the extra room is limited to the beneficiary\'s pay, and no pay was entered.',
+  };
+
+  function clear() { ['stats', 'lines', 'tips'].forEach(id => { $(id).innerHTML = ''; }); $('summary').textContent = ''; $('note').textContent = ''; }
+  function sync() {
+    $('workbox').hidden = !$('works').checked;
+    const y = Number($('year').value);
+    $('retbox').hidden = y !== 2026;
+    $('distmore').hidden = y !== 2026;
+    $('distfrom').textContent = 'Jan. 1, ' + (y - 2);
+  }
+  // Blank = 0; NaN = not a number.
+  function amount(id) { const raw = $(id).value.trim(); return raw === '' ? 0 : E.num(raw); }
+
+  function go() {
+    clear();
+    const year = Number($('year').value);
+    if ($('onset').value === 'no') {
+      $('msg').textContent = 'Not eligible: from 2026 an ABLE beneficiary\'s blindness or disability must have begun before age 46 (26 U.S.C. 529A(e)).';
+      return;
+    }
+    const vals = {};
+    for (const id of ['others', 'own', 'comp']) {
+      vals[id] = amount(id);
+      if (Number.isNaN(vals[id])) { $('msg').textContent = 'Enter each amount as a number, or leave it blank.'; $(id).focus(); return; }
+    }
+    const works = $('works').checked;
+    const L = E.limits({ year, region: $('region').value, others: vals.others, own: vals.own, works, compensation: vals.comp, planContribution: $('plan').checked });
+
+    $('msg').textContent = `${year} limit for this account: ${money(L.total)} (${money(L.base)} from everyone${L.toWork > 0 ? ` + ${money(L.toWork)} ABLE-to-Work from the beneficiary` : ''}).`;
+    $('stats').innerHTML = [
+      stat('Room left for family and others', money(L.othersRoom), L.othersRoom > 0),
+      stat('Room left for the beneficiary', money(L.ownRoom), L.ownRoom > 0),
+      stat(L.excess > 0 ? 'Over the limit' : 'In so far', money(L.excess > 0 ? L.excess : L.contributed)),
+    ].join('');
+
+    const rows = [
+      ['Annual limit, all contributors', money(L.base)],
+      ['ABLE-to-Work extra (beneficiary only)', L.toWorkReason ? NO_WORK[L.toWorkReason] : `${money(L.toWork)}: the smaller of pay and the ${money(L.poverty)} guideline for ${REGION[$('region').value]}`],
+      ['Beneficiary\'s contributions using ABLE-to-Work room', money(L.ownToWork)],
+      ['Contributions using the shared limit', money(L.baseUsed)],
+      ['Excess', money(L.excess)],
+    ];
+    $('lines').innerHTML = '<div class="table-scroll"><table><tbody>' + rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody></table></div>';
+
+    let text;
+    if (L.excess > 0) text = `${money(L.excess)} is over the ${year} limit. Ask the ABLE program to return it, with its earnings, before the beneficiary's return is due; left in the account it costs a 6% excise tax (${money(L.exciseIfLeft)}) for each year it stays.`;
+    else if (L.ownRoom === 0) text = `The account is full for ${year}: no more contributions from anyone.`;
+    else if (L.othersRoom === 0) text = `The shared ${money(L.base)} is used up. Only the beneficiary can add more: up to ${money(L.ownRoom)} of their own money.`;
+    else text = `Family and others can add up to ${money(L.othersRoom)} more in ${year}. The beneficiary can add up to ${money(L.ownRoom)}${L.workRoom > 0 ? `, of which ${money(L.workRoom)} only they can use` : ''}. Any amount others add comes out of the beneficiary's room too.`;
+    $('summary').textContent = text;
+
+    const tips = [];
+    if (works && $('plan').checked) tips.push('If the beneficiary stopped all 401(k), 403(b) and 457(b) contributions (including the employer\'s) for the whole year, the ABLE-to-Work room would come back. Weigh that against any employer match they would give up.');
+    if (L.byCompensation && L.toWork > 0) tips.push(`The extra room is capped at the beneficiary's ${money(L.toWork)} of pay; more pay this year raises it, up to ${money(L.poverty)}.`);
+    if (L.toWork > 0) tips.push('Keep pay stubs or a self-employment summary for the year, and the ABLE program\'s certification, in case the IRS asks: the beneficiary is responsible for staying within the ABLE-to-Work limit.');
+
+    // Saver's Credit, only when an AGI was entered.
+    const agiRaw = $('agi').value.trim();
+    if (agiRaw !== '') {
+      const agi = E.num(agiRaw), foreign = amount('foreign'), ret = amount('ret'), dist = amount('dist');
+      const taxRaw = $('tax').value.trim(), tax = taxRaw === '' ? null : E.num(taxRaw);
+      if ([agi, foreign, ret, dist].some(Number.isNaN) || Number.isNaN(tax)) { $('msg').textContent = 'Enter each Saver\'s Credit amount as a number, or leave it blank.'; $('stats').innerHTML = ''; $('lines').innerHTML = ''; $('summary').textContent = ''; return; }
+      const S = E.savers({ year, status: $('status').value, agi, foreignExcluded: foreign, ownAble: Math.min(vals.own, L.total), otherRetirement: ret, distributions: dist, under18: $('u18').checked, dependent: $('dep').checked, student: $('stu').checked, tax: tax == null ? undefined : tax });
+      let c;
+      if (!S.eligible) c = `Saver's Credit: none, because the beneficiary is ${S.why.map(w => WHY[w]).join(' and ')}.`;
+      else if (S.rate === 0) c = `Saver's Credit: none at an AGI of ${money(S.agi)}; the ${year} cutoff for this filing status is ${money(S.tiers[2])}.`;
+      else if (S.counted === 0) c = `Saver's Credit: ${S.rate * 100}% rate, but nothing counts yet: ${S.distributions > 0 ? 'withdrawals in the testing period cancel out the contributions.' : 'enter the beneficiary\'s own contributions above.'}`;
+      else {
+        c = `Saver's Credit: ${S.rate * 100}% of ${money(S.counted)} = ${money(S.beforeTax)}`;
+        if (S.limitedByTax) c += `, limited to the ${money(S.credit)} of tax owed`;
+        c += S.taxKnown ? '.' : '. It can only reduce federal income tax the beneficiary owes; with no tax owed it\'s $0.';
+        if (S.toMax > 0) c += ` Contributing ${money(S.toMax)} more of their own money would reach the ${money(S.cap)} that counts (${money(S.maxCredit)} at this rate, if there's tax to cover it).`;
+      }
+      if (year === 2026 && S.eligible && ret > 0) c += ' This includes their own retirement savings, which share the $2,000.';
+      tips.unshift(c);
+    }
+    tips.push('SSI: up to $100,000 in an ABLE account is excluded. A housing withdrawal still held in the month after it\'s received counts as a resource, so spend it within the month (SSA POMS SI 01130.740).');
+    $('tips').innerHTML = '<h3>Next steps</h3><ul>' + tips.map(t => `<li>${t}</li>`).join('') + '</ul>';
+    $('note').textContent = `${year} amounts from 26 U.S.C. 529A, 26 CFR 1.529A-2, the IRS and the HHS poverty guidelines${agiRaw !== '' ? '; Saver\'s Credit from 26 U.S.C. 25B and IRS Notice ' + (year === 2026 ? '2025-67' : '2026-66') : ''}. Federal rules only; not tax or benefits advice.`;
+  }
+
+  function example() {
+    const vals = { year: '2026', region: 'c48', onset: 'yes', others: '15,000', own: '2,000', comp: '12,000', status: 'single', agi: '12,000', foreign: '', ret: '', dist: '', tax: '' };
+    for (const [id, val] of Object.entries(vals)) $(id).value = val;
+    document.querySelectorAll('input[type=checkbox]').forEach(c => { c.checked = false; });
+    $('works').checked = true;
+    sync();
+    go();
+  }
+  ['works', 'year'].forEach(id => $(id).addEventListener('change', sync));
+  $('go').addEventListener('click', go);
+  $('example').addEventListener('click', example);
+  document.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  sync();
+  window.AblePage = { go, example };
+})();
+</script>
+</body>
+</html>
