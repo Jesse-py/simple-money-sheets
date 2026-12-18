@@ -5,7 +5,7 @@
   <link>https://simpletoolshop.com/simple-money-sheets/</link>
   <description>Quarterly estimated tax help for freelancers and side hustles.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 21 Nov 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0000</lastBuildDate>
   <atom:link href="https://simpletoolshop.com/simple-money-sheets/pins/taxes.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>2026 Quarterly Estimated Tax Due Dates for Freelancers</title>
@@ -177,6 +177,33 @@
     <pubDate>Sat, 21 Nov 2026 09:00:00 +0000</pubDate>
     <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/tax-deadline-calendar.png" length="109585" type="image/png"/>
     <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/tax-deadline-calendar.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Mileage Log Spreadsheet for Taxes: IRS Rate by Trip Date (Sheets + Excel)</title>
+    <link>https://jamccormick.gumroad.com/l/mileage-log-spreadsheet?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-mileage-log</link>
+    <description>Log a trip in one row: date, vehicle, purpose, where and why. Pick a saved route, type the miles or enter odometer readings. Every trip gets the IRS standard mileage rate for its own date, so 2026 (72.5 cents to June 30, 76 cents from July 1) comes out right, with totals by month and vehicle. Works in Google Sheets and Excel. $4.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-mileage-log</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-mileage-log.png" length="145419" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-mileage-log.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Rental Property Tracker Spreadsheet: Landlord Income &amp; Expenses (Schedule E)</title>
+    <link>https://jamccormick.gumroad.com/l/rental-property-tracker?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-rental-property</link>
+    <description>Track rent and expenses for up to 10 rental properties in one spreadsheet. Log each payment in or out from dropdowns; the tracker totals every property by IRS Schedule E line for the tax year, shows income, expenses and cash flow month by month, and keeps a rent roll that marks short or missing rent in red. Works in Google Sheets and Excel. $9.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-rental-property</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-rental-property.png" length="147789" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-rental-property.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Small Business Inventory &amp; Profit Tracker Spreadsheet for Makers</title>
+    <link>https://jamccormick.gumroad.com/l/shop-inventory-order-profit-tracker?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-shop-inventory</link>
+    <description>List your materials once and each product's recipe: the tracker works out cost per item, a price check, stock on hand and which materials are running low. Log each order with its sales channel and it takes off that channel's fees, product cost and postage to show what you really keep, by month and channel. Works in Google Sheets and Excel. $8.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-shop-inventory</guid>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-shop-inventory.png" length="196621" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-shop-inventory.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
 </channel>
 </rss>
