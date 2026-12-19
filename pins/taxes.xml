@@ -5,7 +5,7 @@
   <link>https://simpletoolshop.com/simple-money-sheets/</link>
   <description>Quarterly estimated tax help for freelancers and side hustles.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0000</lastBuildDate>
   <atom:link href="https://simpletoolshop.com/simple-money-sheets/pins/taxes.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>2026 Quarterly Estimated Tax Due Dates for Freelancers</title>
@@ -204,6 +204,15 @@
     <pubDate>Fri, 18 Dec 2026 09:00:00 +0000</pubDate>
     <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-shop-inventory.png" length="196621" type="image/png"/>
     <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-shop-inventory.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Product Pricing Calculator Spreadsheet for Handmade &amp; Craft Sellers (Sheets + Excel)</title>
+    <link>https://jamccormick.gumroad.com/l/product-pricing-calculator?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-product-pricing</link>
+    <description>List the materials you buy in packs and the calculator works out the cost of each use. Add your products, the materials each uses and how long it takes to make: you get the full cost per item, prices by markup, target margin after fees, wholesale and retail, plus the lowest price that still pays your hourly rate on each sales channel. Works in Google Sheets and Excel. $3.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-product-pricing</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-product-pricing.png" length="216683" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-product-pricing.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
 </channel>
 </rss>
