@@ -5,7 +5,7 @@
   <link>https://simpletoolshop.com/simple-money-sheets/</link>
   <description>Quarterly estimated tax help for freelancers and side hustles.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
   <atom:link href="https://simpletoolshop.com/simple-money-sheets/pins/taxes.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>2026 Quarterly Estimated Tax Due Dates for Freelancers</title>
@@ -213,6 +213,15 @@
     <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
     <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-product-pricing.png" length="216683" type="image/png"/>
     <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-product-pricing.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+  <item>
+    <title>Client Tracker Spreadsheet: Small Business CRM + Invoices (Sheets + Excel)</title>
+    <link>https://jamccormick.gumroad.com/l/client-tracker?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-client-tracker</link>
+    <description>Keep every lead and client in one place: status, lead source, quote and next step. The tracker works out when to follow up with a lead or check in with a past client, lists the next 10 people to contact by date, tracks invoices with due dates, part payments and overdue days, and shows your win rate and the money each lead source has paid. Works in Google Sheets and Excel. $5.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-client-tracker</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-client-tracker.png" length="151766" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-client-tracker.png" medium="image" type="image/png" width="1000" height="1500"/>
   </item>
 </channel>
 </rss>
