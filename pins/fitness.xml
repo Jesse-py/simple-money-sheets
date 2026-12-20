@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Workout Trackers &amp; Gym Logs</title>
+  <link>https://simpletoolshop.com/simple-money-sheets/</link>
+  <description>Workout tracker and gym log spreadsheets for Google Sheets and Excel.</description>
+  <language>en-us</language>
+  <lastBuildDate>Sat, 19 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <atom:link href="https://simpletoolshop.com/simple-money-sheets/pins/fitness.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Workout Tracker Spreadsheet: Gym Log with PRs + Progressive Overload (Sheets + Excel)</title>
+    <link>https://jamccormick.gumroad.com/l/workout-tracker?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-workout-tracker</link>
+    <description>Log each exercise with up to 6 sets of weight and reps. The tracker flags new PRs as you type, estimates your 1-rep max, counts workouts against a weekly goal with a streak, shows sets per muscle group and charts any exercise's progress. Body weight check-ins too. Works in Google Sheets and Excel. $4.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-workout-tracker</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-workout-tracker.png" length="172100" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-workout-tracker.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+</channel>
+</rss>
