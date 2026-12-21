@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Book Trackers &amp; Reading Logs</title>
+  <link>https://simpletoolshop.com/simple-money-sheets/</link>
+  <description>Book tracker and reading log spreadsheets for Google Sheets and Excel: reading goals, ratings and reading stats.</description>
+  <language>en-us</language>
+  <lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <atom:link href="https://simpletoolshop.com/simple-money-sheets/pins/reading.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Book Tracker 2027 Spreadsheet: Reading Log + Reading Goal (Sheets + Excel)</title>
+    <link>https://jamccormick.gumroad.com/l/book-tracker-2027?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pp-book-tracker-2027</link>
+    <description>Log every book in one list: title, author, genre, format, pages, dates and a rating. Status comes from your dates, and the tracker shows whether you're ahead, on track or behind on your reading goal, books a week to finish, pages read, your top rated books and books per month, genre and format. Works in Google Sheets and Excel. $4.99 digital download.</description>
+    <guid isPermaLink="false">sms-pin-pp-book-tracker-2027</guid>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0000</pubDate>
+    <enclosure url="https://simpletoolshop.com/simple-money-sheets/pins/pp-book-tracker-2027.png" length="193184" type="image/png"/>
+    <media:content url="https://simpletoolshop.com/simple-money-sheets/pins/pp-book-tracker-2027.png" medium="image" type="image/png" width="1000" height="1500"/>
+  </item>
+</channel>
+</rss>
