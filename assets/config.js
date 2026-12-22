@@ -18,7 +18,7 @@ window.SITE_PRODUCTS = {
   paidLeaveRecord: { url: 'https://jamccormick.gumroad.com/l/paid-leave-credit-record', price: '$12' },
   crewShareRecord: { url: 'https://jamccormick.gumroad.com/l/crew-settlement-record', price: '$12' },
   drillTravelLog: { url: 'https://jamccormick.gumroad.com/l/drill-travel-log', price: '$6' },
-  customCalc: { url: 'https://jamccormick.gumroad.com/l/custom-website-calculator', price: '$90' },
+  customCalc: { url: 'https://www.fiverr.com/smalltoolshop/build-a-custom-price-or-quote-calculator-for-your-website', price: '$90' },
 };
 
 // Cookieless page-view counting (GoatCounter: no cookies, no personal data). Empty = off.
