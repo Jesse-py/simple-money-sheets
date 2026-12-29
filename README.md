@@ -20,7 +20,7 @@ Tax numbers come from IRS and SSA primary sources, cited on each page.
 - [Quarterly estimated tax calculator](https://simpletoolshop.com/simple-money-sheets/quarterly-estimated-tax-calculator/): Form 1040-ES worksheet and safe harbors
 - [Self-employment tax calculator](https://simpletoolshop.com/simple-money-sheets/self-employment-tax-calculator/): Schedule SE, Social Security wage base
 - [1099 vs W-2 calculator](https://simpletoolshop.com/simple-money-sheets/1099-vs-w2-calculator/): take-home pay and break-even contractor rate
-- [Mileage deduction calculator](https://simpletoolshop.com/simple-money-sheets/mileage-deduction-calculator/): both 2026 IRS rates (72.5 and 76 cents a mile)
+- [Mileage deduction calculator](https://simpletoolshop.com/simple-money-sheets/mileage-deduction-calculator/): 2026 IRS rates (72.5 and 76 cents a mile) and the 2027 rate (76.5 cents)
 - [Home office deduction calculator](https://simpletoolshop.com/simple-money-sheets/home-office-deduction-calculator/): simplified vs regular method (Form 8829)
 
 The tax engine is also open source: [Jesse-py/freelance-tax-estimator](https://github.com/Jesse-py/freelance-tax-estimator).

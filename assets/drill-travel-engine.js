@@ -11,7 +11,7 @@
 //     overnight travel, not meals; line 5: meals while away from the tax home overnight, actual or the federal M&IE rate;
 //     line 7 reimbursement allocation worksheet; line 9: 50% of meals.
 //   Form 2106 (2026) line 22: 72.5 cents January 1-June 30, 76 cents July 1-December 31 (IR-2025-128, IR-2026-29).
-//     2025: 70 cents (IRS standard mileage rates page).
+//     2025: 70 cents (IRS standard mileage rates page). 2027: 76.5 cents all year (IR-2026-155, Notice 2027-2).
 //   Pub. 463: 3/4 of the M&IE rate on the day you leave and the day you return (Method 1); travel that doesn't take you more
 //     than 100 miles from home can't be an adjustment. Itemized employee expenses are gone for good (67(h)).
 //   GSA per diem, standard CONUS rate (api.gsa.gov, read 2026-12-12): lodging $110 in FY2025 and FY2026, $113 in FY2027
@@ -19,16 +19,17 @@
 // Per-component caps: lodging up to the lodging rate for each night, meals up to the M&IE allowance, cars at the standard
 // mileage rate, common-carrier fares and parking/ferry/tolls at cost (federal travelers are paid actual fares).
 (function (root) {
-  // Standard mileage rate in cents by date ranges. Add 2027 the day the IRS posts it (state/UPKEEP.md).
+  // Standard mileage rate in cents by date ranges. Add 2028 the day the IRS posts it (state/UPKEEP.md).
   const MILEAGE = {
     2025: [['2025-01-01', 70]],
     2026: [['2026-01-01', 72.5], ['2026-07-01', 76]],
+    2027: [['2027-01-01', 76.5]],
   };
   // GSA standard CONUS rates by federal fiscal year start (October 1).
   const STANDARD = [
     ['2024-10-01', { lodging: 110, mie: 68 }], // FY2025
     ['2025-10-01', { lodging: 110, mie: 68 }], // FY2026
-    ['2026-10-01', { lodging: 113, mie: 68 }], // FY2027
+    ['2026-10-01', { lodging: 113, mie: 68 }], // FY2027; also used from 2027-10-01 until GSA posts FY2028 (~Aug 2027)
   ];
   const MIE_TIERS = [68, 74, 80, 86, 92];
   const YEARS = Object.keys(MILEAGE).map(Number);

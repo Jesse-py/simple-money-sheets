@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mileage Deduction Calculator 2026 (72.5&cent; and 76&cent; Rates)</title>
-<meta name="description" content="Free 2026 mileage deduction calculator for freelancers and gig drivers. Uses both IRS rates (72.5 cents to June 30, 76 cents from July 1) and the tax you save.">
+<title>Mileage Deduction Calculator: 2026 and 2027 IRS Rates</title>
+<meta name="description" content="Free mileage deduction calculator for freelancers and gig drivers: 2026 IRS rates (72.5 cents, then 76 from July 1), the 2027 rate (76.5) and tax saved.">
 <link rel="canonical" href="https://simpletoolshop.com/simple-money-sheets/mileage-deduction-calculator/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Simple Tool Shop">
-<meta property="og:title" content="Mileage Deduction Calculator 2026 (72.5¢ and 76¢ Rates)">
-<meta property="og:description" content="Free 2026 mileage deduction calculator for freelancers and gig drivers. Uses both IRS rates (72.5 cents to June 30, 76 cents from July 1) and the tax you save.">
+<meta property="og:title" content="Mileage Deduction Calculator: 2026 and 2027 IRS Rates">
+<meta property="og:description" content="Free mileage deduction calculator for freelancers and gig drivers: 2026 IRS rates (72.5 cents, then 76 from July 1), the 2027 rate (76.5) and tax saved.">
 <meta property="og:url" content="https://simpletoolshop.com/simple-money-sheets/mileage-deduction-calculator/">
 <meta property="og:image" content="https://simpletoolshop.com/icon-512.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Mileage Deduction Calculator (2026)", "item": "https://simpletoolshop.com/simple-money-sheets/mileage-deduction-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simple Tool Shop", "item": "https://simpletoolshop.com/"}, {"@type": "ListItem", "position": 2, "name": "Simple Money Sheets", "item": "https://simpletoolshop.com/simple-money-sheets/"}, {"@type": "ListItem", "position": 3, "name": "Mileage Deduction Calculator (2026 and 2027)", "item": "https://simpletoolshop.com/simple-money-sheets/mileage-deduction-calculator/"}]}</script>
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Mileage Deduction Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
@@ -28,24 +28,26 @@
   <nav class="top"><a href="../#tools">Calculators</a><a href="../#templates">Templates</a></nav>
 </div></header>
 <main><div class="wrap">
-  <h1>Mileage Deduction Calculator (2026)</h1>
-  <p class="lede">If you drive your own car for freelance, gig, or side-business work, you can deduct business miles at the IRS standard mileage rate. In 2026 the IRS changed the rate partway through the year, so miles driven before and after July 1 are worth different amounts. Enter your miles to see your deduction and roughly how much federal tax it saves. Everything runs in your browser.</p>
+  <h1>Mileage Deduction Calculator (2026 and 2027)</h1>
+  <p class="lede">If you drive your own car for freelance, gig, or side-business work, you can deduct business miles at the IRS standard mileage rate. In 2026 the IRS changed the rate partway through the year, so miles driven before and after July 1 are worth different amounts. For 2027 the rate is 76.5 cents. Enter your miles to see your deduction and roughly how much federal tax it saves. Everything runs in your browser.</p>
 
   <section class="card">
     <div class="fields">
-      <div><label for="m1">Business miles, Jan 1 &ndash; Jun 30 (72.5&cent;)</label><input id="m1" type="number" min="0" step="10" value="6000" inputmode="numeric"></div>
-      <div><label for="m2">Business miles, Jul 1 &ndash; Dec 31 (76&cent;)</label><input id="m2" type="number" min="0" step="10" value="6000" inputmode="numeric"></div>
+      <div><label for="year">Tax year</label><select id="year"><option value="2026">2026</option><option value="2027">2027</option></select></div>
+      <div data-y="2026"><label for="m1">Business miles, Jan 1 &ndash; Jun 30 (72.5&cent;)</label><input id="m1" type="number" min="0" step="10" value="6000" inputmode="numeric"></div>
+      <div data-y="2026"><label for="m2">Business miles, Jul 1 &ndash; Dec 31 (76&cent;)</label><input id="m2" type="number" min="0" step="10" value="6000" inputmode="numeric"></div>
+      <div data-y="2027" class="hidden"><label for="m27">Business miles in 2027 (76.5&cent;)</label><input id="m27" type="number" min="0" step="10" value="12000" inputmode="numeric"></div>
       <div><label for="pt">Business parking and tolls ($)</label><input id="pt" type="number" min="0" step="10" value="250" inputmode="decimal"></div>
       <div><label for="profit">Self-employment profit before this deduction ($)</label><input id="profit" type="number" min="0" step="100" value="60000" inputmode="decimal"></div>
       <div><label for="status">Filing status</label>
         <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></div>
       <div id="spouseBox" class="hidden"><label for="spouseWages">Spouse's W-2 wages ($)</label><input id="spouseWages" type="number" min="0" step="100" value="0" inputmode="decimal"></div>
     </div>
-    <p class="small muted">Only know your total for the year? Split it by month from your mileage log; if you drove about the same every month, half and half is close. The tax estimate assumes the standard deduction and no other income besides a spouse's wages.</p>
+    <p class="small muted"><span data-y="2026">Only know your total for the year? Split it by month from your mileage log; if you drove about the same every month, half and half is close.</span> The tax estimate assumes the standard deduction and no other income besides a spouse's wages.</p>
   </section>
 
   <section class="card" aria-live="polite">
-    <h2 style="margin-top:0">Your 2026 mileage deduction</h2>
+    <h2 style="margin-top:0">Your <span id="yr">2026</span> mileage deduction</h2>
     <div class="stats" id="stats"></div>
     <p id="summary"></p>
     <div class="table-scroll"><table id="breakdown"></table></div>
@@ -58,20 +60,21 @@
   </aside>
 
   <article>
-    <h2>2026 IRS standard mileage rates</h2>
+    <h2>2026 and 2027 IRS standard mileage rates</h2>
     <div class="table-scroll"><table>
       <thead><tr><th>Miles driven</th><th class="num">Business</th><th class="num">Medical or military moving</th><th class="num">Charity</th></tr></thead>
       <tbody>
         <tr><td>Jan 1 &ndash; Jun 30, 2026</td><td class="num">72.5&cent;</td><td class="num">20.5&cent;</td><td class="num">14&cent;</td></tr>
         <tr><td>Jul 1 &ndash; Dec 31, 2026</td><td class="num">76&cent;</td><td class="num">23.5&cent;</td><td class="num">14&cent;</td></tr>
+        <tr><td>All of 2027</td><td class="num">76.5&cent;</td><td class="num">22.5&cent;</td><td class="num">14&cent;</td></tr>
         <tr><td>All of 2025 (for reference)</td><td class="num">70&cent;</td><td class="num">21&cent;</td><td class="num">14&cent;</td></tr>
       </tbody>
     </table></div>
-    <p>The IRS first set the 2026 business rate at 72.5 cents (IR-2025-128), then raised it to 76 cents for miles driven from July 1, 2026, after fuel prices rose (IR-2026-29). Use the rate for the date each mile was driven. That's why a mileage log with dates matters this year (here's a <a href="../printable-tax-logs/#mileage">free printable mileage log</a>). The 2027 rate is usually announced in December; this page will add it then.</p>
+    <p>The IRS first set the 2026 business rate at 72.5 cents (IR-2025-128), then raised it to 76 cents for miles driven from July 1, 2026, after fuel prices rose (IR-2026-29). Use the rate for the date each mile was driven. That's why a mileage log with dates matters for 2026 (here's a <a href="../printable-tax-logs/#mileage">free printable mileage log</a>). On December 28, 2026 the IRS set the 2027 business rate at 76.5 cents, starting January 1 (IR-2026-155, Notice 2027-2). The medical and military moving rate goes down a cent to 22.5 cents, and charity stays at 14.</p>
 
     <h2>How the deduction is calculated</h2>
     <p>Multiply the business miles in each period by that period's rate, then add business parking fees and tolls, which IRS Publication 463 lets you deduct on top of the standard rate. With 6,000 miles in each half of 2026: 6,000 &times; $0.725 = $4,350, plus 6,000 &times; $0.76 = $4,560, for $8,910. Add $250 of parking and tolls and the deduction is $9,160.</p>
-    <p>The deduction lowers your self-employment profit, so it saves two taxes. Self-employment tax falls by 15.3% of 92.35% of the deduction (about 14.1%, while your profit is under the Social Security wage base). Income tax falls at your bracket rate, a little less than the full deduction because of the half-SE-tax and qualified business income deductions. For a single filer with $60,000 of profit, the $9,160 deduction above saves about $2,112 of federal tax: $1,294 of self-employment tax and $817 of income tax. The calculator uses the same 2026 tax engine as our <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
+    <p>The deduction lowers your self-employment profit, so it saves two taxes. Self-employment tax falls by 15.3% of 92.35% of the deduction (about 14.1%, while your profit is under the Social Security wage base). Income tax falls at your bracket rate, a little less than the full deduction because of the half-SE-tax and qualified business income deductions. For a single filer with $60,000 of profit, the $9,160 deduction above saves about $2,112 of federal tax: $1,294 of self-employment tax and $817 of income tax. The calculator uses the same tax engine as our <a href="../quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a>.</p>
 
     <h2>Rules to know before you claim it</h2>
     <ul>
@@ -84,10 +87,11 @@
 
     <h2>FAQ</h2>
     <details><summary>What is the IRS mileage rate for 2026?</summary><p>72.5 cents per mile for business miles driven January 1 through June 30, 2026, and 76 cents per mile from July 1 through December 31, 2026.</p></details>
-    <details><summary>How much is 10,000 business miles worth in 2026?</summary><p>Between $7,250 (all before July) and $7,600 (all after July 1). Split evenly, it's $7,425. As a deduction it saves self-employment tax and income tax, roughly $1,000 to $2,500 of federal tax depending on your bracket.</p></details>
+    <details><summary>What is the IRS mileage rate for 2027?</summary><p>76.5 cents per mile for business miles driven from January 1, 2027. That's half a cent more than the rate for the second half of 2026. Medical and military moving miles are 22.5 cents, and charity miles are 14 cents.</p></details>
+    <details><summary>How much is 10,000 business miles worth in 2026?</summary><p>Between $7,250 (all before July) and $7,600 (all after July 1). Split evenly, it's $7,425. In 2027, 10,000 miles is $7,650. As a deduction it saves self-employment tax and income tax, roughly $1,000 to $2,500 of federal tax depending on your bracket.</p></details>
     <details><summary>Do W-2 employees get the mileage deduction?</summary><p>Generally no. Publication 463 explains that most employees can no longer deduct unreimbursed car expenses, because miscellaneous itemized deductions are suspended (a few groups, such as Armed Forces reservists and qualifying performing artists, still can; Guard or Reserve members who travel more than 100 miles to drill can use the <a href="../reservist-drill-travel-deduction-calculator/">reservist drill travel deduction calculator</a>). This calculator is for self-employed people who report business income on Schedule C.</p></details>
     <details><summary>Can I deduct the rate and my gas?</summary><p>No. The standard rate already covers gas, oil, maintenance, insurance, and depreciation. You can add business parking and tolls, and the business part of car loan interest if you're self-employed.</p></details>
-    <p class="small muted">Sources: <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS standard mileage rates</a> (IR-2025-128, IR-2026-29), <a href="https://www.irs.gov/publications/p463">IRS Publication 463</a> (commuting, first-year rule, five-car rule, parking and tolls), <a href="https://www.irs.gov/publications/p587">IRS Publication 587</a> (home office as principal place of business), 2026 tax figures from Rev. Proc. 2025-32 and the 2026 Form 1040-ES. Federal estimate only; state tax is not included. For education and planning, not tax advice. Last checked November 6, 2026.</p>
+    <p class="small muted">Sources: <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">IRS standard mileage rates</a> (IR-2025-128, IR-2026-29, and <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027">IR-2026-155</a> with <a href="https://www.irs.gov/pub/irs-drop/n-27-02.pdf">Notice 2027-2</a> for 2027), <a href="https://www.irs.gov/publications/p463">IRS Publication 463</a> (commuting, first-year rule, five-car rule, parking and tolls), <a href="https://www.irs.gov/publications/p587">IRS Publication 587</a> (home office as principal place of business), 2026 tax figures from Rev. Proc. 2025-32 and the 2026 Form 1040-ES; 2027 figures from Rev. Proc. 2026-35 and the Social Security Administration. Federal estimate only; state tax is not included. For education and planning, not tax advice. Last checked December 29, 2026.</p>
   </article>
 </div></main>
 <footer class="site"><div class="wrap">
@@ -106,16 +110,18 @@
   const stat = (k, v, win) => `<div class="stat${win ? ' win' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
 
   function render() {
-    const status = $('status').value;
+    const status = $('status').value, year = Number($('year').value);
+    document.querySelectorAll('[data-y]').forEach(el => el.classList.toggle('hidden', el.dataset.y !== String(year)));
+    $('yr').textContent = year;
     $('spouseBox').classList.toggle('hidden', status !== 'mfj');
-    const d = M.deduction(2026, [num('m1'), num('m2')], num('pt'));
+    const d = M.deduction(year, year === 2027 ? [num('m27')] : [num('m1'), num('m2')], num('pt'));
     const profit = num('profit');
     if (d.total <= 0) {
       $('stats').innerHTML = ''; $('breakdown').innerHTML = '';
       $('summary').textContent = 'Enter your business miles to see your deduction.';
       return;
     }
-    const s = M.taxSaved(2026, status, profit, d.total, status === 'mfj' ? num('spouseWages') : 0);
+    const s = M.taxSaved(year, status, profit, d.total, status === 'mfj' ? num('spouseWages') : 0);
     $('stats').innerHTML = stat('Deduction', money(d.total, 2), true) + stat('Business miles', d.miles.toLocaleString()) +
       (profit > 0 ? stat('Federal tax saved (about)', money(s.total)) : '');
     $('summary').textContent = profit > 0

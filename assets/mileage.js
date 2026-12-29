@@ -1,6 +1,7 @@
 // Business mileage deduction (IRS standard mileage rate) and the federal tax it saves, on top of tax-engine.js.
 // Sources: IRS "Standard mileage rates" page (irs.gov/tax-professionals/standard-mileage-rates):
 //   2026: 72.5 cents Jan 1 - Jun 30 (IR-2025-128, Notice 2026-10), 76 cents Jul 1 - Dec 31 (IR-2026-29, Announcement 2026-11).
+//   2027: 76.5 cents all year (IR-2026-155, Notice 2027-2).
 //   Each mile uses the rate for the period it was driven.
 // Parking fees and tolls for business trips are deductible on top of the rate (Pub 463, ch. 4).
 (function (root) {
@@ -10,6 +11,9 @@
     2026: [
       { label: 'Jan 1 – Jun 30, 2026', business: 0.725, medical: 0.205, charity: 0.14 },
       { label: 'Jul 1 – Dec 31, 2026', business: 0.76, medical: 0.235, charity: 0.14 },
+    ],
+    2027: [
+      { label: 'Jan 1 – Dec 31, 2027', business: 0.765, medical: 0.225, charity: 0.14 },
     ],
   };
 
