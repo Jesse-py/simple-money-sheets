@@ -120,8 +120,14 @@
         <tr><td>Co-op, existed on or before July 1, 2022, owner-controlled</td><td>December 31, 2024</td><td>December 31, 2026</td></tr>
       </tbody>
     </table></div>
-    <p>An association whose milestone inspection is due on or before December 31, 2026 may do the SIRS at the same time, but in no event may the study be completed after December 31, 2026. A milestone inspection done within the past 5 years can stand in for the study's visual inspection. The law also lets an association that has completed a milestone inspection delay a required SIRS for up to 2 budget years to pay for repairs; ask the association's attorney how that fits with the December 31, 2026 limit for your building. Associations created later need a study at least every 10 years (condos: counted from the condominium's creation), and a developer has to provide a turnover inspection report before handing control to the owners.</p>
-    <p>Within 45 days of receiving a SIRS, the association has to give each owner a copy (or notice that it's available) and file a statement with the state's condominium division (for condos). Directors who willfully and knowingly fail to get one breach their fiduciary duty to the owners.</p>
+    <p>Both dates have passed. An association whose milestone inspection was due on or before December 31, 2026 could do the SIRS at the same time, but the statute says that in no event may the study be completed after December 31, 2026. A milestone inspection done within the past 5 years can stand in for the study's visual inspection. Associations created later need a study at least every 10 years (condos: counted from the condominium's creation), and a developer has to provide a turnover inspection report before handing control to the owners.</p>
+    <h3>If your association missed December 31, 2026</h3>
+    <ul>
+      <li><strong>Get the study under way.</strong> The SIRS paragraph has no general extension to ask for, and nothing in it says a late association is excused. The study has to be performed or verified by a Florida-licensed engineer or architect, or by a reserve specialist or professional reserve analyst certified by the Community Associations Institute or the Association of Professional Reserve Analysts.</li>
+      <li><strong>Check whether the one delay in the law fits.</strong> An association that completes a milestone inspection may put off a required SIRS for no more than the 2 consecutive budget years right after that inspection, so it can pay for the repairs the inspection recommended. The statute doesn't spell out how that works with the December 31, 2026 limit, so ask the association's attorney.</li>
+      <li><strong>Keep a record of what the board is doing.</strong> Officers or directors who willfully and knowingly fail to complete a SIRS breach their fiduciary duty to the owners. Signed proposals and meeting minutes are a sensible way to show the board is acting; that's our suggestion, not a rule in the statute.</li>
+    </ul>
+    <p>Within 45 days of receiving a SIRS, the association has to give each owner a copy (or notice that it's available) and file a statement with the state's condominium division that the study was done and shared. This applies to condos and co-ops. An officer or director also has to sign an affidavit acknowledging receipt of the study.</p>
     <aside class="cta">
       <h3>Track the reserve items between studies</h3>
       <p>The <a href="../hoa-reserve-calculator/">HOA Reserve Planner</a> for Excel keeps a board's component list in one place: cost, remaining life, and the yearly contribution each item needs, plus a 30-year table of which years the big bills come due. It doesn't replace a SIRS; it helps a board follow the study's numbers year to year.</p>
@@ -137,10 +143,10 @@
     <h2>Sources</h2>
     <ul class="small">
       <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/553.899" rel="noopener">s. 553.899</a>, Mandatory structural inspections for condominium and cooperative buildings: 30 and 25 years, the 2024 and 2025 transition dates, extensions, accepted earlier reports, the notice, 14, 180, 45 and 365 days, and local timelines and penalties (last amended by ch. 2025-175).</li>
-      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.112" rel="noopener">s. 718.112(2)(g)</a>: condo SIRS items, every 10 years, December 31, 2025, the December 31, 2026 limit, the 5-year and 2-budget-year rules, and the 45-day distribution.</li>
-      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/719.106" rel="noopener">s. 719.106(1)(k)</a>: co-op SIRS, December 31, 2024 and the December 31, 2026 limit.</li>
+      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/718.112" rel="noopener">s. 718.112(2)(g)</a>: condo SIRS items, every 10 years, December 31, 2025, the December 31, 2026 limit, who may do the study, the 5-year and 2-budget-year rules, fiduciary duty, and the 45-day distribution and statement.</li>
+      <li>Florida Statutes (2026), <a href="https://www.flsenate.gov/Laws/Statutes/2026/719.106" rel="noopener">s. 719.106(1)(k)</a>: co-op SIRS, December 31, 2024, the December 31, 2026 limit, and the same delay, duty and 45-day rules.</li>
     </ul>
-    <p class="small muted">Checked against the statutes on December 2, 2026. This page isn't affiliated with the State of Florida or any building department and isn't legal or engineering advice; your building department's notice sets your building's dates.</p>
+    <p class="small muted">SIRS rules checked against the statutes on January 1, 2027; milestone rules on December 2, 2026. This page isn't affiliated with the State of Florida or any building department and isn't legal or engineering advice; your building department's notice sets your building's dates.</p>
   </article>
 
   <p class="small"><a href="../">More free tools</a>: <a href="../hoa-reserve-calculator/">HOA reserve calculator</a>, <a href="../california-statement-of-information-due-date/">California Statement of Information calculator</a>, <a href="../coast-guard-documentation-renewal/">Coast Guard documentation renewal calculator</a>.</p>
@@ -236,7 +242,11 @@
     if (r.phase === 'done') st = `SIRS: you entered one completed ${long(v.sirs)}. The next is due at least 10 years later, by ${long(r.next)}.`;
     else if (r.phase === 'new') st = `SIRS: an association created after July 1, 2022 needs a study at least every 10 years${s.form === 'condo' ? ', counted from the condominium\'s creation' : ''}, and the developer has to provide a turnover inspection report before owners take control.`;
     else if (r.phase === 'developer') st = 'SIRS: while the developer controls the board, the developer must have a turnover inspection report for each building of three or more stories before handing control to the owners. The owner-controlled association\'s 10-year SIRS cycle applies after that.';
-    else if (r.phase === 'late') st = `SIRS: the statute's outer limit for the first study was December 31, 2026, ${days(-r.daysLeft)} ago. If yours isn't done, the board should get one now and talk to the association's attorney.`;
+    else if (r.phase === 'late') {
+      st = `SIRS: the statute's outer limit for the first study was ${long(r.cap)}, ${days(-r.daysLeft)} ago. If yours is done, enter its date above. If it isn't, get it under way and talk to the association's attorney. ${v.last ? 'You entered a completed milestone inspection: the law lets an association delay a required SIRS for no more than the 2 consecutive budget years right after one, so ask the attorney whether that covers you.' : 'The statute has no general extension.'}`;
+      cells.push(stat('SIRS outer limit', 'Passed ' + long(r.cap)));
+      $('stats').innerHTML = cells.join('');
+    }
     else {
       st = `SIRS: the statute's first deadline for a ${kind} association like yours was ${long(r.first)}. ${r.withMilestone ? 'Because your milestone inspection is due on or before December 31, 2026, the study may be done at the same time, but' : 'In any case,'} the law says it can't be completed after December 31, 2026: ${days(r.daysLeft)} from today. If yours isn't done, enter the date it was, or start now.`;
       cells.push(stat('SIRS outer limit', long(r.cap)), stat('Days left', days(r.daysLeft)));
